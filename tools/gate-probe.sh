@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# One-off probe of what a sandbox gate offers: network path, proxy, OS, package managers.
+# One-off probe: nix on the sandbox host and nixpkgs solver attributes.
 set -uo pipefail
-date -u; nproc; free -g | head -2; df -h . | tail -1
-cat /etc/os-release | head -3
-echo "== env names"; bash -c 'compgen -e' | grep -iE 'proxy|nix|docker' 
-echo "== /nix/profile/bin"; ls /nix/profile/bin | head -80
-echo "== host egress"
-for u in https://pypi.org/simple/ http://archive.ubuntu.com/ubuntu/ https://snapshot.ubuntu.com/ https://ppa.launchpadcontent.net/ https://conda.anaconda.org/conda-forge/ https://cache.nixos.org/ https://github.com/; do
-  printf '%s -> ' "$u"; timeout 20 curl -sS -o /dev/null -w '%{http_code}\n' "$u" 2>&1 | tail -1
+date -u
+echo "NIX_BIN_PATH=$NIX_BIN_PATH"; ls "$NIX_BIN_PATH" | head; ls "${NIX_CLI_LAYER_PATH:-/nonexistent}" 2>/dev/null | head -3
+NIX="$NIX_BIN_PATH/nix"; [ -x "$NIX" ] || NIX="$(ls -d "$NIX_BIN_PATH"/bin/nix 2>/dev/null)"
+"$NIX" --version
+export NIX_CONFIG="experimental-features = nix-command flakes"
+REV=nixos-25.11
+for a in ngspice openems csxcad gmsh elmerfem calculix-ccx python3Packages.python-openems python3Packages.openems python3Packages.csxcad python3Packages.gmsh; do
+  printf '%s: ' "$a"; timeout 300 "$NIX" eval --raw "github:NixOS/nixpkgs/$REV#$a.version" 2>&1 | tail -1; echo
 done
-cat /etc/resolv.conf
-echo "== container with host proxy env and network=host"
-timeout 120 docker run --rm -e http_proxy -e https_proxy -e HTTP_PROXY -e HTTPS_PROXY ubuntu:24.04 bash -c 'apt-get update 2>&1 | tail -2' 2>&1 | tail -3
+"$NIX" flake metadata "github:NixOS/nixpkgs/$REV" 2>&1 | grep -E 'Revision|Last modified'
+echo "== realise solvers"
+time timeout 900 "$NIX" shell "github:NixOS/nixpkgs/$REV#ngspice" "github:NixOS/nixpkgs/$REV#elmerfem" "github:NixOS/nixpkgs/$REV#gmsh" "github:NixOS/nixpkgs/$REV#openems" -c bash -c 'ngspice --version | head -2; which ElmerSolver ElmerGrid gmsh openEMS' 2>&1 | tail -8
