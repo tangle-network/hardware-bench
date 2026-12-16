@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Freeze the board's task set from archived proof runs.
+
+usage: tools/board-export.py --image <repo@sha256:...> --out <dir> <proof-out dir>[:<family>,...] ...
+
+For each proof-out directory (an archived native-proof or gate-proof run), re-export every family's built instances as
+tasks with toolchain_image set to the image digest. Only instances the proof both exported and replayed correctly are
+kept: the reference replay gave reward 1 and every replayed negative gave reward 0. Each kept task's tests/ and
+solution/ must be byte-identical to the proof's own export; only task.toml's image field and environment/Dockerfile's
+FROM line may differ. Writes <out>/tasks/<family>/<id>/, <out>/tasks.json (id, family, tier, seed, proof, sha256 of
+the task tree) and <out>/SHA256SUMS. Refuses an existing <out>, since a frozen set is never rewritten.
+Run from the repo root at the commit the proofs ran, so the exporters match.
+"""
+import argparse, hashlib, json, re, subprocess, sys, tempfile
+from pathlib import Path
+
+PKG = {"dcdc": "power"}
+
+
+def tree_digest(root: Path) -> str:
+    h = hashlib.sha256()
+    for p in sorted(x for x in root.rglob("*") if x.is_file()):
+        h.update(str(p.relative_to(root)).encode() + b"\0" + hashlib.sha256(p.read_bytes()).hexdigest().encode() + b"\n")
+    return h.hexdigest()
+
+
+def replay_ok(replay: Path, iid: str) -> bool:
+    ref = list(replay.glob(f"{iid}.reference.metrics.json"))
+    negs = list(replay.glob(f"{iid}.neg.*.metrics.json"))
+    if not ref or not negs:
+        return False
+    rew = lambda f: json.loads(f.read_text()).get("reward")
+    return rew(ref[0]) == 1 and all(rew(n) == 0 for n in negs)
+
+
+def same_except_image(a: Path, b: Path) -> list[str]:
+    diffs = []
+    files = {p.relative_to(a) for p in a.rglob("*") if p.is_file()} | {p.relative_to(b) for p in b.rglob("*") if p.is_file()}
+    for rel in sorted(files):
+        fa, fb = a / rel, b / rel
+        if not fa.is_file() or not fb.is_file():
+            diffs.append(f"{rel}: only in one"); continue
+        ta, tb = fa.read_bytes(), fb.read_bytes()
+        if ta == tb:
+            continue
+        if str(rel) == "task.toml":
+            strip = lambda t: re.sub(rb'toolchain_image = "[^"]*"', b"", t)
+        elif str(rel) == "environment/Dockerfile":
+            strip = lambda t: re.sub(rb"^FROM .*$", b"", t, flags=re.M)
+        else:
+            diffs.append(str(rel)); continue
+        if strip(ta) != strip(tb):
+            diffs.append(str(rel))
+    return diffs
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--image", required=True)
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("proofs", nargs="+")
+    a = ap.parse_args()
+    if not re.fullmatch(r"[\w.\-/]+@sha256:[0-9a-f]{64}", a.image):
+        sys.exit("--image must be <repository>@sha256:<64 hex>")
+    if a.out.exists():
+        sys.exit(f"{a.out} exists; a frozen task set is never rewritten")
+    rows, bad = [], []
+    stage = Path(tempfile.mkdtemp(prefix="board-export-"))
+    for spec in a.proofs:
+        proof, _, fams = spec.partition(":")
+        po = Path(proof)
+        families = fams.split(",") if fams else sorted(p.name for p in (po / "build").iterdir() if p.is_dir())
+        for fam in families:
+            pkg = PKG.get(fam, fam)
+            out = stage / fam
+            subprocess.run([sys.executable, "-m", f"hwbench.{pkg}.harbor_export", "--built", str(po / "build" / fam),
+                            "--out", str(out), "--image", a.image], check=True)
+            proof_tasks = po / "tasks" / fam if (po / "tasks" / fam).is_dir() else po / "harbor" / fam
+            for task in sorted(p for p in out.iterdir() if p.is_dir()):
+                iid = task.name
+                if not replay_ok(po / "replay", iid):
+                    bad.append(f"{fam}/{iid}: replay missing or wrong"); continue
+                d = same_except_image(proof_tasks / iid, task)
+                if d:
+                    bad.append(f"{fam}/{iid}: differs from the proof's export: {d}"); continue
+                summ = json.loads((po / "build" / fam / iid / "summary.json").read_text())
+                dest = a.out / "tasks" / fam / iid
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                task.rename(dest)
+                rows.append({"id": iid, "family": fam, "tier": summ.get("tier"), "seed": summ.get("seed"),
+                             "proof": str(po.parent.name if po.name == "proof-out" else po), "sha256": tree_digest(dest)})
+    if not rows:
+        sys.exit("no task passed: " + "; ".join(bad))
+    (a.out / "tasks.json").write_text(json.dumps({"image": a.image, "tasks": rows, "dropped": bad}, indent=1) + "\n")
+    sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(a.out)}"
+            for p in sorted(x for x in a.out.rglob("*") if x.is_file())]
+    (a.out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
+    by = {}
+    for r in rows:
+        by[r["family"]] = by.get(r["family"], 0) + 1
+    print(f"board tasks: {len(rows)} {by}; dropped {len(bad)}")
+    for b in bad:
+        print("  dropped", b)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
