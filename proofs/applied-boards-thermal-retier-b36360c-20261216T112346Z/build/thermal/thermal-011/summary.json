@@ -1,0 +1,99 @@
+{
+  "id": "thermal-011",
+  "seed": 11,
+  "tier": "medium",
+  "attempt": 0,
+  "board": [
+    160,
+    120
+  ],
+  "frame": "Cu C110",
+  "components": 5,
+  "keepouts": 3,
+  "clamps": [
+    [
+      "top",
+      5,
+      153
+    ],
+    [
+      "bottom",
+      2,
+      154
+    ]
+  ],
+  "total_power_w": 33.08,
+  "reference_pass": true,
+  "reference_worst_margin": 0.010059,
+  "reference_grade_s": 4.8,
+  "reference_polygons": 166,
+  "reference_optimize_s": 92.5,
+  "reference_mesh_nodes": 25250,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -0.262391,
+    "failed_checks": [
+      "case_rise_GPU_U1",
+      "case_rise_DDR_U2"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -7.597404,
+      "failed_checks": [
+        "case_rise_GPU_U1",
+        "case_rise_DDR_U2",
+        "case_rise_DCDC_U3",
+        "case_rise_PHY_U4",
+        "case_rise_DCDC_U5"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.019529,
+      "failed_checks": [
+        "case_rise_GPU_U1"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.089041,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -29999.0,
+      "failed_checks": [
+        "case_rise_GPU_U1",
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 166: vertex (165, 55) lies outside the card [0, 160] x [0, 120] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 166: the outline intersects itself"
+    }
+  ],
+  "build_s": 130.0
+}

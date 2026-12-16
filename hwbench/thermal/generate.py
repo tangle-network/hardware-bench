@@ -23,7 +23,10 @@ import numpy as np
 
 from . import grade, reference, solve
 
-TIER_SLACK = {"easy": 0.35, "medium": 0.15, "hard": 0.05}
+# Calibrated 2026-12-16 on the hard probe cells: at 0.35/0.15/0.05, Claude Code + Opus 5.5 and Codex + gpt-6.3-astra
+# passed medium thermal-001 and hard thermal-009 in 2-8 min, clearing the hard limit by under 1 % (worst margins 0.0017
+# and 0.0065). Medium now takes the old hard headroom and hard asks for 2 % of the optimized reference.
+TIER_SLACK = {"easy": 0.15, "medium": 0.05, "hard": 0.02}
 REF_MASS_USE = 0.99
 BOARDS = [(160, 100), (160, 100), (150, 100), (170, 110), (180, 110), (160, 120)]
 LAMINATE_K = [15.0, 20.0, 25.0, 30.0]
