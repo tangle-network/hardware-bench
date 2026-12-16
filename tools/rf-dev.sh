@@ -7,7 +7,14 @@ cd "$(dirname "$0")/.."
 IMG="hwbench-toolchain:rfdev-$$"; ROOT="$PWD"; OUT="$ROOT/proof-out"; rm -rf "$OUT"; mkdir -p "$OUT"
 date -u; nproc; free -g | head -2
 t0=$(date +%s)
-docker build --progress=plain -t "$IMG" images/toolchain > "$OUT/image-build.log" 2>&1 || { grep -E "E:|rror|unmet|Depends" "$OUT/image-build.log" | head -40; tail -40 "$OUT/image-build.log"; exit 4; }
+if [ -n "${HWBENCH_DEV_BASE:-}" ]; then
+  # dev only: add just the openEMS layer on top of an already-built toolchain image (unpinned; never for proofs)
+  mkdir -p "$OUT/devimg"; cp images/toolchain/openems.sh "$OUT/devimg/"
+  printf 'FROM %s\nCOPY openems.sh /opt/hwbench/openems.sh\nRUN /opt/hwbench/openems.sh\n' "$HWBENCH_DEV_BASE" > "$OUT/devimg/Dockerfile"
+  docker build --progress=plain -t "$IMG" "$OUT/devimg" > "$OUT/image-build.log" 2>&1 || { grep -E "E:|rror" "$OUT/image-build.log" | head -40; tail -60 "$OUT/image-build.log"; exit 4; }
+else
+  docker build --progress=plain -t "$IMG" images/toolchain > "$OUT/image-build.log" 2>&1 || { grep -E "E:|rror|unmet|Depends" "$OUT/image-build.log" | head -40; tail -40 "$OUT/image-build.log"; exit 4; }
+fi
 echo "image ready in $(( $(date +%s) - t0 ))s"
 docker run --rm "$IMG" cat /opt/hwbench/openems-version.txt
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT":/w -w /w "$IMG" \
