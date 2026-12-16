@@ -60,13 +60,17 @@ the instruction states exactly how it is measured, and the hard references reach
 
 ## Cells
 
-Each cell is one agent attempt on one task in a 12-CPU, 32 GB box from the task's image, with OMP_NUM_THREADS set to
+Each cell is one agent attempt (3 repetitions per task and setup, keyed by repetition index) on one task in a 12-CPU, 32 GB box from the task's image, with OMP_NUM_THREADS set to
 the box's CPU quota and recorded per cell. The agent sees `/app` (spec, catalogs, instruction) and writes
 `/app/design`; it never sees `tests/` or `solution/`. Only `/app/design` is copied into a fresh grading box with no
 network. Caps: agent 3600 s (dcdc, thermal) or 5400 s (converter-board, rf); verifier 900 s (1200 s converter-board).
 
 ## Known limits
 
+- Thermal is at ceiling for the top vendor. After the re-tier, Codex + gpt-6.3-astra passed all 12 thermal tasks
+  in rep 0, including 4/4 hard at 2% headroom over the optimized reference, in 60-156 s each, with margins 0.003-0.013.
+  The stated solver makes the problem easy to optimize, and headroom cannot go below the reference, so tier slack
+  cannot fix it. Thermal stays in wave 1 as frozen; wave 2 redesigns it (coupled constraints, a non-convex layout).
 - rf-003, rf-009 and rf-012 (lowpass) did not decay to 1e-5 within the 120k-step measurement cap, so they run at
   180k steps: deterministic, but not 1.5x a true decay.
 - RF passivity (|S11|^2 + |S21|^2) is bounded at 1.10, not 1.05: the MSL port de-embedding error reached 1.082 in band
