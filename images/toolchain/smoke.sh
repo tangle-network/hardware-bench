@@ -7,7 +7,7 @@ ngspice --version | head -2
 gmsh --version 2>&1 | head -1
 ElmerSolver 2>&1 | head -5 || true
 ccx -v 2>&1 | grep -i version | head -1 || true
-python3 -c 'import openEMS, CSXCAD, gmsh, numpy, scipy, h5py; print("python ok numpy", numpy.__version__, "scipy", scipy.__version__)'
+python3 -c 'import gmsh, numpy, scipy, h5py; print("python ok numpy", numpy.__version__, "scipy", scipy.__version__)'
 true
 
 echo "== ngspice switching transient"
@@ -88,7 +88,7 @@ echo case.sif > ELMERSOLVER_STARTINFO
 ElmerSolver case.sif 2>&1 | grep -iE 'max|norm|error' | tail -3
 grep -qi 'ALL DONE' <(ElmerSolver case.sif 2>&1)
 
-echo "== openEMS short run"
+if python3 -c "import openEMS" 2>/dev/null; then echo "== openEMS short run"
 python3 - <<'EOF'
 from CSXCAD import ContinuousStructure
 from openEMS import openEMS
@@ -107,4 +107,5 @@ fdtd.AddLumpedPort(1, 50, [-1, 0, -2], [1, 0, 2], 'z', 1.0)
 fdtd.Run(d, verbose=0, cleanup=True)
 print("openEMS ran", len(os.listdir(d)) > 0)
 EOF
+else echo "== openEMS not installed (built from source by the RF family)"; fi
 echo "SMOKE OK"

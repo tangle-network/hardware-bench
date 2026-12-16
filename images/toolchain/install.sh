@@ -26,7 +26,6 @@ apt-get install -y --no-install-recommends \
   build-essential \
   python3 python3-pip python3-venv python3-numpy python3-scipy python3-h5py python3-matplotlib \
   ngspice \
-  openems python3-openems python3-csxcad \
   gmsh python3-gmsh \
   calculix-ccx
 # Elmer FEM from the CSC Elmer PPA (not in the Ubuntu archive).
