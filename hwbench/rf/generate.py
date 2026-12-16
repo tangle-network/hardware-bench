@@ -48,6 +48,14 @@ TIER = {
     "hard":   {"shrink": 0.04, "rl": 0.5, "il": 0.15, "rej": 1.0, "margin": 4, "extra": 0},
 }
 RL_BAND_DB = 10.0
+# Sanity bound on |S11|^2 + |S21|^2 (a passive layout cannot gain power). The MSL port de-embedding is not exact: the
+# first box proof's references reached 1.082 near a lowpass cutoff, so the bound catches unphysical results only.
+PASSIVITY_MAX = 1.10
+# The graded run has a fixed length: openEMS checks its energy end criterion on a wall-clock schedule, so a run that
+# stops on it ends at a load-dependent timestep (rf-005: 24064 vs 23180 steps). The generator measures how long the
+# reference takes to decay to 1e-5 and fixes the graded run at that x RUN_LENGTH_FACTOR, with the criterion off.
+RUN_LENGTH_FACTOR = 1.5
+ATTEMPTS = 5
 FEED_STUB_CELLS = 10
 
 
@@ -111,7 +119,7 @@ def build_spec(seed, tier, job, placed) -> dict:
                 "sub_cells": int(math.ceil(sub["h_mm"] / 0.3)),
                 "end_criteria": 1e-5, "max_timesteps": 120000, "threads": 4},
         "limits": {"passband": {"f1_hz": f_min, "f2_hz": f_max, "rl_min_db": -1e9, "il_max_db": 1e9},
-                   "stopbands": [], "passivity_max": 1.05},
+                   "stopbands": [], "passivity_max": PASSIVITY_MAX},
     }
 
 
@@ -278,7 +286,7 @@ def gap_bridge(placed, x0, x1):
 
 def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
     t0 = time.time()
-    for attempt in range(3):
+    for attempt in range(ATTEMPTS):
         job = sample(seed, attempt, tier)
         ref = reference.bandpass(job, GRID_MM) if job["kind"] == "bandpass" else reference.lowpass(job, GRID_MM)
         placed = reference.place(ref, TIER[tier]["margin"], TIER[tier]["extra"])
@@ -289,6 +297,22 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         res0 = grade.grade(spec, refdir, work / "ref-permissive", work / "ref-permissive-sim")
         if res0["error"]:
             print(f"seed {seed} attempt {attempt}: reference did not simulate: {res0['error']}")
+            continue
+        decay_steps = res0["_sparams"]["stats"].get("timesteps")
+        if not decay_steps:
+            print(f"seed {seed} attempt {attempt}: openEMS did not report its timestep count")
+            continue
+        pre, info = derive_limits(spec, job, res0["_sparams"], tier)
+        if pre is None:  # cheap screen on the decay run before paying for the fixed-length run
+            print(f"seed {seed} attempt {attempt}: reference unsuitable: {info}")
+            _keep_rejected(out_root, seed, attempt, spec, res0, info)
+            continue
+        spec["sim"]["end_criteria"] = 0.0
+        spec["sim"]["max_timesteps"] = int(math.ceil(decay_steps * RUN_LENGTH_FACTOR / 500.0) * 500)
+        spec["sim"]["reference_decay_timesteps"] = int(decay_steps)
+        res0 = grade.grade(spec, refdir, work / "ref-fixed", work / "ref-fixed-sim")
+        if res0["error"]:
+            print(f"seed {seed} attempt {attempt}: fixed-length reference run failed: {res0['error']}")
             continue
         sp = res0["_sparams"]
         final, info = derive_limits(spec, job, sp, tier)
@@ -373,7 +397,7 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         (inst_dir / "summary.json").write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary))
         return summary
-    print(json.dumps({"seed": seed, "tier": tier, "error": "no usable reference in 3 attempts"}))
+    print(json.dumps({"seed": seed, "tier": tier, "error": f"no usable reference in {ATTEMPTS} attempts"}))
     return {"seed": seed, "error": "no reference"}
 
 

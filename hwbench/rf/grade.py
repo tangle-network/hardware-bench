@@ -46,10 +46,16 @@ def run_sim(instance: dict, design_dir: Path, work: Path) -> dict:
     if proc.returncode != 0 or not (out / "sparams.json").is_file():
         raise SolverError(f"simulation exited {proc.returncode}: {proc.stderr.strip()[-400:]}")
     res = json.loads((out / "sparams.json").read_text())
-    m = re.search(r"Time for (\d+) iterations with ([\d.]+) cells : ([\d.]+) sec", proc.stdout)
+    m = re.search(r"Time for (\d+) iterations with ([\d.eE+-]+) cells : ([\d.eE+-]+) sec", proc.stdout)
     if m:
         res["stats"]["timesteps"] = int(m.group(1))
         res["stats"]["mcells_per_s"] = round(int(m.group(1)) * float(m.group(2)) / max(float(m.group(3)), 1e-9) / 1e6, 1)
+    else:  # progress lines "Timestep: <n> of <max>" as a fallback for the step count
+        steps = re.findall(r"Timestep:\s*(\d+)", proc.stdout)
+        if steps:
+            res["stats"]["timesteps"] = int(steps[-1])
+            res["stats"]["timesteps_source"] = "progress line (lower bound)"
+    res["stats"]["solver_tail"] = [ln for ln in proc.stdout.splitlines() if ln.strip()][-3:]
     return res
 
 

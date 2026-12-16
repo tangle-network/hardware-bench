@@ -80,8 +80,9 @@ touching a feed line count as connected to it. A layout that breaks any rule sco
 - Boundaries: PML (8 cells) at both x ends, Mur absorbing on the y sides and the top, perfect conductor at z = 0.
 - Ports: openEMS microstrip ports (`AddMSLPort`) on the feed lines, 50-ohm reference, excitation {s['feed_shift_mm']:g} mm in
   from each x end, measurement plane {s['meas_before_board_mm']:g} mm outside each board edge. Port 1 is excited.
-- Excitation: Gaussian pulse covering {_ghz(s['f_min_hz'])} to {_ghz(s['f_max_hz'])}; the run ends when the field energy
-  falls to {s['end_criteria']:g} of its peak, or after {s['max_timesteps']} timesteps. 4 threads.
+- Excitation: Gaussian pulse covering {_ghz(s['f_min_hz'])} to {_ghz(s['f_max_hz'])}; the run is exactly
+  {s['max_timesteps']} timesteps (no energy end criterion, so the result never depends on machine speed). 4 threads.
+  A layout that rings longer than that is truncated: high-Q designs pay for it in their S-parameters.
 - S11 and S21 are evaluated at {s['n_freq']} evenly spaced frequencies from {_ghz(s['f_min_hz'])} to {_ghz(s['f_max_hz'])};
   each limit is checked on every sample inside its band.
 

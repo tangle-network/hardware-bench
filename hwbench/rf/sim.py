@@ -19,8 +19,9 @@ Model (every number comes from spec.json):
     measurement plane sim.meas_before_board_mm outside the board edge, several substrate heights from both.
   - outside the board in y the substrate and the mesh continue for sim.side_mm (graded cells); air above for
     sim.air_mm; Mur absorbing boundaries on the sides and top, PML_8 at both feed ends, PEC ground below.
-  - excitation: Gaussian pulse covering [f_min, f_max]; the run stops when the field energy falls below
-    sim.end_criteria of its peak, or after sim.max_timesteps.
+  - excitation: Gaussian pulse covering [f_min, f_max]; graded instances run exactly sim.max_timesteps
+    with sim.end_criteria = 0 (openEMS checks the energy criterion on a wall-clock schedule, so it is not
+    reproducible); the generator uses the criterion only to measure how long its reference takes to decay.
 """
 from __future__ import annotations
 
