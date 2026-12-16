@@ -1,0 +1,339 @@
+{
+ "image": "ghcr.io/tangle-network/hardware-bench-toolchain@sha256:7efc5d72f635ddb1d7c994de27aab4caa8f9ca196a87ca8c28111d5a0626eeb3",
+ "tasks": [
+  {
+   "id": "chain-001",
+   "family": "chain",
+   "tier": "medium",
+   "seed": 1,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "7264e445ef72c1c2f855d27645522b6d66a4f17d84348beee3ecbdd3673e5842"
+  },
+  {
+   "id": "chain-002",
+   "family": "chain",
+   "tier": "medium",
+   "seed": 2,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "380b920955ecb8a34fb842f5336fbb571669b1670d2df1ea824203289a4b18b0"
+  },
+  {
+   "id": "chain-003",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 3,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "679a1b60b788c27eadd56043652ccafd57eb2578615bfd19488461bc681291d7"
+  },
+  {
+   "id": "chain-004",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 4,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "91d1a25f707dbfeaedd4b007fb29ed0bc897baa1ebbf37d140e8b476b7fc2b25"
+  },
+  {
+   "id": "chain-008",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 8,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "d43bb6ca88dd6f22e876861db73631c73af55b8ed064a9df37a8499890710a6c"
+  },
+  {
+   "id": "chain-011",
+   "family": "chain",
+   "tier": "medium",
+   "seed": 11,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "8952b24a9d3579e3603167c45408471989c72ec936ec2ad03e76da1844ddf978"
+  },
+  {
+   "id": "chain-012",
+   "family": "chain",
+   "tier": "medium",
+   "seed": 12,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "66e5277d0437b0570767ff9c67e6936ca4cfb1afb9f1b0c7a48e951122e01822"
+  },
+  {
+   "id": "chain-013",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 13,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "a371253a73a3e89bdd68413a2a87a5302b096080c05e790d96552a9c91d88d6e"
+  },
+  {
+   "id": "chain-014",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 14,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "41220a95a428fd4920ab6e216e4a55857cb0c5459b029f068c5c9d75fa76a576"
+  },
+  {
+   "id": "dcdc-001",
+   "family": "dcdc",
+   "tier": "medium",
+   "seed": 1,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "7c08f29a5328eee72e98e56f209abab2c134ae46c89babbec5c5685f65284edb"
+  },
+  {
+   "id": "dcdc-002",
+   "family": "dcdc",
+   "tier": "medium",
+   "seed": 2,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "5d517811ec1b6dd1657702356bbc26471ef9c10f0476501c1fa873b7eb0858bc"
+  },
+  {
+   "id": "dcdc-003",
+   "family": "dcdc",
+   "tier": "hard",
+   "seed": 3,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "441575afe56371e73002ffdad8566255fb28b370a4fcbf6a2246281fb5a1c839"
+  },
+  {
+   "id": "dcdc-005",
+   "family": "dcdc",
+   "tier": "easy",
+   "seed": 5,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "d7a15c800a84ca49871d4e5cb155bb3218397ec2d0baf59a984d5e486cbbb1b3"
+  },
+  {
+   "id": "dcdc-006",
+   "family": "dcdc",
+   "tier": "medium",
+   "seed": 6,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "2b1c92fc3aafa8403a1814cbd5804e615f6bdcce425fe2b9031ed56f1e69e9fa"
+  },
+  {
+   "id": "dcdc-007",
+   "family": "dcdc",
+   "tier": "medium",
+   "seed": 7,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "b4f2c9c89e2f7ebcdc7874c75b1bbdc139a139534f958af6d4f1780adde7a165"
+  },
+  {
+   "id": "dcdc-008",
+   "family": "dcdc",
+   "tier": "hard",
+   "seed": 8,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "7a1e8756918843038f8c6453a0d67aec0c811e55b3cfdd9896a9a86ddd0847a1"
+  },
+  {
+   "id": "dcdc-009",
+   "family": "dcdc",
+   "tier": "hard",
+   "seed": 9,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "cf9828723de54b94bf2da16efcfeacb7a6e7f18a318e028ae0e399c55650cd40"
+  },
+  {
+   "id": "dcdc-010",
+   "family": "dcdc",
+   "tier": "easy",
+   "seed": 10,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "48d270e61e4e2b1ef92bab0285b1cbc0d76bd98d8d866d0ebbbf2ea4ab098caa"
+  },
+  {
+   "id": "dcdc-011",
+   "family": "dcdc",
+   "tier": "medium",
+   "seed": 11,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "ee385720bcefd3670c2e11ac3e1bfd8eb7a110dce27836be0ea3bb3c543436f1"
+  },
+  {
+   "id": "dcdc-012",
+   "family": "dcdc",
+   "tier": "medium",
+   "seed": 12,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "12eea93468e45773cc406ac313001edf3b16ee3797db3cee5bca16ce2b31559a"
+  },
+  {
+   "id": "dcdc-013",
+   "family": "dcdc",
+   "tier": "hard",
+   "seed": 13,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "9c685241f3913da240592e7104f785a0f276ac8c83454c1d19c0c9ec44f88f81"
+  },
+  {
+   "id": "dcdc-014",
+   "family": "dcdc",
+   "tier": "hard",
+   "seed": 14,
+   "proof": "dc",
+   "commit": "9d11032cd0efbfb3c5152d06193b4737be234e90",
+   "sha256": "434ec997a05893950fe432aa32750a46f2849f2be08a1f0ab517056d36e78c95"
+  },
+  {
+   "id": "thermal-001",
+   "family": "thermal",
+   "tier": "medium",
+   "seed": 1,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "cb1da0c58614e2b2d7efc08a287a47f61ef1ce9f6e402afbe65a07ed0b369440"
+  },
+  {
+   "id": "thermal-002",
+   "family": "thermal",
+   "tier": "medium",
+   "seed": 2,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "466bfa35b16cabcf3eb244d5fbe426948137660702740184fa6c65e0438be637"
+  },
+  {
+   "id": "thermal-003",
+   "family": "thermal",
+   "tier": "hard",
+   "seed": 3,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "435697477ce2a59f252c2b7d3b0d8fba36692600bd2d3a210bdaf622952a2496"
+  },
+  {
+   "id": "thermal-004",
+   "family": "thermal",
+   "tier": "hard",
+   "seed": 4,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "3828f3bbeac3d7cab8ba0458f7308385d2be434eaab45e13c8ec1961dd0330c3"
+  },
+  {
+   "id": "thermal-005",
+   "family": "thermal",
+   "tier": "easy",
+   "seed": 5,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "b21caf414af15a11b3f9a6a7c886d143e5770554bb403553cba10cfd09e222ec"
+  },
+  {
+   "id": "thermal-006",
+   "family": "thermal",
+   "tier": "medium",
+   "seed": 6,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "5ee9d57c694ddda0bea07ade2d84d50270e67e67f77ad059f9159778750b9f70"
+  },
+  {
+   "id": "thermal-007",
+   "family": "thermal",
+   "tier": "medium",
+   "seed": 7,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "606989ca66b5522a74caebfea6b8e07ba34cf641b7a3648206768c00b63c7765"
+  },
+  {
+   "id": "thermal-008",
+   "family": "thermal",
+   "tier": "hard",
+   "seed": 8,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "eec7e231b0877bafc1d2ab8563adadd14d443298e91eb079e47b2f7c858f2d2f"
+  },
+  {
+   "id": "thermal-009",
+   "family": "thermal",
+   "tier": "hard",
+   "seed": 9,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "f9f394f14056f7c9b0d7c227c8cb0f055849d197c93172146bc88db9ac071a8a"
+  },
+  {
+   "id": "thermal-010",
+   "family": "thermal",
+   "tier": "easy",
+   "seed": 10,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "a5360d32c8727ab6a94ff24a866fbe4cd28940064de4c71439cb5c819f18e6af"
+  },
+  {
+   "id": "thermal-011",
+   "family": "thermal",
+   "tier": "medium",
+   "seed": 11,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "9095ca0f44a85087886244178c4895a7b373b6a65c3f0c99685227dc548df0b7"
+  },
+  {
+   "id": "thermal-012",
+   "family": "thermal",
+   "tier": "medium",
+   "seed": 12,
+   "proof": "th",
+   "commit": "9e2c741c86b6f3c6d4d47cbee90fb7c603309b73",
+   "sha256": "87c8c46788e18602adb78cb4eaf36cc359f169e47cae98c8b6a2dcb70fd9eaa0"
+  },
+  {
+   "id": "chain-019",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 19,
+   "proof": "cm",
+   "commit": "99b669a6f99496edb0172c8967d7ceb018a12318",
+   "sha256": "eb8f9763de0d3502695c082c94ed56d3e17abb385fe8fca4be1bf295007f2ad3"
+  },
+  {
+   "id": "chain-021",
+   "family": "chain",
+   "tier": "medium",
+   "seed": 21,
+   "proof": "cm",
+   "commit": "99b669a6f99496edb0172c8967d7ceb018a12318",
+   "sha256": "aa1fcfeca9351a45081bab9ee1328b744e5e2b1b0def4e4a625a56fd6429753e"
+  },
+  {
+   "id": "chain-023",
+   "family": "chain",
+   "tier": "hard",
+   "seed": 23,
+   "proof": "cm",
+   "commit": "99b669a6f99496edb0172c8967d7ceb018a12318",
+   "sha256": "9a50fd27a1a028683bce632a862cb7630e999cdb55be975b8fdbbc83c38887e6"
+  }
+ ],
+ "dropped": []
+}

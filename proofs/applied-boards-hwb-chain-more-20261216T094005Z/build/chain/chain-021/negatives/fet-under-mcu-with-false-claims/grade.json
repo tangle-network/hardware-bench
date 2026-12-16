@@ -1,0 +1,13 @@
+{
+  "family": "converter-board",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: hs and inductor pads are closer than 1.5 mm edge to edge",
+  "checks": [],
+  "measured": {},
+  "instance": "chain-021",
+  "grade_seconds": 0.0
+}
