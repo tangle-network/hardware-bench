@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single source of truth for the toolchain. Used by the Dockerfile and by dev runs in stock ubuntu:24.04.
 set -euo pipefail
-APT_SNAPSHOT="${APT_SNAPSHOT:-20261201T000000Z}"
+APT_SNAPSHOT="${APT_SNAPSHOT:-20261215T000000Z}"
 export DEBIAN_FRONTEND=noninteractive
 # Behind a TLS-intercepting egress proxy (Tangle Sandbox dev runs), trust its CA for apt.
 if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
@@ -25,7 +25,7 @@ apt-get install -y --no-install-recommends "${SNAP[@]}" \
   ngspice \
   gmsh python3-gmsh \
   calculix-ccx
-# openEMS has no installation candidate in the noble snapshot (gate drew-gtr-pro-64613d367674a2c41ad4648d03665386);
+# openEMS had no installation candidate in the noble snapshot (gate drew-gtr-pro-64613d367674a2c41ad4648d03665386);
 # install it when the archive offers it, so the families that do not need it still build. smoke.sh reports it.
 apt-get install -y --no-install-recommends "${SNAP[@]}" openems python3-openems python3-csxcad \
   || echo "WARNING: openEMS packages unavailable from the snapshot; RF family needs another source"

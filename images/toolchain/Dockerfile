@@ -2,7 +2,7 @@
 # Pinned by base image tag, an Ubuntu archive snapshot date, and the Elmer PPA package version.
 FROM ubuntu:24.04
 
-ARG APT_SNAPSHOT=20261201T000000Z
+ARG APT_SNAPSHOT=20261215T000000Z
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
