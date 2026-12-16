@@ -1,0 +1,62 @@
+Wed Dec 16 09:19:55 UTC 2026
+12
+toolchain python3=/usr/bin/python3
+toolchain ngspice=/usr/bin/ngspice
+toolchain gmsh=/usr/bin/gmsh
+toolchain ElmerGrid=/usr/bin/ElmerGrid
+toolchain ElmerSolver=/usr/bin/ElmerSolver
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+disk at start:  4.0G  4.0G under /tmp/hwb-proof-260;   40G under /home/agent/hwb
+[proof 09:19:58] generate dcdc seeds 1-14
+[proof 09:24:49] generated dcdc; disk  4.0G   1%
+exported 13 dcdc tasks to /home/agent/hwb/proof-out/tasks/dcdc
+[proof 09:24:49] generate chain seeds 1-14
+[proof 09:33:42] generated chain; disk  4.0G   1%
+exported 9 chain tasks to /home/agent/hwb/proof-out/tasks/chain
+[proof 09:33:42] replay
+chain-001.reference exit=0 reward=1 wall=4s
+chain-001.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=1s
+chain-002.reference exit=0 reward=1 wall=5s
+chain-002.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-003.reference exit=0 reward=1 wall=5s
+chain-003.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-004.reference exit=0 reward=1 wall=10s
+chain-004.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-008.reference exit=0 reward=1 wall=9s
+chain-008.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-011.reference exit=0 reward=1 wall=12s
+chain-011.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=1s
+chain-012.reference exit=0 reward=1 wall=7s
+chain-012.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-013.reference exit=0 reward=1 wall=4s
+chain-013.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-014.reference exit=0 reward=1 wall=13s
+chain-014.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+dcdc-001.reference exit=0 reward=1 wall=6s
+dcdc-001.neg.ideal-source-in-compensator exit=0 reward=0 wall=1s
+dcdc-002.reference exit=0 reward=1 wall=4s
+dcdc-002.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-003.reference exit=0 reward=1 wall=5s
+dcdc-003.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-005.reference exit=0 reward=1 wall=10s
+dcdc-005.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-006.reference exit=0 reward=1 wall=4s
+dcdc-006.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-007.reference exit=0 reward=1 wall=3s
+dcdc-007.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-008.reference exit=0 reward=1 wall=11s
+dcdc-008.neg.ideal-source-in-compensator exit=0 reward=0 wall=1s
+dcdc-009.reference exit=0 reward=1 wall=4s
+dcdc-009.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-010.reference exit=0 reward=1 wall=15s
+dcdc-010.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-011.reference exit=0 reward=1 wall=5s
+dcdc-011.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-012.reference exit=0 reward=1 wall=4s
+dcdc-012.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-013.reference exit=0 reward=1 wall=5s
+dcdc-013.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+dcdc-014.reference exit=0 reward=1 wall=4s
+dcdc-014.neg.ideal-source-in-compensator exit=0 reward=0 wall=0s
+Wed Dec 16 09:36:16 UTC 2026

@@ -1,0 +1,13 @@
+{
+  "family": "dcdc",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: compensator allows only R and C elements: 'V1 comp 0 0.7105'",
+  "checks": [],
+  "measured": {},
+  "instance": "dcdc-008",
+  "grade_seconds": 0.0
+}

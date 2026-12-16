@@ -1,0 +1,1 @@
+delivered=11884m OMP=12 nproc=12 cpu.max=1200000 100000 load=41.73 68.23 67.05 disk=40G 40G
