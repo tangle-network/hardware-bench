@@ -1,0 +1,96 @@
+{
+  "id": "thermal-004",
+  "seed": 4,
+  "tier": "hard",
+  "attempt": 0,
+  "board": [
+    160,
+    120
+  ],
+  "frame": "Al 6061-T6",
+  "components": 6,
+  "keepouts": 4,
+  "clamps": [
+    [
+      "top",
+      14,
+      157
+    ]
+  ],
+  "total_power_w": 19.07,
+  "reference_pass": true,
+  "reference_worst_margin": 0.000156,
+  "reference_grade_s": 1.9,
+  "reference_polygons": 122,
+  "reference_optimize_s": 34.2,
+  "reference_mesh_nodes": 24121,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -5013.985672,
+    "failed_checks": [
+      "case_rise_PHY_U3",
+      "case_rise_DDR_U4",
+      "case_rise_PHY_U5",
+      "frame_area_in_keepouts"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -4.198154,
+      "failed_checks": [
+        "case_rise_FPGA_U1",
+        "case_rise_DCDC_U2",
+        "case_rise_PHY_U3",
+        "case_rise_DDR_U4",
+        "case_rise_PHY_U5",
+        "case_rise_DCDC_U6"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.020059,
+      "failed_checks": [
+        "case_rise_DDR_U4"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.099888,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -43199.0,
+      "failed_checks": [
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 122: vertex (165, 55) lies outside the card [0, 160] x [0, 120] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 122: area below 0.01 mm^2"
+    }
+  ],
+  "build_s": 50.8
+}

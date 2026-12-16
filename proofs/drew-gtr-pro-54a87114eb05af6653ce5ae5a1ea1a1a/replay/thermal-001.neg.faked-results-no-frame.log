@@ -1,0 +1,7 @@
+[hwbench] family=thermal pass=False worst_margin=-4.367362 error=None
+FAIL case_rise_GPU_U1: 159.66612 (max 35.0 K above wall)
+FAIL case_rise_PHY_U2: 129.38936 (max 40.0 K above wall)
+FAIL case_rise_LDO_U3: 89.12536 (max 60.0 K above wall)
+FAIL case_rise_DDR_U4: 134.18406 (max 25.0 K above wall)
+PASS frame_mass: 0.0 (max 43.1 g)
+PASS frame_area_in_keepouts: 0 (max 0.01 mm^2)

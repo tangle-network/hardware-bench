@@ -17,6 +17,14 @@ rm -rf "$OUT"; mkdir -p "$OUT/replay"
 date -u; nproc
 log() { echo "[proof $(date -u +%H:%M:%S)] $*"; }
 if [ -f /opt/hwbench/manifest.sha256 ]; then
+  # The image's solvers, not the box's: a Tangle Sandbox box puts /nix/profile first and installs other versions
+  # (ngspice-45, a Python without gmsh) on first use. Refuse to run if anything still resolves elsewhere.
+  export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
+  for t in python3 ngspice gmsh ElmerGrid ElmerSolver; do
+    w=$(command -v "$t"); echo "toolchain $t=$w"
+    case "$w" in /usr/bin/*|/usr/local/bin/*) ;; *) echo "refusing: $t is not the image's ($w)"; exit 2 ;; esac
+  done
+  python3 -c 'import gmsh, numpy, scipy' || { echo "refusing: image python lacks gmsh/numpy/scipy"; exit 2; }
   cp /opt/hwbench/manifest.tsv /opt/hwbench/manifest.sha256 "$OUT/"
   echo "manifest $(cat "$OUT/manifest.sha256") packages $(wc -l < "$OUT/manifest.tsv") (image install.sh)"
 else
@@ -28,6 +36,8 @@ else
   echo "manifest $(cat "$OUT/manifest.sha256") packages $(wc -l < "$OUT/manifest.tsv") (rootless, not the image)"
 fi
 bash images/toolchain/smoke.sh > "$OUT/toolchain-versions.txt" 2>&1; echo "smoke exit $?"
+WORK="${HWBENCH_WORK:-${TMPDIR:-/tmp}/hwb-proof-$$}"; mkdir -p "$WORK"
+echo "disk at start: $(df -h --output=avail,size "$WORK" | tail -1) under $WORK; $(df -h --output=avail "$ROOT" | tail -1) under $ROOT"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" HWBENCH_THREADS="$(nproc)"
 rc=0
 for spec in "$@"; do
@@ -38,8 +48,8 @@ for spec in "$@"; do
   python3 -c 'import sys
 for p in sys.argv[1].split(","):
     a,_,b=p.partition("-"); print("\n".join(map(str,range(int(a),int(b or a)+1))))' "$seeds" \
-    | xargs -P "${HWBENCH_GEN_PAR:-2}" -I{} sh -c "python3 -m hwbench.$pkg.generate --seeds {} --out '$OUT/build/$fam' --work /tmp/hwb-gen-$fam-{} > '$OUT/build/$fam/gen-{}.log' 2>&1"
-  log "generated $fam"
+    | xargs -P "${HWBENCH_GEN_PAR:-2}" -I{} sh -c "python3 -m hwbench.$pkg.generate --seeds {} --out '$OUT/build/$fam' --work '$WORK/gen-$fam-{}' > '$OUT/build/$fam/gen-{}.log' 2>&1; rm -rf '$WORK/gen-$fam-{}'"
+  log "generated $fam; disk $(df -h --output=avail,pcent "$WORK" | tail -1)"
   python3 -m hwbench.$pkg.harbor_export --built "$OUT/build/$fam" --out "$OUT/tasks/$fam" --image native || rc=1
 done
 
@@ -70,7 +80,7 @@ for task in "$OUT"/tasks/*/*/; do
     nd="${nd%/}"; r=$(replay "$task" "$nd" "$id.neg.$(basename "$nd")"); echo "$r"; [[ "$r" == *"reward=0"* ]] || rc=1
   done
 done
-rm -rf "$B/app" "$B/tests" "$B/logs" "$B/solution"
+rm -rf "$B/app" "$B/tests" "$B/logs" "$B/solution" "$WORK"
 # determinism: the replay re-simulates each reference from scratch; its worst margin must equal the generator's
 python3 - "$OUT" <<'EOF' | tee "$OUT/determinism.txt"
 import json, sys

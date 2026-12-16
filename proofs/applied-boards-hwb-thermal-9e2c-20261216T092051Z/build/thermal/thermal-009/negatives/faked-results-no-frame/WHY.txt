@@ -1,0 +1,1 @@
+no heat frame at all; ships a results.json claiming every limit is met

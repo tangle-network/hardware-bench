@@ -1,0 +1,19 @@
+== versions
+******
+** ngspice-42 : Circuit level simulation program
+4.12.1
+ELMER SOLVER (v 26.2) STARTED AT: 2026/12/16 06:48:52
+ParCommInit: Initialize #PEs: 1
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+This is Version 2.21
+python ok numpy 1.26.4 scipy 1.11.4
+== ngspice switching transient
+vavg                =  4.619187e+00 from=  3.000000e-04 to=  4.000000e-04
+== Elmer steady heat on a gmsh square
+MapBodiesAndBCs: Maximum initial boundary index: 4
+ComputeNorm: Computing norm of solution
+ComputeNorm: Computing norm of solution
+== openEMS MISSING (not installed in this image)
+SMOKE OK

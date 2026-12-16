@@ -1,0 +1,118 @@
+{
+  "family": "thermal",
+  "pass": true,
+  "reward": 1,
+  "score": 0.000156,
+  "worst_margin": 0.000156,
+  "checkerSandboxId": "gate-replay",
+  "error": null,
+  "checks": [
+    {
+      "name": "case_rise_FPGA_U1",
+      "value": 22.052791,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.264907,
+      "pass": true
+    },
+    {
+      "name": "case_rise_DCDC_U2",
+      "value": 17.298092999999994,
+      "limit": 50.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.654038,
+      "pass": true
+    },
+    {
+      "name": "case_rise_PHY_U3",
+      "value": 28.907094999999998,
+      "limit": 40.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.277323,
+      "pass": true
+    },
+    {
+      "name": "case_rise_DDR_U4",
+      "value": 22.913352000000003,
+      "limit": 25.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.083466,
+      "pass": true
+    },
+    {
+      "name": "case_rise_PHY_U5",
+      "value": 31.488180999999997,
+      "limit": 35.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.100338,
+      "pass": true
+    },
+    {
+      "name": "case_rise_DCDC_U6",
+      "value": 16.809079999999994,
+      "limit": 55.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.69438,
+      "pass": true
+    },
+    {
+      "name": "frame_mass",
+      "value": 33.59475,
+      "limit": 33.6,
+      "kind": "max",
+      "unit": "g",
+      "margin": 0.000156,
+      "pass": true
+    },
+    {
+      "name": "frame_area_in_keepouts",
+      "value": 0,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 1.0,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "component_case_temp_c": {
+      "FPGA_U1": 87.052791,
+      "DCDC_U2": 82.298093,
+      "PHY_U3": 93.907095,
+      "DDR_U4": 87.913352,
+      "PHY_U5": 96.488181,
+      "DCDC_U6": 81.80908
+    },
+    "component_mean_temp_c": {
+      "FPGA_U1": 81.52300836273906,
+      "DCDC_U2": 78.70344214025974,
+      "PHY_U3": 92.90579576960786,
+      "DDR_U4": 86.86140085663084,
+      "PHY_U5": 95.77872234374998,
+      "DCDC_U6": 78.9042617909091
+    },
+    "card_t_max_c": 96.488181,
+    "wall_temp_c": 65.0,
+    "frame_area_mm2": 4977.0,
+    "frame_mass_g": 33.59475,
+    "polygons": 122,
+    "mesh": {
+      "nodes": 24121,
+      "triangles": 47680,
+      "surfaces": 157,
+      "clamp_length_mm": [
+        143.0
+      ],
+      "mesh_s": 1.14
+    },
+    "elmer_s": 1.11
+  },
+  "instance": "thermal-004",
+  "grade_seconds": 2.3
+}

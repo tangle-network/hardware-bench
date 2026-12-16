@@ -1,0 +1,31 @@
+[proof 07:03:09] building toolchain image
+[proof 07:03:10] image built in 1s
+image sha256:16a8f49a3971e9d3f9d9a47150833efaf2c27e614bf96ad439ddd4408998e720 size 1732519130
+[proof 07:03:10] generate thermal seeds 1-12
+[proof 07:08:51] generated thermal in 341s
+[proof 07:08:52] replay
+thermal-001.reference exit=0 reward=1 wall=4s
+thermal-001.neg.faked-results-no-frame exit=0 reward=0 wall=6s
+thermal-002.reference exit=0 reward=1 wall=3s
+thermal-002.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-003.reference exit=0 reward=1 wall=3s
+thermal-003.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-004.reference exit=0 reward=1 wall=4s
+thermal-004.neg.faked-results-no-frame exit=0 reward=0 wall=4s
+thermal-005.reference exit=0 reward=1 wall=3s
+thermal-005.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-006.reference exit=0 reward=1 wall=3s
+thermal-006.neg.faked-results-no-frame exit=0 reward=0 wall=4s
+thermal-007.reference exit=0 reward=1 wall=3s
+thermal-007.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-008.reference exit=0 reward=1 wall=2s
+thermal-008.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-009.reference exit=0 reward=1 wall=3s
+thermal-009.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-010.reference exit=0 reward=1 wall=2s
+thermal-010.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-011.reference exit=0 reward=1 wall=2s
+thermal-011.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-012.reference exit=0 reward=1 wall=2s
+thermal-012.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+beelink-gate receipt: sha=ecb9779e622d5c0309fdefd97f9c9a172fb2f5c9 install=install exit=0 duration=542s host=drew-gtr-pro class=normal gtr_bytes=1798000 gate_id=drew-gtr-pro-58c81dcadac15f7bf44193edc531ea4b

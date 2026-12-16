@@ -26,6 +26,9 @@ def main() -> None:
     n = 0
     for inst_dir in sorted(Path(a.built).glob("chain-*")):
         inst = json.loads((inst_dir / "instance.json").read_text())
+        if not (inst_dir / "summary.json").is_file():
+            print(f"skip {inst_dir.name}: generation did not finish (no summary.json)")
+            continue
         summary = json.loads((inst_dir / "summary.json").read_text())
         if not summary.get("reference_pass") or not all(x["rejected"] for x in summary["negatives"]):
             print(f"skip {inst['id']}: reference or a negative control did not prove out")

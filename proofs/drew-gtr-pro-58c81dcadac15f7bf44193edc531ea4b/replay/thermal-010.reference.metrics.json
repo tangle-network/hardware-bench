@@ -1,0 +1,96 @@
+{
+  "family": "thermal",
+  "pass": true,
+  "reward": 1,
+  "score": 0.030071,
+  "worst_margin": 0.030071,
+  "checkerSandboxId": "gate-replay",
+  "error": null,
+  "checks": [
+    {
+      "name": "case_rise_SoC_U1",
+      "value": 29.177105999999995,
+      "limit": 40.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.270572,
+      "pass": true
+    },
+    {
+      "name": "case_rise_LDO_U2",
+      "value": 16.951355000000007,
+      "limit": 60.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.717477,
+      "pass": true
+    },
+    {
+      "name": "case_rise_LDO_U3",
+      "value": 24.785914000000005,
+      "limit": 60.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.586901,
+      "pass": true
+    },
+    {
+      "name": "case_rise_LDO_U4",
+      "value": 28.414285000000007,
+      "limit": 60.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.526429,
+      "pass": true
+    },
+    {
+      "name": "frame_mass",
+      "value": 34.1415,
+      "limit": 35.2,
+      "kind": "max",
+      "unit": "g",
+      "margin": 0.030071,
+      "pass": true
+    },
+    {
+      "name": "frame_area_in_keepouts",
+      "value": 0,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 1.0,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "component_case_temp_c": {
+      "SoC_U1": 94.177106,
+      "LDO_U2": 81.951355,
+      "LDO_U3": 89.785914,
+      "LDO_U4": 93.414285
+    },
+    "component_mean_temp_c": {
+      "SoC_U1": 91.69801758055152,
+      "LDO_U2": 80.78015366666666,
+      "LDO_U3": 88.4600083220339,
+      "LDO_U4": 92.5791238965517
+    },
+    "card_t_max_c": 94.177106,
+    "wall_temp_c": 65.0,
+    "frame_area_mm2": 4215.0,
+    "frame_mass_g": 34.1415,
+    "polygons": 39,
+    "mesh": {
+      "nodes": 23312,
+      "triangles": 46062,
+      "surfaces": 72,
+      "clamp_length_mm": [
+        153.0
+      ],
+      "mesh_s": 0.74
+    },
+    "elmer_s": 0.9
+  },
+  "instance": "thermal-010",
+  "grade_seconds": 1.6
+}
