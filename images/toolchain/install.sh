@@ -10,12 +10,16 @@ if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
   [ -n "${http_proxy:-}" ] && echo "Acquire::http::Proxy \"${http_proxy}\";" >> /etc/apt/apt.conf.d/99hwbench-ca
   sed -i 's#http://#https://#g' /etc/apt/sources.list.d/ubuntu.sources
 fi
-# Pin the Ubuntu archive to the snapshot by rewriting the sources (archive and security pockets) to the snapshot URL.
-# Plain http works before the CA bundle exists; apt verifies the signed InRelease index either way.
-SCHEME=http; [ -n "${HWBENCH_EXTRA_CA:-}" ] && SCHEME=https
-sed -i -E "s#https?://(archive|security|ports)\.ubuntu\.com/ubuntu-?(ports)?/?#${SCHEME}://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/#g" \
+# snapshot.ubuntu.com serves only https, and stock ubuntu:24.04 has no CA bundle: bootstrap ca-certificates from the
+# base image's own archive (its version is recorded in the manifest below), then pin the archive to the snapshot.
+if [ -z "${HWBENCH_EXTRA_CA:-}" ]; then
+  apt-get update
+  apt-get install -y --no-install-recommends ca-certificates
+fi
+sed -i -E "s#https?://(archive|security)\.ubuntu\.com/ubuntu/?#https://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/#g" \
   /etc/apt/sources.list.d/ubuntu.sources
 grep -q "snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}" /etc/apt/sources.list.d/ubuntu.sources
+rm -rf /var/lib/apt/lists/*
 apt-get update
 apt-get install -y --no-install-recommends \
   ca-certificates curl git jq less nano procps time unzip xz-utils zstd gnupg software-properties-common \
