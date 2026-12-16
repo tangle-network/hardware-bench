@@ -53,6 +53,8 @@ TEST_SH = """#!/usr/bin/env bash
 set -uo pipefail
 mkdir -p /logs/verifier
 cd /tests
+# The image's solvers, not the box's: a Tangle Sandbox box puts /nix/profile first and installs other versions on first use.
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${{PATH:+:$PATH}}"
 export PYTHONPATH=/tests HWBENCH_THREADS="${{HWBENCH_THREADS:-$(nproc)}}"
 exec python3 -m {module} --instance /tests/instance.json --design /app/design --out /logs/verifier
 """
@@ -67,7 +69,7 @@ cp -r "$(dirname "$0")/design/." /app/design/
 
 def export(task_dir: Path, *, family: str, module: str, instance: dict, instruction: str,
            app_files: dict[str, str], reference_dir: Path, image: str,
-           agent_timeout: int, verifier_timeout: int, cpus: int = 4, memory_mb: int = 8192) -> Path:
+           agent_timeout: int, verifier_timeout: int, cpus: int = 12, memory_mb: int = 32768) -> Path:
     task_dir = Path(task_dir)
     if task_dir.exists():
         shutil.rmtree(task_dir)

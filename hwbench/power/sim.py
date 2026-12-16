@@ -34,7 +34,10 @@ def _ngspice(text: str, work: Path, tag: str) -> dict[str, np.ndarray]:
     if not out.exists():
         tail = (proc.stdout + proc.stderr)[-1500:]
         raise SolverError(f"ngspice produced no {tag} waveform (exit {proc.returncode}): {tail}")
-    return read_wrdata(out)
+    try:
+        return read_wrdata(out)
+    finally:
+        out.unlink(missing_ok=True)  # read once; a seed runs dozens of transients and filled a box disk
 
 
 def timeline(spec: dict) -> dict:
