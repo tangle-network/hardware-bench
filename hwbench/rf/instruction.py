@@ -78,8 +78,8 @@ touching a feed line count as connected to it. A layout that breaks any rule sco
 - Substrate fills x in [-{s['feed_mm']:g}, {b['L_mm']:g} + {s['feed_mm']:g}], y in [-{s['side_mm']:g}, {b['W_mm']:g} + {s['side_mm']:g}];
   dielectric loss as a constant conductivity kappa = 2 pi f_t eps0 er tand with f_t = {_ghz(sub['f_tand_hz'])}.
 - Boundaries: PML (8 cells) at both x ends, Mur absorbing on the y sides and the top, perfect conductor at z = 0.
-- Ports: openEMS microstrip ports (`AddMSLPort`) on the feed lines, 50-ohm reference, feed {s['feed_shift_mm']:g} mm in
-  from each x end, measurement plane 1 mm outside the board edge. Port 1 is excited.
+- Ports: openEMS microstrip ports (`AddMSLPort`) on the feed lines, 50-ohm reference, excitation {s['feed_shift_mm']:g} mm in
+  from each x end, measurement plane {s['meas_before_board_mm']:g} mm outside each board edge. Port 1 is excited.
 - Excitation: Gaussian pulse covering {_ghz(s['f_min_hz'])} to {_ghz(s['f_max_hz'])}; the run ends when the field energy
   falls to {s['end_criteria']:g} of its peak, or after {s['max_timesteps']} timesteps. 4 threads.
 - S11 and S21 are evaluated at {s['n_freq']} evenly spaced frequencies from {_ghz(s['f_min_hz'])} to {_ghz(s['f_max_hz'])};

@@ -15,7 +15,8 @@ Model (every number comes from spec.json):
     grid, so the mesh does not depend on the design.
   - ports: the grader adds a straight feed line of the stated width outside each board edge (length
     sim.feed_mm), driven and terminated by openEMS microstrip ports (AddMSLPort, 50 ohm reference) whose
-    absorbing PML ends lie inside the feed; the measurement plane is 1 mm outside the board edge.
+    absorbing PML ends lie inside the feed; the excitation sits sim.feed_shift_mm in from the outer end and the
+    measurement plane sim.meas_before_board_mm outside the board edge, several substrate heights from both.
   - outside the board in y the substrate and the mesh continue for sim.side_mm (graded cells); air above for
     sim.air_mm; Mur absorbing boundaries on the sides and top, PML_8 at both feed ends, PEC ground below.
   - excitation: Gaussian pulse covering [f_min, f_max]; the run stops when the field energy falls below
@@ -230,7 +231,7 @@ def simulate(spec: dict, layout: dict, work: Path, threads: int = 4) -> dict:
     for x0, y0, x1, y1 in layout["rects"]:
         pec.AddBox([x0 * g, y0 * g, h], [x1 * g, y1 * g, h], priority=10)
     p1, p2 = spec["ports"]["p1"], spec["ports"]["p2"]
-    meas = F - 1.0
+    meas = F - s["meas_before_board_mm"]  # measurement plane well clear of the excitation and the board
     port1 = fdtd.AddMSLPort(1, pec, [-F, p1["y_lo_mm"], h], [0, p1["y_hi_mm"], 0], "x", "z", excite=-1,
                             FeedShift=s["feed_shift_mm"], MeasPlaneShift=meas, priority=10)
     port2 = fdtd.AddMSLPort(2, pec, [L + F, p2["y_lo_mm"], h], [L, p2["y_hi_mm"], 0], "x", "z",

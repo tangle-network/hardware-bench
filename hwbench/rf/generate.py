@@ -106,7 +106,7 @@ def build_spec(seed, tier, job, placed) -> dict:
                   "z_ref_ohm": 50.0},
         "rules": {"grid_mm": g, "min_width_mm": MIN_FEATURE_MM, "min_gap_mm": MIN_FEATURE_MM, "max_rects": 400},
         "sim": {"f_min_hz": float(f_min), "f_max_hz": float(f_max), "n_freq": 801,
-                "feed_mm": 3.0, "feed_shift_mm": 1.5, "side_mm": 3.0, "side_cap_mm": 0.6,
+                "feed_mm": 12.0, "feed_shift_mm": 2.5, "meas_before_board_mm": 3.0, "side_mm": 3.0, "side_cap_mm": 0.6,
                 "air_mm": round(max(4.0, 3 * sub["h_mm"]), 2), "air_cap_mm": 1.0, "grade_ratio": 1.4,
                 "sub_cells": int(math.ceil(sub["h_mm"] / 0.3)),
                 "end_criteria": 1e-5, "max_timesteps": 120000, "threads": 4},
@@ -294,11 +294,13 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         final, info = derive_limits(spec, job, sp, tier)
         if final is None:
             print(f"seed {seed} attempt {attempt}: reference unsuitable: {info}")
+            _keep_rejected(out_root, seed, attempt, spec, res0, info)
             continue
         res1 = grade.grade(final, refdir, work / "ref-final", sparams=sp)
         if not res1["pass"]:
             print(f"seed {seed} attempt {attempt}: reference fails derived limits: "
                   f"{[c['name'] for c in res1['checks'] if not c['pass']]}")
+            _keep_rejected(out_root, seed, attempt, final, res1, "fails derived limits")
             continue
         inst_dir = out_root / final["id"]
         if inst_dir.exists():
@@ -373,6 +375,17 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         return summary
     print(json.dumps({"seed": seed, "tier": tier, "error": "no usable reference in 3 attempts"}))
     return {"seed": seed, "error": "no reference"}
+
+
+def _keep_rejected(out_root: Path, seed: int, attempt: int, spec: dict, res: dict, why):
+    """Keep a rejected reference attempt's spec, checks and S-parameters, so a failed run can be read, not rerun."""
+    d = out_root / "_rejected" / f"rf-{seed:03d}-a{attempt}"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "spec.json").write_text(json.dumps(spec, indent=2))
+    (d / "why.txt").write_text(f"{why}\n")
+    _dump(d / "grade.json", res)
+    if res.get("_sparams"):
+        (d / "sparams.json").write_text(json.dumps(res["_sparams"]))
 
 
 def _dump(path: Path, res: dict):

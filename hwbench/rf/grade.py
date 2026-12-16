@@ -82,6 +82,7 @@ def evaluate(instance: dict, sp: dict) -> tuple[list[dict], dict]:
     step = max(1, len(f) // 200)
     measured = {
         "s21_peak_db": float(s21[i]), "f_s21_peak_hz": float(f[i]),
+        "passivity_max": float(np.max(power)), "f_passivity_max_hz": float(f[int(np.argmax(power))]),
         "sim": sp.get("stats", {}),
         "curve": {"f_hz": f[::step].tolist(), "s11_db": np.round(s11[::step], 3).tolist(),
                   "s21_db": np.round(s21[::step], 3).tolist()},
