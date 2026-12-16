@@ -1,0 +1,21 @@
+Wed Dec 16 09:40:05 UTC 2026
+12
+toolchain python3=/usr/bin/python3
+toolchain ngspice=/usr/bin/ngspice
+toolchain gmsh=/usr/bin/gmsh
+toolchain ElmerGrid=/usr/bin/ElmerGrid
+toolchain ElmerSolver=/usr/bin/ElmerSolver
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+disk at start:  4.0G  4.0G under /tmp/hwb-proof-258;   40G under /home/agent/hwb
+[proof 09:40:07] generate chain seeds 15-26
+[proof 09:48:30] generated chain; disk  4.0G   1%
+exported 3 chain tasks to /home/agent/hwb/proof-out/tasks/chain
+[proof 09:48:30] replay
+chain-019.reference exit=0 reward=1 wall=8s
+chain-019.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-021.reference exit=0 reward=1 wall=4s
+chain-021.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+chain-023.reference exit=0 reward=1 wall=4s
+chain-023.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=0s
+Wed Dec 16 09:48:46 UTC 2026

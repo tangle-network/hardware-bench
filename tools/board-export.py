@@ -13,7 +13,7 @@ Each proof's tasks are exported by the hwbench code of the commit that proof ran
 task carries exactly the grader the proof exercised. Tasks are self-contained, so families may come from different
 commits. Run from inside the repository.
 """
-import argparse, hashlib, io, json, re, subprocess, sys, tarfile, tempfile
+import argparse, hashlib, io, json, re, shutil, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 PKG = {"dcdc": "power"}
@@ -68,6 +68,7 @@ def main() -> int:
         sys.exit(f"{a.out} exists; a frozen task set is never rewritten")
     rows, bad = [], []
     stage = Path(tempfile.mkdtemp(prefix="board-export-"))
+    final = stage / "final"  # the whole set is built here; <out> is written once, after every check passed
     for spec in a.proofs:
         spec, _, fams = spec.partition(":")
         proof, _, commit = spec.partition("@")
@@ -98,7 +99,7 @@ def main() -> int:
                 if d:
                     bad.append(f"{fam}/{iid}: differs from the proof's export: {d}"); continue
                 summ = json.loads((po / "build" / fam / iid / "summary.json").read_text())
-                dest = a.out / "tasks" / fam / iid
+                dest = final / "tasks" / fam / iid
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 task.rename(dest)
                 rows.append({"id": iid, "family": fam, "tier": summ.get("tier"), "seed": summ.get("seed"),
@@ -106,10 +107,12 @@ def main() -> int:
                              "sha256": tree_digest(dest)})
     if not rows:
         sys.exit("no task passed: " + "; ".join(bad))
-    (a.out / "tasks.json").write_text(json.dumps({"image": a.image, "tasks": rows, "dropped": bad}, indent=1) + "\n")
-    sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(a.out)}"
-            for p in sorted(x for x in a.out.rglob("*") if x.is_file())]
-    (a.out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
+    (final / "tasks.json").write_text(json.dumps({"image": a.image, "tasks": rows, "dropped": bad}, indent=1) + "\n")
+    sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(final)}"
+            for p in sorted(x for x in final.rglob("*") if x.is_file())]
+    (final / "SHA256SUMS").write_text("\n".join(sums) + "\n")
+    shutil.copytree(final, a.out)  # copy, not rename: staging and <out> may be on different filesystems
+    shutil.rmtree(stage)
     by = {}
     for r in rows:
         by[r["family"]] = by.get(r["family"], 0) + 1
