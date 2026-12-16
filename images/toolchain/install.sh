@@ -10,6 +10,11 @@ if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
   [ -n "${http_proxy:-}" ] && echo "Acquire::http::Proxy \"${http_proxy}\";" >> /etc/apt/apt.conf.d/99hwbench-ca
   sed -i 's#http://#https://#g' /etc/apt/sources.list.d/ubuntu.sources
 fi
+if [ -z "${HWBENCH_EXTRA_CA:-}" ]; then
+  # Stock ubuntu:24.04 has no CA bundle yet, so fetch the snapshot over http; apt verifies the signed index either way.
+  echo 'Acquire::Snapshots::URI::Override::Origin::Ubuntu "http://snapshot.ubuntu.com/ubuntu/@SNAPSHOTID@/";' \
+    > /etc/apt/apt.conf.d/50hwbench-snapshot
+fi
 apt-get update --snapshot "${APT_SNAPSHOT}"
 apt-get install -y --no-install-recommends --snapshot "${APT_SNAPSHOT}" \
   ca-certificates curl git jq less nano procps time unzip xz-utils zstd gnupg software-properties-common \
