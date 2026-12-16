@@ -176,7 +176,7 @@ def negatives(spec, dj, comp, work):
 
 def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
     t0 = time.time()
-    for attempt in range(6):
+    for attempt in range(12):
         spec = sample_spec(seed * 100 + attempt, tier)
         spec["seed"] = seed
         spec["id"] = f"dcdc-{seed:03d}"
@@ -229,7 +229,7 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         (inst_dir / "summary.json").write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary))
         return summary
-    print(json.dumps({"seed": seed, "tier": tier, "error": "no reference found in 6 attempts"}))
+    print(json.dumps({"seed": seed, "tier": tier, "error": "no reference found in 12 attempts"}))
     return {"seed": seed, "error": "no reference"}
 
 

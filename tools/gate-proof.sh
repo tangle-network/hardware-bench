@@ -54,13 +54,12 @@ EOF
     drun python3 -m hwbench.$pkg.generate --seeds {} --out /w/proof-out/build/$fam --work /tmp/gen-{} > '$OUT/build/$fam/gen-{}.log' 2>&1" \
     < "$OUT/seeds-$fam.txt"
   log "generated $fam in $(( $(date +%s) - t0 ))s"
-  cat "$OUT"/build/$fam/*/summary.json 2>/dev/null | python3 -c '
-import json,sys
-txt=sys.stdin.read().replace("}\n{","}\x00{")
-for s in filter(None, txt.split("\x00")):
-    d=json.loads(s); n=d.get("negatives",[])
+  python3 -c '
+import glob,json,sys
+for f in sorted(glob.glob(sys.argv[1] + "/*/summary.json")):
+    d=json.load(open(f)); n=d.get("negatives",[])
     print(d["id"], d["tier"], "ref", d["reference_pass"], "margin", round(d["reference_worst_margin"],4),
-          "grade_s", d["reference_grade_s"], "neg", sum(x["rejected"] for x in n), "/", len(n), "build_s", d["build_s"])'
+          "grade_s", d["reference_grade_s"], "neg", sum(x["rejected"] for x in n), "/", len(n), "build_s", d["build_s"])' "$OUT/build/$fam"
   for f in "$OUT"/build/$fam/gen-*.log; do grep -hE "error|Traceback|fails" "$f" | head -3; done
   drun python3 -m hwbench.$pkg.harbor_export --built /w/proof-out/build/$fam --out /w/proof-out/harbor/$fam --image "$IMG" || rc=1
 done
