@@ -181,6 +181,7 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
     for attempt in range(6):
         spec = sample_spec(seed * 100 + attempt, tier)
         spec["seed"] = seed
+        spec["id"] = f"dcdc-{seed:03d}"
         rng = random.Random(f"dcdc-ref-{seed}-{attempt}")
         ref = reference.design(spec, rng)
         if ref is None:
