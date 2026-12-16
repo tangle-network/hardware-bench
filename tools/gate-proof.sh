@@ -18,7 +18,7 @@ log() { echo "[proof $(date -u +%H:%M:%S)] $*"; }
 if [ -n "${HWBENCH_IMAGE:-}" ]; then
   IMG="$HWBENCH_IMAGE"; docker pull -q "$IMG" || exit 75
 else
-  IMG=hwbench-toolchain:proof
+  IMG="hwbench-toolchain:proof-$$"  # per run: concurrent gates on one docker host must not share a tag
   log "building toolchain image"
   t0=$(date +%s)
   docker build --progress=plain -t "$IMG" images/toolchain > "$OUT/image-build.log" 2>&1 || { tail -80 "$OUT/image-build.log"; exit 4; }
@@ -68,7 +68,7 @@ done
 # Harbor-style replay: fresh container from the task's environment, the agent's files, then tests/ copied in.
 replay() {  # <task dir> <design source dir or "solution"> <label>
   local task="$1" src="$2" label="$3" tag cid reward
-  tag="hwb-task-$(basename "$task" | tr 'A-Z' 'a-z')"
+  tag="hwb-task-$$-$(basename "$task" | tr 'A-Z' 'a-z')"
   docker build -q -t "$tag" "$task/environment" > /dev/null || { echo "$label BUILD-FAIL"; return 1; }
   cid=$(docker create "$tag" sleep 3600); docker start "$cid" > /dev/null
   if [ "$src" = solution ]; then
@@ -99,6 +99,9 @@ for task in "$OUT"/harbor/*/*/; do
   docker rmi -f "hwb-task-$(echo "$id" | tr 'A-Z' 'a-z')" > /dev/null 2>&1
 done
 
+# per-run images go with the run
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E "^hwb-task-$$-" | xargs -r docker rmi -f > /dev/null
+[ -z "${HWBENCH_IMAGE:-}" ] && docker rmi -f "$IMG" > /dev/null
 echo "=====HWB-EXPORT-BEGIN proof-out"
 tar -czf - --exclude='*/sim/*' -C "$ROOT" proof-out | base64 -w 0; echo
 echo "=====HWB-EXPORT-END"
