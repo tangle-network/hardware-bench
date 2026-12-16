@@ -40,7 +40,7 @@ for p in sys.argv[1].split(","):
     a,_,b=p.partition("-"); print("\n".join(map(str,range(int(a),int(b or a)+1))))' "$seeds" \
     | xargs -P "${HWBENCH_GEN_PAR:-2}" -I{} sh -c "python3 -m hwbench.$pkg.generate --seeds {} --out '$OUT/build/$fam' --work /tmp/hwb-gen-$fam-{} > '$OUT/build/$fam/gen-{}.log' 2>&1"
   log "generated $fam"
-  python3 -m hwbench.$pkg.harbor_export --built "$OUT/build/$fam" --out "$OUT/harbor/$fam" --image native || rc=1
+  python3 -m hwbench.$pkg.harbor_export --built "$OUT/build/$fam" --out "$OUT/tasks/$fam" --image native || rc=1
 done
 
 # The checker box runs tests/test.sh against /app, /tests and /logs. Without root those absolute paths are rebased
@@ -63,7 +63,7 @@ replay() {  # <task dir> <design dir or "solution"> <label>
   echo "$label exit=$ec reward=${reward:-none} wall=$(( $(date +%s) - t0 ))s"
 }
 log "replay"
-for task in "$OUT"/harbor/*/*/; do
+for task in "$OUT"/tasks/*/*/; do
   task="${task%/}"; id=$(basename "$task"); fam=$(basename "$(dirname "$task")")
   r=$(replay "$task" solution "$id.reference"); echo "$r"; [[ "$r" == *"reward=1"* ]] || rc=1
   for nd in $(ls -d "$OUT/build/$fam/$id/negatives/"*/ 2>/dev/null | head -"${HWBENCH_NEG_REPLAY:-1}"); do
