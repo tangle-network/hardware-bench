@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -140,6 +141,11 @@ def elmer(inst: dict, info: dict, work: Path) -> dict:
     if not vtus:
         raise SolverError("ElmerSolver wrote no result file")
     pts, temp = _read_vtu(vtus[-1])
+    # the ascii field, the gmsh mesh and the Elmer mesh are large and read once; keep only logs and the sif
+    for v in vtus:
+        v.unlink(missing_ok=True)
+    (work / "mesh.msh").unlink(missing_ok=True)
+    shutil.rmtree(work / "mesh", ignore_errors=True)
     xy = pts[:, :2] * 1000.0  # back to mm
     tw = inst["wall_temp_c"]
     comps = []
