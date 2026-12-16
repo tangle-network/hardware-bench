@@ -1,0 +1,2 @@
+[hwbench] family=converter-board pass=False worst_margin=-1.0 error=design: hs and inductor pads are closer than 1.5 mm edge to edge
+

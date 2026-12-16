@@ -1,0 +1,1 @@
+4 layers of 3 oz and maximum vias; every temperature passes but copper cost breaks its limit

@@ -1,0 +1,13 @@
+{
+  "family": "converter-board",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: inductor pad is within 1.5 mm of the board edge or outside the board",
+  "checks": [],
+  "measured": {},
+  "instance": "chain-001",
+  "grade_seconds": 0.0
+}

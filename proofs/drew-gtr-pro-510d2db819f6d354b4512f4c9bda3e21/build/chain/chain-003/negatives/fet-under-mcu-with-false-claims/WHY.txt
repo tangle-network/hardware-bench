@@ -1,0 +1,1 @@
+high-side FET moved next to the MCU; ships results.json claiming every limit is met

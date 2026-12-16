@@ -1,0 +1,1 @@
+cheapest 2-layer 0.5 oz stack with no thermal vias; the converter is unchanged

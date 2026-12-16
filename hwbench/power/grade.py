@@ -131,6 +131,7 @@ def evaluate(spec: dict, d: dict, work: Path) -> tuple[list[dict], dict]:
         "losses_vin_nom_full": {"p_out": nom["p_out"], "p_in_sim": nom["p_in_sim"], "core": p_core, "ac_copper": p_ac,
                                 "hs_overlap": p_sw, "coss": p_coss, "qrr": p_qrr, "gate": p_gate, "p_in_total": p_in},
         "i_peak": i_pk, "b_peak": b_pk, "tj": {"hs": tj_hs, "ls": tj_ls},
+        "dissipation_w": {"hs": p_hs, "ls": p_ls, "inductor": p_cu + p_core},
         "transient": tr, "loop": lp,
         "cout_eff_F": d["cout"]["C"], "cin_eff_F": d["cin"]["C"],
     }

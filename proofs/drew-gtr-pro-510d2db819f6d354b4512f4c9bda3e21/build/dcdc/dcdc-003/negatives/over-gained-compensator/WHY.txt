@@ -1,0 +1,1 @@
+type-III gain raised 6x; crossover and phase margin break the loop limits

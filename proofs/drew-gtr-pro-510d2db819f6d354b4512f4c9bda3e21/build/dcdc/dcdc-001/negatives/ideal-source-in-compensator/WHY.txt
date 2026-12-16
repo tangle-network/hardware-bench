@@ -1,0 +1,1 @@
+compensator contains a voltage source pinning COMP; only R and C are allowed
