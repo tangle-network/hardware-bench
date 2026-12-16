@@ -2,8 +2,12 @@
 # One-off probe: nix on the sandbox host and nixpkgs solver attributes.
 set -uo pipefail
 date -u
-echo "NIX_BIN_PATH=$NIX_BIN_PATH"; ls "$NIX_BIN_PATH" | head; ls "${NIX_CLI_LAYER_PATH:-/nonexistent}" 2>/dev/null | head -3
-NIX="$NIX_BIN_PATH/nix"; [ -x "$NIX" ] || NIX="$(ls -d "$NIX_BIN_PATH"/bin/nix 2>/dev/null)"
+echo "NIX_CLI_LAYER_PATH=${NIX_CLI_LAYER_PATH:-}"; ls /nix/clis/bin 2>/dev/null | head -40
+NIX="$(PATH="$NIX_BIN_PATH:$PATH" command -v nix || true)"
+[ -n "$NIX" ] || NIX="$(ls -d /nix/store/*-nix-2*/bin/nix 2>/dev/null | head -1)"
+echo "NIX=$NIX"; which ngspice gmsh ElmerSolver openEMS python3 micromamba conda pip 2>&1
+python3 -c 'import numpy, scipy; print("numpy", numpy.__version__, "scipy", scipy.__version__)' 2>&1
+[ -n "$NIX" ] || exit 5
 "$NIX" --version
 export NIX_CONFIG="experimental-features = nix-command flakes"
 REV=nixos-25.11
