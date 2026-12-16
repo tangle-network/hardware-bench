@@ -1,0 +1,13 @@
+{
+  "family": "rf",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: gap narrower than min_gap 0.3 mm near (4.65, 3.00) mm (6 cells)",
+  "checks": [],
+  "measured": {},
+  "instance": "rf-001",
+  "grade_seconds": 0.0
+}

@@ -1,0 +1,114 @@
+{
+ "image": "ghcr.io/tangle-network/hardware-bench-toolchain@sha256:b99fec95fb251ad9218bec8c83d7b80b6bf19d0e9528066b5745dc7a7c594957",
+ "tasks": [
+  {
+   "id": "rf-001",
+   "family": "rf",
+   "tier": "medium",
+   "seed": 1,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "b5543ccdc83caf05030a8b0c9f71657c30a341178295f264e1d988b0e857ef2b"
+  },
+  {
+   "id": "rf-002",
+   "family": "rf",
+   "tier": "medium",
+   "seed": 2,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "7cd347c04f5b22580765ad601e45f393eb895543e9f8bce74fac216fe25cc1b7"
+  },
+  {
+   "id": "rf-003",
+   "family": "rf",
+   "tier": "hard",
+   "seed": 3,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "a62b02e7528d6ed192cdfd995060a5251e530821cc8199d4aa33dc95ba3e0dc8"
+  },
+  {
+   "id": "rf-004",
+   "family": "rf",
+   "tier": "hard",
+   "seed": 4,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "aa54f5c40e37476cea53f48adaa28e4b7ec889e2898fd15df0c068cc3a15faed"
+  },
+  {
+   "id": "rf-005",
+   "family": "rf",
+   "tier": "easy",
+   "seed": 5,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "946d8175a565558ae7a6671527f5a2afd566f874f9474229b6775c42e1d098ad"
+  },
+  {
+   "id": "rf-006",
+   "family": "rf",
+   "tier": "medium",
+   "seed": 6,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "6d4548849e23400a7ac08eac253e4c0ae39f8d9629d076269694b31b712fb497"
+  },
+  {
+   "id": "rf-007",
+   "family": "rf",
+   "tier": "medium",
+   "seed": 7,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "c7192358bc08769fdae9629548af43eb22beeeab8ed547bac82677c82713d02a"
+  },
+  {
+   "id": "rf-008",
+   "family": "rf",
+   "tier": "hard",
+   "seed": 8,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "fe5e107f4e2c95c927ea4b0e33c07391a5744cb809acb32a5d1e0a5cb1fc6cd3"
+  },
+  {
+   "id": "rf-009",
+   "family": "rf",
+   "tier": "hard",
+   "seed": 9,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "17e34f454402b88282815b3a7cd753e152736b81685c34438dedbd69ad27d674"
+  },
+  {
+   "id": "rf-010",
+   "family": "rf",
+   "tier": "easy",
+   "seed": 10,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "f99a42ff29ee3c4adb5ed9cecfd3ee0ec3996f61c95265a615d3d31caf2e67c2"
+  },
+  {
+   "id": "rf-011",
+   "family": "rf",
+   "tier": "medium",
+   "seed": 11,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "7e0aec68bc33547821cf414be31d854510db71be52c1b7a94fefc7e25009df2a"
+  },
+  {
+   "id": "rf-012",
+   "family": "rf",
+   "tier": "medium",
+   "seed": 12,
+   "proof": "rf3",
+   "commit": "0c6f79934f02d06278f5cc8ea7785cb6e915b24f",
+   "sha256": "8ca72bd7756cce696da40b2108819d435eff6ec0239206a5711ed0a98a86f158"
+  }
+ ],
+ "dropped": []
+}

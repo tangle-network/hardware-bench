@@ -1,0 +1,23 @@
+Wed Dec 16 10:18:04 UTC 2026
+12
+toolchain python3=/usr/bin/python3
+toolchain ngspice=/usr/bin/ngspice
+toolchain gmsh=/usr/bin/gmsh
+toolchain ElmerGrid=/usr/bin/ElmerGrid
+toolchain ElmerSolver=/usr/bin/ElmerSolver
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+disk at start:  4.0G  4.0G under /tmp/hwb-proof-246;   40G under /home/agent/hwb
+[proof 10:18:06] generate rf seeds 1-12
+[proof 10:31:39] generated rf; disk  4.0G   1%
+exported 0 rf tasks to /home/agent/hwb/proof-out/tasks/rf
+[proof 10:31:39] replay
+cp: cannot stat '/home/agent/hwb/proof-out/tasks/*/*/environment/app/.': No such file or directory
+cp: cannot stat '/home/agent/hwb/proof-out/tasks/*/*/solution': No such file or directory
+tools/native-proof.sh: line 59: /home/agent/hwb/proof-out/box/solution/solve.sh: No such file or directory
+bash: /home/agent/hwb/proof-out/box/solution/solve.sh: No such file or directory
+cp: cannot stat '/home/agent/hwb/proof-out/tasks/*/*/tests': No such file or directory
+tools/native-proof.sh: line 59: /home/agent/hwb/proof-out/box/tests/test.sh: No such file or directory
+tools/native-proof.sh: line 71: /home/agent/hwb/proof-out/box/logs/verifier/reward.txt: No such file or directory
+*.reference exit=127 reward=none wall=0s
+Wed Dec 16 10:31:39 UTC 2026

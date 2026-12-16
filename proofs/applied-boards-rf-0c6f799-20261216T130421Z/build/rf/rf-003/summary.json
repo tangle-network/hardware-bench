@@ -1,0 +1,99 @@
+{
+  "id": "rf-003",
+  "seed": 3,
+  "tier": "hard",
+  "attempt": 0,
+  "kind": "lowpass",
+  "substrate": "hydrocarbon-ceramic er3.66 0.762mm",
+  "order": 9,
+  "design_freq_hz": 3220000000.0,
+  "fbw": null,
+  "board_mm": [
+    53.25,
+    7.95
+  ],
+  "passband_hz": [
+    300000000.0,
+    2900000000.0
+  ],
+  "rl_min_db": 14.0,
+  "il_max_db": 0.5,
+  "stopbands": [
+    {
+      "name": "upper",
+      "f1_hz": 3750000000.0,
+      "f2_hz": 8370000000.0,
+      "rej_min_db": 24.0
+    }
+  ],
+  "derive": {
+    "matched_band_hz": [
+      300000000.0,
+      3014210000.0
+    ],
+    "rl_meas_db": 14.68680330999383,
+    "il_meas_db": 0.3337164729197872,
+    "rej_target_db": 25.0
+  },
+  "reference_pass": true,
+  "reference_worst_margin": 0.049057,
+  "reference_grade_s": 591.9,
+  "reference_sim": {
+    "cells": 315792,
+    "mesh": [
+      516,
+      68,
+      9
+    ],
+    "wall_s": 590.3,
+    "sim_time_ns": null,
+    "threads": 4,
+    "rects_simulated": 11,
+    "timesteps": 180000,
+    "mcells_per_s": 96.3,
+    "solver_tail": [
+      "layout ok: 11 rectangles, 7899 metal cells",
+      "simulated in 590.3 s, 315792 cells; max |S21| -0.17 dB at 0.966 GHz; |S11| there -31.56 dB",
+      "wrote /tmp/hwb-proof-246/gen-rf-3/s3a0/ref-fixed-sim/sim/sparams.json and /tmp/hwb-proof-246/gen-rf-3/s3a0/ref-fixed-sim/sim/sparams.csv"
+    ]
+  },
+  "negatives": [
+    {
+      "name": "claims-through-line",
+      "rejected": true,
+      "failed_checks": [
+        "stopband_rejection_upper"
+      ],
+      "error": null,
+      "worst_margin": -0.984256,
+      "candidates_tried": 1
+    },
+    {
+      "name": "near-miss-detuned",
+      "rejected": true,
+      "failed_checks": [
+        "stopband_rejection_upper"
+      ],
+      "error": null,
+      "worst_margin": -0.045469,
+      "candidates_tried": 6
+    },
+    {
+      "name": "drc-sliver",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: metal narrower than min_width 0.3 mm near (7.65, 3.00) mm (6 cells)",
+      "worst_margin": -1.0,
+      "candidates_tried": 1
+    },
+    {
+      "name": "outside-board",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: rects[10] [51.75, 3.15, 53.85, 4.8] leaves the board [0, 53.25] x [0, 7.95] mm",
+      "worst_margin": -1.0,
+      "candidates_tried": 1
+    }
+  ],
+  "build_s": 4079.5
+}

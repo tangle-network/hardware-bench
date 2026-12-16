@@ -1,0 +1,13 @@
+{
+  "family": "rf",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: metal narrower than min_width 0.3 mm near (4.05, 4.35) mm (6 cells)",
+  "checks": [],
+  "measured": {},
+  "instance": "rf-008",
+  "grade_seconds": 0.0
+}

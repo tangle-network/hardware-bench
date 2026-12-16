@@ -88,7 +88,8 @@ echo case.sif > ELMERSOLVER_STARTINFO
 ElmerSolver case.sif 2>&1 | grep -iE 'max|norm|error' | tail -3
 grep -qi 'ALL DONE' <(ElmerSolver case.sif 2>&1)
 
-if python3 -c "import openEMS" 2>/dev/null; then echo "== openEMS short run"
+cat /opt/hwbench/openems-version.txt
+echo "== openEMS short run"
 python3 - <<'EOF'
 from CSXCAD import ContinuousStructure
 from openEMS import openEMS
@@ -107,5 +108,4 @@ fdtd.AddLumpedPort(1, 50, [-1, 0, -2], [1, 0, 2], 'z', 1.0)
 fdtd.Run(d, verbose=0, cleanup=True)
 print("openEMS ran", len(os.listdir(d)) > 0)
 EOF
-else echo "== openEMS not installed (built from source by the RF family)"; fi
 echo "SMOKE OK"

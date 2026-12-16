@@ -1,0 +1,21 @@
+Wed Dec 16 10:42:09 UTC 2026
+12
+toolchain python3=/usr/bin/python3
+toolchain ngspice=/usr/bin/ngspice
+toolchain gmsh=/usr/bin/gmsh
+toolchain ElmerGrid=/usr/bin/ElmerGrid
+toolchain ElmerSolver=/usr/bin/ElmerSolver
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+disk at start:  4.0G  4.0G under /tmp/hwb-proof-246;   40G under /home/agent/hwb
+[proof 10:42:12] generate rf seeds 3,4
+[proof 11:03:44] generated rf; disk  4.0G   1%
+exported 2 rf tasks to /home/agent/hwb/proof-out/tasks/rf
+[proof 11:03:44] replay
+rf-003.reference exit=0 reward=1 wall=192s
+rf-003.neg.claims-through-line exit=0 reward=0 wall=9s
+rf-004.reference exit=0 reward=1 wall=17s
+rf-004.neg.claims-through-line exit=0 reward=0 wall=7s
+determinism rf-003 generator=0.049061 replay=0.049061 same=True
+determinism rf-004 generator=0.050862 replay=0.050862 same=True
+Wed Dec 16 11:07:29 UTC 2026

@@ -1,0 +1,1 @@
+sandbox-us1-1e94b6ef4c70 delivered_milli=12009 OMP=12 nproc=12 cpu.max=1200000 100000 load=11.77 31.80 48.60 disk=40G 40G
