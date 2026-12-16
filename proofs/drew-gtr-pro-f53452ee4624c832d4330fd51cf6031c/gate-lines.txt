@@ -1,0 +1,2 @@
+[proof 07:12:39] building toolchain image
+beelink-gate receipt: sha=e12cdac95e11075e29a8f70ed9d303b3842c8794 install=install exit=4 duration=1552s host=drew-gtr-pro class=normal gtr_bytes=430125 gate_id=drew-gtr-pro-f53452ee4624c832d4330fd51cf6031c

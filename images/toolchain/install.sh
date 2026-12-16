@@ -20,6 +20,7 @@ sed -i -E "s#https?://(archive|security)\.ubuntu\.com/ubuntu/?#https://snapshot.
   /etc/apt/sources.list.d/ubuntu.sources
 grep -q "snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}" /etc/apt/sources.list.d/ubuntu.sources
 rm -rf /var/lib/apt/lists/*
+echo 'Acquire::Retries "6";' > /etc/apt/apt.conf.d/80hwbench-retries
 apt-get update
 PKGS=(
   ca-certificates curl git jq less nano procps time unzip xz-utils zstd gnupg software-properties-common
@@ -49,6 +50,7 @@ if [ -n "${HWBENCH_EXTRA_CA:-}" ]; then
   cp "${HWBENCH_EXTRA_CA}" /usr/local/share/ca-certificates/hwbench-egress.crt && update-ca-certificates >/dev/null
 fi
 add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa
+echo 'Acquire::Retries "6";' > /etc/apt/apt.conf.d/80hwbench-retries
 apt-get update
 command -v curl > /dev/null && fetch_debs elmerfem-csc || echo "fetch_debs skipped for Elmer"
 apt-get install -y --no-install-recommends elmerfem-csc
