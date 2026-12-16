@@ -10,21 +10,22 @@ if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
   [ -n "${http_proxy:-}" ] && echo "Acquire::http::Proxy \"${http_proxy}\";" >> /etc/apt/apt.conf.d/99hwbench-ca
   sed -i 's#http://#https://#g' /etc/apt/sources.list.d/ubuntu.sources
 fi
-if [ -z "${HWBENCH_EXTRA_CA:-}" ] && [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then
-  # Stock ubuntu:24.04 has no CA bundle, and the snapshot service is https only: bootstrap the bundle from the
-  # plain archive first (apt verifies the signed index), then pin everything else to the snapshot.
+# snapshot.ubuntu.com serves only https, and stock ubuntu:24.04 has no CA bundle: bootstrap ca-certificates from the
+# base image's own archive (its version is recorded in the manifest below), then pin the archive to the snapshot.
+if [ -z "${HWBENCH_EXTRA_CA:-}" ]; then
   apt-get update
   apt-get install -y --no-install-recommends ca-certificates
 fi
-apt-get update --snapshot "${APT_SNAPSHOT}"
-apt-get install -y --no-install-recommends --snapshot "${APT_SNAPSHOT}" \
+sed -i -E "s#https?://(archive|security)\.ubuntu\.com/ubuntu/?#https://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/#g" \
+  /etc/apt/sources.list.d/ubuntu.sources
+grep -q "snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}" /etc/apt/sources.list.d/ubuntu.sources
+rm -rf /var/lib/apt/lists/*
+apt-get update
+apt-get install -y --no-install-recommends \
   ca-certificates curl git jq less nano procps time unzip xz-utils zstd gnupg software-properties-common \
   build-essential \
   python3 python3-pip python3-venv python3-numpy python3-scipy python3-h5py python3-matplotlib \
   ngspice \
-  cmake cython3 python3-dev python3-setuptools libhdf5-dev libvtk9-dev libcgal-dev libtinyxml-dev libexpat1-dev \
-  libboost-thread-dev libboost-system-dev libboost-date-time-dev libboost-serialization-dev libboost-chrono-dev \
-  libboost-program-options-dev \
   gmsh python3-gmsh \
   calculix-ccx
 # Elmer FEM from the CSC Elmer PPA (not in the Ubuntu archive).
@@ -34,21 +35,14 @@ fi
 add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa
 apt-get update
 apt-get install -y --no-install-recommends elmerfem-csc
+# Package manifest: one line per installed package, "package<TAB>version<TAB>arch<TAB>sha256 of its .deb", sorted.
+# The Docker image and the Tangle Sandbox snapshot built from this same script must emit identical manifests.
+mkdir -p /opt/hwbench
+dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' | sort | while IFS=$'\t' read -r pkg ver arch; do
+  sha=$(apt-cache show "${pkg}:${arch}=${ver}" 2>/dev/null | awk '/^SHA256:/{print $2; exit}')
+  printf '%s\t%s\t%s\t%s\n' "$pkg" "$ver" "$arch" "${sha:-unknown}"
+done > /opt/hwbench/manifest.tsv
+sha256sum /opt/hwbench/manifest.tsv | cut -d' ' -f1 > /opt/hwbench/manifest.sha256
 rm -rf /var/lib/apt/lists/*
-# openEMS (FDTD) with CSXCAD and their Python bindings: not packaged for Ubuntu 24.04 (Debian ships only the 2019
-# Octave build), so build the pinned openEMS-Project commit from source into /usr/local.
-OPENEMS_PROJECT_SHA=6290cef69450b7624499362012de4c22c0ebb471
-git clone --recurse-submodules https://github.com/thliebig/openEMS-Project.git /tmp/openEMS-Project
-git -C /tmp/openEMS-Project checkout "${OPENEMS_PROJECT_SHA}"
-git -C /tmp/openEMS-Project submodule update --init --recursive
-cmake -S /tmp/openEMS-Project -B /tmp/openEMS-build -DCMAKE_INSTALL_PREFIX=/usr/local -DBUILD_APPCSXCAD=NO -DCMAKE_BUILD_TYPE=Release
-cmake --build /tmp/openEMS-build -j"$(nproc)"
-cmake --install /tmp/openEMS-build || true  # the superbuild installs each subproject during the build
-ldconfig
-export CSXCAD_INSTALL_PATH=/usr/local OPENEMS_INSTALL_PATH=/usr/local
-pip3 install --break-system-packages --no-build-isolation --no-deps /tmp/openEMS-Project/CSXCAD/python
-pip3 install --break-system-packages --no-build-isolation --no-deps /tmp/openEMS-Project/openEMS/python
-echo "openEMS-Project ${OPENEMS_PROJECT_SHA} $(git -C /tmp/openEMS-Project submodule status | tr '\n' ' ')" > /opt/openems-version.txt
-rm -rf /tmp/openEMS-Project /tmp/openEMS-build
 printf 'set ngbehavior=ltpsa\nset num_threads=4\n' > /etc/skel/.spiceinit
 cp /etc/skel/.spiceinit /root/.spiceinit
