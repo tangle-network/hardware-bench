@@ -24,6 +24,7 @@ import numpy as np
 from . import grade, reference, solve
 
 TIER_SLACK = {"easy": 0.35, "medium": 0.15, "hard": 0.05}
+REF_MASS_USE = 0.97
 BOARDS = [(160, 100), (160, 100), (150, 100), (170, 110), (180, 110), (160, 120)]
 LAMINATE_K = [15.0, 20.0, 25.0, 30.0]
 LAMINATE_T = [1.6, 2.0, 2.4]
@@ -163,7 +164,8 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         allowed = np.array([c["rating"] - spec["wall_temp_c"] for c in spec["components"]], dtype=float)
         f = spec["frame"]
         budget_area = spec["frame_mass_max_g"] * 1000.0 / (f["t_mm"] * f["density_g_cm3"])
-        n_cells = int(math.floor(budget_area / plate.a ** 2 - 1e-6))
+        # the reference keeps REF_MASS_USE of the budget, so its mass check has a visible margin too
+        n_cells = int(math.floor(REF_MASS_USE * budget_area / plate.a ** 2))
         t_opt = time.time()
         # two aggregation exponents; keep the layout whose binary cut is cooler in the plate model
         best = None
@@ -214,7 +216,7 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
             neg_summary.append({"name": name, "rejected": not r["pass"], "worst_margin": r["worst_margin"],
                                 "failed_checks": [c["name"] for c in r["checks"] if not c["pass"]], "error": r["error"]})
         # difficulty probe: the quick textbook layout (not a negative control; it may pass on easy tiers)
-        rb, _ = _grade(final, reference.bars(final, budget_area), work, "baseline-bars")
+        rb, _ = _grade(final, reference.bars(final, plate, budget_area), work, "baseline-bars")
         summary = {"id": final["id"], "seed": seed, "tier": tier, "attempt": attempt,
                    "board": [final["board"]["w_mm"], final["board"]["h_mm"]], "frame": final["frame"]["material"],
                    "components": len(final["components"]), "keepouts": len(final["keepouts"]),
@@ -275,7 +277,7 @@ def negatives(inst, plate, dens, n_cells, polys, res_ref, gb, gf, work):
                 [polys + [[[W - 5, H / 2 - 5], [W + 5, H / 2 - 5], [W + 5, H / 2 + 5], [W - 5, H / 2 + 5]]]], {}))
     # rule break: a self-intersecting outline
     out.append(("self-intersecting-outline", "the reference plus a bow-tie outline that crosses itself",
-                [polys + [[[W / 2 - 5, H / 2 - 5], [W / 2 + 5, H / 2 + 5], [W / 2 + 5, H / 2 - 5], [W / 2 - 5, H / 2 + 5]]]], {}))
+                [polys + [[[W / 2 - 5, H / 2 - 5], [W / 2 + 5, H / 2 + 5], [W / 2 + 5, H / 2 - 5], [W / 2 - 5, H / 2 + 2]]]], {}))
     return out
 
 

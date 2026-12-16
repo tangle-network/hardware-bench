@@ -161,10 +161,11 @@ def rectangles(p: Plate, cells: np.ndarray) -> list[list[list[float]]]:
     return [[[i0 * a, j0 * a], [i1 * a, j0 * a], [i1 * a, j1 * a], [i0 * a, j1 * a]] for i0, j0, i1, j1 in sorted(out)]
 
 
-def bars(inst: dict, area_budget_mm2: float) -> list[list[list[float]]]:
+def bars(inst: dict, p: Plate, area_budget_mm2: float) -> list[list[list[float]]]:
     """A quick textbook layout: one straight bar per component to its nearest clamped edge, width in
-    proportion to the component's power, total area at 98 % of the budget. Used only as a difficulty probe."""
-    W, H = inst["board"]["w_mm"], inst["board"]["h_mm"]
+    proportion to the component's power, total area within the budget, cut around the keep-outs.
+    Used only as a difficulty probe."""
+    H = inst["board"]["h_mm"]
     plan = []
     for c in inst["components"]:
         cx, cy = (c["x0"] + c["x1"]) / 2, (c["y0"] + c["y1"]) / 2
@@ -175,15 +176,20 @@ def bars(inst: dict, area_budget_mm2: float) -> list[list[list[float]]]:
             dist = abs(cy - ey) + abs(x - cx)
             if best is None or dist < best[0]:
                 best = (dist, x, ey)
-        _, x, ey = best
-        plan.append((c, x, ey))
-    lengths = np.array([abs((c["y0"] + c["y1"]) / 2 - ey) + (c["y1"] - c["y0"]) / 2 for c, _, ey in plan])
-    pw = np.array([c["power_w"] for c, _, _ in plan])
-    scale = 0.98 * area_budget_mm2 / float(np.sum(pw * lengths))
-    polys = []
-    for (c, x, ey), L, P in zip(plan, lengths, pw):
-        w = min(P * scale, W)
-        xa, xb = max(0.0, x - w / 2), min(W, x + w / 2)
-        ya, yb = (0.0, c["y1"]) if ey == 0.0 else (c["y0"], H)
-        polys.append([[xa, ya], [xb, ya], [xb, yb], [xa, yb]])
-    return polys
+        plan.append((c, best[1], best[2]))
+    xc, yc = (p.ii + 0.5) * p.a, (p.jj + 0.5) * p.a
+    n_max = int(area_budget_mm2 / p.a ** 2)
+
+    def cells(scale):
+        sel = np.zeros(p.ne, dtype=bool)
+        for c, x, ey in plan:
+            w = c["power_w"] * scale
+            ya, yb = (0.0, c["y1"]) if ey == 0.0 else (c["y0"], H)
+            sel |= (np.abs(xc - x) <= w / 2) & (yc >= ya) & (yc <= yb)
+        return sel & p.design
+
+    lo, hi = 0.0, 1e3
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if cells(mid).sum() <= n_max else (lo, mid)
+    return rectangles(p, cells(lo))
