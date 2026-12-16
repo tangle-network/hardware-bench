@@ -1,0 +1,97 @@
+{
+  "family": "thermal",
+  "pass": false,
+  "reward": 0,
+  "score": -0.018408,
+  "worst_margin": -0.018408,
+  "checkerSandboxId": null,
+  "error": null,
+  "checks": [
+    {
+      "name": "case_rise_FPGA_U1",
+      "value": 30.552251,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.018408,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DDR_U2",
+      "value": 21.282374000000004,
+      "limit": 25.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.148705,
+      "pass": true
+    },
+    {
+      "name": "case_rise_DCDC_U3",
+      "value": 39.379369999999994,
+      "limit": 50.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.212413,
+      "pass": true
+    },
+    {
+      "name": "case_rise_LDO_U4",
+      "value": 14.380882,
+      "limit": 60.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": 0.760319,
+      "pass": true
+    },
+    {
+      "name": "frame_mass",
+      "value": 39.05886,
+      "limit": 48.7,
+      "kind": "max",
+      "unit": "g",
+      "margin": 0.19797,
+      "pass": true
+    },
+    {
+      "name": "frame_area_in_keepouts",
+      "value": 0,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 1.0,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "component_case_temp_c": {
+      "FPGA_U1": 95.552251,
+      "DDR_U2": 86.282374,
+      "DCDC_U3": 104.37937,
+      "LDO_U4": 79.380882
+    },
+    "component_mean_temp_c": {
+      "FPGA_U1": 89.95457868165681,
+      "DDR_U2": 84.8382385075188,
+      "DCDC_U3": 98.49419802531645,
+      "LDO_U4": 78.33112129411764
+    },
+    "card_t_max_c": 104.37937,
+    "wall_temp_c": 65.0,
+    "frame_area_mm2": 4369.0,
+    "frame_mass_g": 39.05886,
+    "polygons": 103,
+    "mesh": {
+      "nodes": 19583,
+      "triangles": 38664,
+      "surfaces": 148,
+      "clamp_length_mm": [
+        143.0,
+        140.0
+      ],
+      "mesh_s": 1.52
+    },
+    "elmer_s": 1.83
+  },
+  "instance": "thermal-006",
+  "grade_seconds": 3.4
+}

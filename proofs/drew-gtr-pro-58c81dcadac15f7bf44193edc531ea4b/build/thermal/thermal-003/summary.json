@@ -1,0 +1,97 @@
+{
+  "id": "thermal-003",
+  "seed": 3,
+  "tier": "hard",
+  "attempt": 0,
+  "board": [
+    170,
+    110
+  ],
+  "frame": "Cu C110",
+  "components": 5,
+  "keepouts": 3,
+  "clamps": [
+    [
+      "top",
+      17,
+      166
+    ],
+    [
+      "bottom",
+      20,
+      164
+    ]
+  ],
+  "total_power_w": 78.5,
+  "reference_pass": true,
+  "reference_worst_margin": 0.030131,
+  "reference_grade_s": 2.4,
+  "reference_polygons": 76,
+  "reference_optimize_s": 37.8,
+  "reference_mesh_nodes": 24377,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -0.055408,
+    "failed_checks": [
+      "case_rise_SoC_U1"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -5.324658,
+      "failed_checks": [
+        "case_rise_SoC_U1",
+        "case_rise_CPLD_U2",
+        "case_rise_LDO_U3",
+        "case_rise_LDO_U4",
+        "case_rise_CPLD_U5"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.015505,
+      "failed_checks": [
+        "case_rise_SoC_U1"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.067001,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -16199.0,
+      "failed_checks": [
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 76: vertex (175, 50) lies outside the card [0, 170] x [0, 110] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 76: the outline intersects itself"
+    }
+  ],
+  "build_s": 59.4
+}
