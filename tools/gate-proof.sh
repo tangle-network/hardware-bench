@@ -18,7 +18,7 @@ log() { echo "[proof $(date -u +%H:%M:%S)] $*"; }
 if [ -n "${HWBENCH_IMAGE:-}" ]; then
   IMG="$HWBENCH_IMAGE"; docker pull -q "$IMG" || exit 75
 else
-  IMG=hwbench-toolchain:proof
+  IMG="hwbench-toolchain:proof-$$"  # per run: concurrent gates on one host must not race for one tag
   log "building toolchain image"
   t0=$(date +%s)
   docker build --progress=plain -t "$IMG" images/toolchain > "$OUT/image-build.log" 2>&1 || { tail -80 "$OUT/image-build.log"; exit 4; }
