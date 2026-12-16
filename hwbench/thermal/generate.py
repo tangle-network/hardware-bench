@@ -24,7 +24,7 @@ import numpy as np
 from . import grade, reference, solve
 
 TIER_SLACK = {"easy": 0.35, "medium": 0.15, "hard": 0.05}
-REF_MASS_USE = 0.97
+REF_MASS_USE = 0.99
 BOARDS = [(160, 100), (160, 100), (150, 100), (170, 110), (180, 110), (160, 120)]
 LAMINATE_K = [15.0, 20.0, 25.0, 30.0]
 LAMINATE_T = [1.6, 2.0, 2.4]
@@ -141,11 +141,11 @@ def _grade(inst, polys, work: Path, tag: str, extra: dict | None = None):
     return grade.grade(inst, d, work / tag / "verifier", work / tag / "sim"), d
 
 
-def _floor2(x: float) -> float:
-    """Round down to 2 significant figures."""
+def _floor3(x: float) -> float:
+    """Round down to 3 significant figures (keeps the tier slack within about 1 %)."""
     if x <= 0:
         return 0.0
-    e = math.floor(math.log10(x)) - 1
+    e = math.floor(math.log10(x)) - 2
     return math.floor(x / 10 ** e) * 10 ** e
 
 
@@ -186,7 +186,7 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
         rise = np.array([c["value"] for c in res0["checks"] if c["name"].startswith("case_rise_")])
         s = float(np.max(rise / allowed))
         alpha = 1.0 / (s * (1.0 + TIER_SLACK[tier]))
-        powers = [_floor2(alpha * p) for p in rel]
+        powers = [_floor3(alpha * p) for p in rel]
         final = _instance(spec, powers, False)
         res1, _ = _grade(final, polys, work, "ref-final")
         if not res1["pass"]:
