@@ -1,0 +1,13 @@
+{
+  "family": "thermal",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: polygon 38: vertex (175, 50) lies outside the card [0, 170] x [0, 110] mm",
+  "checks": [],
+  "measured": {},
+  "instance": "thermal-010",
+  "grade_seconds": 0.0
+}

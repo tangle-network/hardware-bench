@@ -1,0 +1,91 @@
+{
+  "id": "thermal-001",
+  "seed": 1,
+  "tier": "medium",
+  "attempt": 0,
+  "board": [
+    160,
+    120
+  ],
+  "frame": "Al 6061-T6",
+  "components": 4,
+  "keepouts": 3,
+  "clamps": [
+    [
+      "top",
+      20,
+      152
+    ]
+  ],
+  "total_power_w": 10.22,
+  "reference_pass": true,
+  "reference_worst_margin": 0.010052,
+  "reference_grade_s": 2.8,
+  "reference_polygons": 101,
+  "reference_optimize_s": 71.2,
+  "reference_mesh_nodes": 24760,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -0.047248,
+    "failed_checks": [
+      "case_rise_DDR_U4"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -4.375228,
+      "failed_checks": [
+        "case_rise_GPU_U1",
+        "case_rise_PHY_U2",
+        "case_rise_LDO_U3",
+        "case_rise_DDR_U4"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.020236,
+      "failed_checks": [
+        "case_rise_GPU_U1"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.089084,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -20899.0,
+      "failed_checks": [
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 101: vertex (165, 55) lies outside the card [0, 160] x [0, 120] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 101: the outline intersects itself"
+    }
+  ],
+  "build_s": 98.8
+}

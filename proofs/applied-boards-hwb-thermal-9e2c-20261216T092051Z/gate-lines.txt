@@ -1,0 +1,29 @@
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+[proof 09:20:53] generate thermal seeds 1-12
+[proof 09:25:10] generated thermal; disk  4.0G   1%
+[proof 09:25:10] replay
+thermal-001.reference exit=0 reward=1 wall=2s
+thermal-001.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-002.reference exit=0 reward=1 wall=3s
+thermal-002.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-003.reference exit=0 reward=1 wall=2s
+thermal-003.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-004.reference exit=0 reward=1 wall=2s
+thermal-004.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-005.reference exit=0 reward=1 wall=2s
+thermal-005.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-006.reference exit=0 reward=1 wall=2s
+thermal-006.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-007.reference exit=0 reward=1 wall=2s
+thermal-007.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-008.reference exit=0 reward=1 wall=2s
+thermal-008.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-009.reference exit=0 reward=1 wall=2s
+thermal-009.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-010.reference exit=0 reward=1 wall=2s
+thermal-010.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-011.reference exit=0 reward=1 wall=3s
+thermal-011.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-012.reference exit=0 reward=1 wall=2s
+thermal-012.neg.faked-results-no-frame exit=0 reward=0 wall=2s
