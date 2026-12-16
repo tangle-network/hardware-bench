@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Proof run on a Docker-capable gate host (BEELINK_GATE_SANDBOX=0 beelink-gate auto ... -- tools/gate-proof.sh ...):
+#   1. build the toolchain image (or pull HWBENCH_IMAGE when set) and print its id and versions
+#   2. generate instances for each family inside it (reference must pass, every negative control must fail)
+#   3. export them as Harbor tasks
+#   4. replay, Harbor-style in fresh containers: the reference via solution/solve.sh and one negative control
+#      per task, each graded by tests/test.sh exactly as the checker box runs it
+#   5. print the build summaries and replay receipts as a base64 tar between markers
+# usage: tools/gate-proof.sh <family:seeds>... e.g. dcdc:1-4
+set -uo pipefail
+cd "$(dirname "$0")/.."
+ROOT="$PWD"
+OUT="$ROOT/proof-out"
+rm -rf "$OUT"; mkdir -p "$OUT"
+date -u; nproc; free -g | head -2
+log() { echo "[proof $(date -u +%H:%M:%S)] $*"; }
+
+if [ -n "${HWBENCH_IMAGE:-}" ]; then
+  IMG="$HWBENCH_IMAGE"; docker pull -q "$IMG" || exit 75
+else
+  IMG=hwbench-toolchain:proof
+  log "building toolchain image"
+  t0=$(date +%s)
+  docker build --progress=plain -t "$IMG" images/toolchain > "$OUT/image-build.log" 2>&1 || { tail -80 "$OUT/image-build.log"; exit 4; }
+  log "image built in $(( $(date +%s) - t0 ))s"
+fi
+docker image inspect ubuntu:24.04 --format "base {{index .RepoDigests 0}}" 2>/dev/null | tee "$OUT/base.txt"
+docker image inspect "$IMG" --format 'image {{.Id}} size {{.Size}}' | tee "$OUT/image.txt"
+docker run --rm "$IMG" cat /opt/hwbench/toolchain-versions.txt > "$OUT/toolchain-versions.txt" 2>&1
+grep -E 'ngspice|gmsh|ELMER|Version|python ok|SMOKE' "$OUT/toolchain-versions.txt" | head -20
+
+UIDGID="$(id -u):$(id -g)"
+drun() { docker run --rm --user "$UIDGID" -e HOME=/tmp -e HWBENCH_THREADS="$(nproc)" -e PYTHONPATH=/w -v "$ROOT":/w -w /w "$IMG" "$@"; }
+
+rc=0
+for spec in "$@"; do
+  fam="${spec%%:*}"; seeds="${spec#*:}"
+  case "$fam" in
+    dcdc) pkg=power ;;
+    *) pkg="$fam" ;;
+  esac
+  mkdir -p "$OUT/build/$fam" "$OUT/harbor"
+  log "generate $fam seeds $seeds"
+  t0=$(date +%s)
+  # one generator process per seed, up to HWBENCH_GEN_PAR at once (each grade already uses several threads)
+  python3 - "$seeds" <<'EOF' > "$OUT/seeds-$fam.txt"
+import sys
+out=[]
+for part in sys.argv[1].split(","):
+    a,_,b=part.partition("-"); out+=range(int(a),int(b or a)+1)
+print("\n".join(map(str,out)))
+EOF
+  xargs -P "${HWBENCH_GEN_PAR:-2}" -I{} bash -c "$(declare -f drun); IMG='$IMG' ROOT='$ROOT' UIDGID='$UIDGID'; \
+    drun python3 -m hwbench.$pkg.generate --seeds {} --out /w/proof-out/build/$fam --work /tmp/gen-{} > '$OUT/build/$fam/gen-{}.log' 2>&1" \
+    < "$OUT/seeds-$fam.txt"
+  log "generated $fam in $(( $(date +%s) - t0 ))s"
+  cat "$OUT"/build/$fam/*/summary.json 2>/dev/null | python3 -c '
+import json,sys
+txt=sys.stdin.read().replace("}\n{","}\x00{")
+for s in filter(None, txt.split("\x00")):
+    d=json.loads(s); n=d.get("negatives",[])
+    print(d["id"], d["tier"], "ref", d["reference_pass"], "margin", round(d["reference_worst_margin"],4),
+          "grade_s", d["reference_grade_s"], "neg", sum(x["rejected"] for x in n), "/", len(n), "build_s", d["build_s"])'
+  for f in "$OUT"/build/$fam/gen-*.log; do grep -hE "error|Traceback|fails" "$f" | head -3; done
+  drun python3 -m hwbench.$pkg.harbor_export --built /w/proof-out/build/$fam --out /w/proof-out/harbor/$fam --image "$IMG" || rc=1
+done
+
+# Harbor-style replay: fresh container from the task's environment, the agent's files, then tests/ copied in.
+replay() {  # <task dir> <design source dir or "solution"> <label>
+  local task="$1" src="$2" label="$3" tag cid reward
+  tag="hwb-task-$(basename "$task" | tr 'A-Z' 'a-z')"
+  docker build -q -t "$tag" "$task/environment" > /dev/null || { echo "$label BUILD-FAIL"; return 1; }
+  cid=$(docker create "$tag" sleep 3600); docker start "$cid" > /dev/null
+  if [ "$src" = solution ]; then
+    docker cp "$task/solution" "$cid:/solution" && docker exec "$cid" bash /solution/solve.sh
+  else
+    docker cp "$src/." "$cid:/app/design/"
+  fi
+  docker cp "$task/tests" "$cid:/tests"
+  local t0=$(date +%s)
+  docker exec -e CHECKER_SANDBOX_ID="gate-replay" "$cid" bash /tests/test.sh > "$OUT/replay/$label.log" 2>&1; local ec=$?
+  reward=$(docker exec "$cid" cat /logs/verifier/reward.txt 2>/dev/null | tr -d '\n')
+  docker cp "$cid:/logs/verifier/metrics.json" "$OUT/replay/$label.metrics.json" 2>/dev/null
+  docker rm -f "$cid" > /dev/null
+  echo "$label exit=$ec reward=${reward:-none} wall=$(( $(date +%s) - t0 ))s"
+}
+mkdir -p "$OUT/replay"
+log "replay"
+for task in "$OUT"/harbor/*/*/; do
+  task="${task%/}"; id=$(basename "$task"); fam=$(basename "$(dirname "$task")")
+  r=$(replay "$task" solution "$id.reference"); echo "$r"; [[ "$r" == *"reward=1"* ]] || rc=1
+  neg=$(ls -d "$OUT/build/$fam/$id/negatives/"*/ 2>/dev/null | head -${HWBENCH_NEG_REPLAY:-1})
+  for nd in $neg; do
+    nd="${nd%/}"
+    r=$(replay "$task" "$nd" "$id.neg.$(basename "$nd")"); echo "$r"; [[ "$r" == *"reward=0"* ]] || rc=1
+  done
+done
+
+echo "=====HWB-EXPORT-BEGIN proof-out"
+tar -czf - --exclude='*/sim/*' -C "$ROOT" proof-out | base64 -w 0; echo
+echo "=====HWB-EXPORT-END"
+date -u
+exit $rc

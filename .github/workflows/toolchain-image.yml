@@ -1,0 +1,31 @@
+# Publishes the toolchain image to ghcr.io/tangle-network/hardware-bench-toolchain and prints its digest.
+# Harbor tasks build FROM that digest; the checker box pulls it by digest.
+name: toolchain-image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [images/toolchain/**]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: images/toolchain
+          push: true
+          tags: ghcr.io/tangle-network/hardware-bench-toolchain:${{ github.sha }}
+      - run: |
+          echo "image ghcr.io/tangle-network/hardware-bench-toolchain@${{ steps.push.outputs.digest }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          docker run --rm ghcr.io/tangle-network/hardware-bench-toolchain@${{ steps.push.outputs.digest }} cat /opt/hwbench/toolchain-versions.txt | tee -a "$GITHUB_STEP_SUMMARY"
