@@ -20,6 +20,7 @@ sed -i -E "s#https?://(archive|security)\.ubuntu\.com/ubuntu/?#https://snapshot.
   /etc/apt/sources.list.d/ubuntu.sources
 grep -q "snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}" /etc/apt/sources.list.d/ubuntu.sources
 rm -rf /var/lib/apt/lists/*
+echo 'Acquire::Retries "6";' > /etc/apt/apt.conf.d/80hwbench-retries
 apt-get update
 PKGS=(
   ca-certificates curl git jq less nano procps time unzip xz-utils zstd gnupg software-properties-common
@@ -32,9 +33,9 @@ PKGS=(
 # snapshot.ubuntu.com serves .debs about 13x slower than the archive. The snapshot index still decides every version and
 # sha256; the .debs are fetched in parallel from the archive pool (same paths), falling back to the snapshot on a miss,
 # and apt verifies each file against the snapshot index before installing.
-fetch_debs() {
+fetch_debs() {  # <packages...>; a .deb not under the snapshot URL (the Elmer PPA) keeps its own URL
   local dir=/var/cache/apt/archives
-  apt-get install -y --no-install-recommends --print-uris "${PKGS[@]}" | grep -E "^'https?://" \
+  apt-get install -y --no-install-recommends --print-uris "$@" | grep -E "^'https?://" \
     | while read -r url file _size _sum; do
         url="${url//\'/}"
         echo "${url#*snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/} $url $file"
@@ -42,14 +43,16 @@ fetch_debs() {
     | xargs -P 8 -n 3 sh -c 'curl -fsSL --retry 3 -o "'"$dir"'/$2.part" "http://archive.ubuntu.com/ubuntu/$0" \
         || curl -fsSL --retry 3 -o "'"$dir"'/$2.part" "$1"; mv "'"$dir"'/$2.part" "'"$dir"'/$2"'
 }
-command -v curl > /dev/null && fetch_debs || echo "fetch_debs skipped; apt downloads from the snapshot"
+command -v curl > /dev/null && fetch_debs "${PKGS[@]}" || echo "fetch_debs skipped; apt downloads from the snapshot"
 apt-get install -y --no-install-recommends "${PKGS[@]}"
 # Elmer FEM from the CSC Elmer PPA (not in the Ubuntu archive).
 if [ -n "${HWBENCH_EXTRA_CA:-}" ]; then
   cp "${HWBENCH_EXTRA_CA}" /usr/local/share/ca-certificates/hwbench-egress.crt && update-ca-certificates >/dev/null
 fi
 add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa
+echo 'Acquire::Retries "6";' > /etc/apt/apt.conf.d/80hwbench-retries
 apt-get update
+command -v curl > /dev/null && fetch_debs elmerfem-csc || echo "fetch_debs skipped for Elmer"
 apt-get install -y --no-install-recommends elmerfem-csc
 # Package manifest: one line per installed package, "package<TAB>version<TAB>arch<TAB>sha256 of its .deb", sorted.
 # The Docker image and the Tangle Sandbox snapshot built from this same script must emit identical manifests.
