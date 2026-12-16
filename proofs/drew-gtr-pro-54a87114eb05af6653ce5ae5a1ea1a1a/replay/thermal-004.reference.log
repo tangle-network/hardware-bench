@@ -1,0 +1,9 @@
+[hwbench] family=thermal pass=True worst_margin=0.000156 error=None
+PASS case_rise_FPGA_U1: 22.052791 (max 30.0 K above wall)
+PASS case_rise_DCDC_U2: 17.298092999999994 (max 50.0 K above wall)
+PASS case_rise_PHY_U3: 28.907094999999998 (max 40.0 K above wall)
+PASS case_rise_DDR_U4: 22.913352000000003 (max 25.0 K above wall)
+PASS case_rise_PHY_U5: 31.488180999999997 (max 35.0 K above wall)
+PASS case_rise_DCDC_U6: 16.809079999999994 (max 55.0 K above wall)
+PASS frame_mass: 33.59475 (max 33.6 g)
+PASS frame_area_in_keepouts: 0 (max 0.01 mm^2)

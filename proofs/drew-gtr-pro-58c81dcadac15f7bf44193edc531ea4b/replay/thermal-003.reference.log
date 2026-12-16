@@ -1,0 +1,8 @@
+[hwbench] family=thermal pass=True worst_margin=0.030131 error=None
+PASS case_rise_SoC_U1: 47.52861 (max 50.0 K above wall)
+PASS case_rise_CPLD_U2: 18.515283999999994 (max 40.0 K above wall)
+PASS case_rise_LDO_U3: 31.196331999999998 (max 70.0 K above wall)
+PASS case_rise_LDO_U4: 40.607732999999996 (max 70.0 K above wall)
+PASS case_rise_CPLD_U5: 30.489660999999998 (max 40.0 K above wall)
+PASS frame_mass: 71.77032 (max 74.0 g)
+PASS frame_area_in_keepouts: 0 (max 0.01 mm^2)

@@ -38,10 +38,11 @@ class SolverError(Exception):
     """The solver could not run on a well-formed design (the run is graded as a fail with this reason)."""
 
 
-def run(cmd: list[str], cwd: Path, timeout: float, log: Path | None = None) -> subprocess.CompletedProcess:
+def run(cmd: list[str], cwd: Path, timeout: float, log: Path | None = None,
+        env: dict | None = None) -> subprocess.CompletedProcess:
     t0 = time.time()
     try:
-        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired as exc:
         raise SolverError(f"{cmd[0]} exceeded {timeout:.0f}s") from exc
     if log is not None:

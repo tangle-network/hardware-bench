@@ -1,0 +1,95 @@
+{
+  "id": "thermal-006",
+  "seed": 6,
+  "tier": "medium",
+  "attempt": 0,
+  "board": [
+    150,
+    100
+  ],
+  "frame": "Cu C110",
+  "components": 4,
+  "keepouts": 2,
+  "clamps": [
+    [
+      "bottom",
+      4,
+      147
+    ],
+    [
+      "top",
+      4,
+      144
+    ]
+  ],
+  "total_power_w": 30.53,
+  "reference_pass": true,
+  "reference_worst_margin": 0.010175,
+  "reference_grade_s": 3.0,
+  "reference_polygons": 112,
+  "reference_optimize_s": 38.4,
+  "reference_mesh_nodes": 20126,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -0.068898,
+    "failed_checks": [
+      "case_rise_FPGA_U1"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -3.022305,
+      "failed_checks": [
+        "case_rise_FPGA_U1",
+        "case_rise_DDR_U2",
+        "case_rise_DCDC_U3"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.018408,
+      "failed_checks": [
+        "case_rise_FPGA_U1"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.088954,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -19199.0,
+      "failed_checks": [
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 112: vertex (155, 45) lies outside the card [0, 150] x [0, 100] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 112: the outline intersects itself"
+    }
+  ],
+  "build_s": 65.3
+}
