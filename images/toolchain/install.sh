@@ -3,6 +3,8 @@
 set -euo pipefail
 APT_SNAPSHOT="${APT_SNAPSHOT:-20261215T000000Z}"
 export DEBIAN_FRONTEND=noninteractive
+# snapshot.ubuntu.com is slow and answers 503 under load (gate drew-gtr-pro-0d5cb2939f4345eec83c03fb50987867): retry each fetch
+echo 'Acquire::Retries "20";' > /etc/apt/apt.conf.d/80hwbench-retries
 # Behind a TLS-intercepting egress proxy (Tangle Sandbox dev runs), trust its CA for apt.
 if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
   echo "Acquire::https::CaInfo \"${HWBENCH_EXTRA_CA}\";" > /etc/apt/apt.conf.d/99hwbench-ca
