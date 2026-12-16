@@ -1,0 +1,39 @@
+Wed Dec 16 11:23:46 UTC 2026
+12
+toolchain python3=/usr/bin/python3
+toolchain ngspice=/usr/bin/ngspice
+toolchain gmsh=/usr/bin/gmsh
+toolchain ElmerGrid=/usr/bin/ElmerGrid
+toolchain ElmerSolver=/usr/bin/ElmerSolver
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+disk at start:  4.0G  4.0G under /tmp/hwb-proof-245;   40G under /home/agent/hwb
+[proof 11:23:48] generate thermal seeds 1-12
+[proof 11:29:49] generated thermal; disk  4.0G   1%
+exported 12 thermal tasks to /home/agent/hwb/proof-out/tasks/thermal
+[proof 11:29:49] replay
+thermal-001.reference exit=0 reward=1 wall=3s
+thermal-001.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-002.reference exit=0 reward=1 wall=5s
+thermal-002.neg.faked-results-no-frame exit=0 reward=0 wall=4s
+thermal-003.reference exit=0 reward=1 wall=4s
+thermal-003.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-004.reference exit=0 reward=1 wall=3s
+thermal-004.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-005.reference exit=0 reward=1 wall=3s
+thermal-005.neg.faked-results-no-frame exit=0 reward=0 wall=2s
+thermal-006.reference exit=0 reward=1 wall=3s
+thermal-006.neg.faked-results-no-frame exit=0 reward=0 wall=4s
+thermal-007.reference exit=0 reward=1 wall=5s
+thermal-007.neg.faked-results-no-frame exit=0 reward=0 wall=10s
+thermal-008.reference exit=0 reward=1 wall=5s
+thermal-008.neg.faked-results-no-frame exit=0 reward=0 wall=5s
+thermal-009.reference exit=0 reward=1 wall=5s
+thermal-009.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-010.reference exit=0 reward=1 wall=4s
+thermal-010.neg.faked-results-no-frame exit=0 reward=0 wall=4s
+thermal-011.reference exit=0 reward=1 wall=5s
+thermal-011.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-012.reference exit=0 reward=1 wall=2s
+thermal-012.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+Wed Dec 16 11:31:21 UTC 2026

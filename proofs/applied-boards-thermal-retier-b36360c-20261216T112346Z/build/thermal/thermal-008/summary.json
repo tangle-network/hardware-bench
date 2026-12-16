@@ -1,0 +1,98 @@
+{
+  "id": "thermal-008",
+  "seed": 8,
+  "tier": "hard",
+  "attempt": 0,
+  "board": [
+    160,
+    100
+  ],
+  "frame": "Al 6061-T6",
+  "components": 6,
+  "keepouts": 2,
+  "clamps": [
+    [
+      "top",
+      3,
+      157
+    ],
+    [
+      "bottom",
+      41,
+      109
+    ]
+  ],
+  "total_power_w": 26.25,
+  "reference_pass": true,
+  "reference_worst_margin": 0.01,
+  "reference_grade_s": 3.2,
+  "reference_polygons": 91,
+  "reference_optimize_s": 60.8,
+  "reference_mesh_nodes": 21251,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -0.228439,
+    "failed_checks": [
+      "case_rise_FPGA_U1",
+      "case_rise_CPLD_U5"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -3.194067,
+      "failed_checks": [
+        "case_rise_FPGA_U1",
+        "case_rise_CPLD_U2",
+        "case_rise_CPLD_U3",
+        "case_rise_CPLD_U5",
+        "case_rise_CPLD_U6"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.021228,
+      "failed_checks": [
+        "case_rise_FPGA_U1"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.089099,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -26399.0,
+      "failed_checks": [
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 91: vertex (165, 45) lies outside the card [0, 160] x [0, 100] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 91: the outline intersects itself"
+    }
+  ],
+  "build_s": 94.4
+}

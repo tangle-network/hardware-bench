@@ -1,0 +1,119 @@
+{
+  "family": "thermal",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -4.740224,
+  "checkerSandboxId": "native-replay",
+  "error": null,
+  "checks": [
+    {
+      "name": "case_rise_GPU_U1",
+      "value": 143.50559,
+      "limit": 25.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -4.740224,
+      "pass": false
+    },
+    {
+      "name": "case_rise_PHY_U2",
+      "value": 55.21418,
+      "limit": 35.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.577548,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DCDC_U3",
+      "value": 109.30954,
+      "limit": 50.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -1.186191,
+      "pass": false
+    },
+    {
+      "name": "case_rise_PHY_U4",
+      "value": 78.13075,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -1.604358,
+      "pass": false
+    },
+    {
+      "name": "case_rise_PHY_U5",
+      "value": 72.09499,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -1.403166,
+      "pass": false
+    },
+    {
+      "name": "case_rise_CPLD_U6",
+      "value": 93.86507,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -2.128836,
+      "pass": false
+    },
+    {
+      "name": "frame_mass",
+      "value": 0.0,
+      "limit": 72.0,
+      "kind": "max",
+      "unit": "g",
+      "margin": 1.0,
+      "pass": true
+    },
+    {
+      "name": "frame_area_in_keepouts",
+      "value": 0,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 1.0,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "component_case_temp_c": {
+      "GPU_U1": 213.50559,
+      "PHY_U2": 125.21418,
+      "DCDC_U3": 179.30954,
+      "PHY_U4": 148.13075,
+      "PHY_U5": 142.09499,
+      "CPLD_U6": 163.86507
+    },
+    "component_mean_temp_c": {
+      "GPU_U1": 190.32247597239652,
+      "PHY_U2": 120.47645795918368,
+      "DCDC_U3": 174.22446659388646,
+      "PHY_U4": 137.20341633027525,
+      "PHY_U5": 133.25653764705882,
+      "CPLD_U6": 160.8889442168675
+    },
+    "card_t_max_c": 213.50559,
+    "wall_temp_c": 70.0,
+    "frame_area_mm2": 0,
+    "frame_mass_g": 0.0,
+    "polygons": 0,
+    "mesh": {
+      "nodes": 23036,
+      "triangles": 45510,
+      "surfaces": 10,
+      "clamp_length_mm": [
+        136.0,
+        73.0
+      ],
+      "mesh_s": 1.5
+    },
+    "elmer_s": 2.17
+  },
+  "instance": "thermal-009",
+  "grade_seconds": 3.7
+}

@@ -1,0 +1,40 @@
+{
+  "id": "chain-003",
+  "seed": 3,
+  "tier": "hard",
+  "attempt": 1,
+  "reference_pass": true,
+  "reference_worst_margin": 0.0,
+  "reference_grade_s": 4.8,
+  "negatives": [
+    {
+      "name": "thin-copper",
+      "rejected": true,
+      "failed_checks": [
+        "efficiency_with_board_copper"
+      ],
+      "error": null
+    },
+    {
+      "name": "fet-under-mcu-with-false-claims",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: hs and inductor pads are closer than 1.5 mm edge to edge"
+    },
+    {
+      "name": "over-copper-budget",
+      "rejected": true,
+      "failed_checks": [
+        "board_copper_cost"
+      ],
+      "error": null
+    },
+    {
+      "name": "overlapping-parts",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: inductor pad is within 1.5 mm of the board edge or outside the board"
+    }
+  ],
+  "build_s": 84.2
+}

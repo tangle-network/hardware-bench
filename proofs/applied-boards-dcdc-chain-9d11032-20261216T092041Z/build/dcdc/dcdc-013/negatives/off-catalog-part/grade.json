@@ -1,0 +1,13 @@
+{
+  "family": "dcdc",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: output_caps: part 'MLCC-1000u-6V3-0402' is not in this task's catalog",
+  "checks": [],
+  "measured": {},
+  "instance": "dcdc-013",
+  "grade_seconds": 0.0
+}
