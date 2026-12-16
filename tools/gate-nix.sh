@@ -4,7 +4,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 date -u
-export PATH="$NIX_BIN_PATH:$PATH"
+export PATH="${NIX_BIN_PATH:-}:$PATH"
+if ! command -v nix >/dev/null; then
+  NIXBIN="$(ls -d /nix/store/*-nix-2*/bin 2>/dev/null | grep -v -- '-man\|-dev\|-doc' | tail -1)"
+  [ -n "$NIXBIN" ] || { echo "no nix on this runner"; exit 3; }
+  export PATH="$NIXBIN:$PATH"
+fi
+nix --version
 export NIX_CONFIG="experimental-features = nix-command flakes
 sandbox = false"
 t0=$(date +%s)
