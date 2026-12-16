@@ -10,13 +10,14 @@ if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
   [ -n "${http_proxy:-}" ] && echo "Acquire::http::Proxy \"${http_proxy}\";" >> /etc/apt/apt.conf.d/99hwbench-ca
   sed -i 's#http://#https://#g' /etc/apt/sources.list.d/ubuntu.sources
 fi
-if [ -z "${HWBENCH_EXTRA_CA:-}" ]; then
-  # Stock ubuntu:24.04 has no CA bundle yet, so fetch the snapshot over http; apt verifies the signed index either way.
-  echo 'Acquire::Snapshots::URI::Override::Origin::Ubuntu "http://snapshot.ubuntu.com/ubuntu/@SNAPSHOTID@/";' \
-    > /etc/apt/apt.conf.d/50hwbench-snapshot
-fi
-apt-get update --snapshot "${APT_SNAPSHOT}"
-apt-get install -y --no-install-recommends --snapshot "${APT_SNAPSHOT}" \
+# Pin the Ubuntu archive to the snapshot by rewriting the sources (archive and security pockets) to the snapshot URL.
+# Plain http works before the CA bundle exists; apt verifies the signed InRelease index either way.
+SCHEME=http; [ -n "${HWBENCH_EXTRA_CA:-}" ] && SCHEME=https
+sed -i -E "s#https?://(archive|security|ports)\.ubuntu\.com/ubuntu-?(ports)?/?#${SCHEME}://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/#g" \
+  /etc/apt/sources.list.d/ubuntu.sources
+grep -q "snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}" /etc/apt/sources.list.d/ubuntu.sources
+apt-get update
+apt-get install -y --no-install-recommends \
   ca-certificates curl git jq less nano procps time unzip xz-utils zstd gnupg software-properties-common \
   build-essential \
   python3 python3-pip python3-venv python3-numpy python3-scipy python3-h5py python3-matplotlib \
