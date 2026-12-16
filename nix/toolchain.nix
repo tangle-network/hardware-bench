@@ -1,5 +1,5 @@
 # hardware-bench toolchain, pinned by nixpkgs revision. Every solver graders and agents use, CPU-only, free.
-#   nix-build images/toolchain/toolchain.nix -o result-toolchain   (then put result-toolchain/bin on PATH)
+#   nix-build nix/toolchain.nix -o result-toolchain   (then put result-toolchain/bin on PATH)
 let
   rev = "b6018f87da91d19d0ab4cf979885689b469cdd41"; # nixos-25.11, 2026-06-30
   pkgs = import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/${rev}.tar.gz") { };
