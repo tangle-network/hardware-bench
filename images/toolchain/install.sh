@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single source of truth for the toolchain. Used by the Dockerfile and by dev runs in stock ubuntu:24.04.
 set -euo pipefail
-APT_SNAPSHOT="${APT_SNAPSHOT:-20261201T000000Z}"
+APT_SNAPSHOT="${APT_SNAPSHOT:-20261216T050000Z}"
 export DEBIAN_FRONTEND=noninteractive
 # Behind a TLS-intercepting egress proxy (Tangle Sandbox dev runs), trust its CA for apt.
 if [ -n "${HWBENCH_EXTRA_CA:-}" ] && [ -f "${HWBENCH_EXTRA_CA}" ]; then
