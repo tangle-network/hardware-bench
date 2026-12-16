@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Freeze the board's task set from archived proof runs.
 
-usage: tools/board-export.py --image <repo@sha256:...> --out <dir> <proof-out dir>[:<family>,...] ...
+usage: tools/board-export.py --image <repo@sha256:...> --out <dir> <proof-out dir>@<commit>[:<family>,...] ...
 
 For each proof-out directory (an archived native-proof or gate-proof run), re-export every family's built instances as
 tasks with toolchain_image set to the image digest. Only instances the proof both exported and replayed correctly are
@@ -9,9 +9,11 @@ kept: the reference replay gave reward 1 and every replayed negative gave reward
 solution/ must be byte-identical to the proof's own export; only task.toml's image field and environment/Dockerfile's
 FROM line may differ. Writes <out>/tasks/<family>/<id>/, <out>/tasks.json (id, family, tier, seed, proof, sha256 of
 the task tree) and <out>/SHA256SUMS. Refuses an existing <out>, since a frozen set is never rewritten.
-Run from the repo root at the commit the proofs ran, so the exporters match.
+Each proof's tasks are exported by the hwbench code of the commit that proof ran (git archive of <commit>), so every
+task carries exactly the grader the proof exercised. Tasks are self-contained, so families may come from different
+commits. Run from inside the repository.
 """
-import argparse, hashlib, json, re, subprocess, sys, tempfile
+import argparse, hashlib, io, json, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
 PKG = {"dcdc": "power"}
@@ -67,14 +69,26 @@ def main() -> int:
     rows, bad = [], []
     stage = Path(tempfile.mkdtemp(prefix="board-export-"))
     for spec in a.proofs:
-        proof, _, fams = spec.partition(":")
+        spec, _, fams = spec.partition(":")
+        proof, _, commit = spec.partition("@")
+        if not commit:
+            sys.exit(f"{spec}: name the commit the proof ran (<proof-out>@<commit>)")
+        commit = subprocess.run(["git", "rev-parse", "--verify", commit + "^{commit}"], capture_output=True, text=True,
+                                check=True).stdout.strip()
+        code = stage / f"code-{commit[:12]}"
+        if not code.exists():
+            code.mkdir()
+            blob = subprocess.run(["git", "archive", "--format=tar", commit, "hwbench"], capture_output=True, check=True).stdout
+            tarfile.open(fileobj=io.BytesIO(blob)).extractall(code, filter="data")
         po = Path(proof)
         families = fams.split(",") if fams else sorted(p.name for p in (po / "build").iterdir() if p.is_dir())
         for fam in families:
             pkg = PKG.get(fam, fam)
             out = stage / fam
+            # The archived commit's hwbench, not the checkout's: PYTHONPATH and cwd point only at it.
             subprocess.run([sys.executable, "-m", f"hwbench.{pkg}.harbor_export", "--built", str(po / "build" / fam),
-                            "--out", str(out), "--image", a.image], check=True)
+                            "--out", str(out), "--image", a.image], check=True, cwd=code,
+                           env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(code)})
             proof_tasks = po / "tasks" / fam if (po / "tasks" / fam).is_dir() else po / "harbor" / fam
             for task in sorted(p for p in out.iterdir() if p.is_dir()):
                 iid = task.name
@@ -88,7 +102,8 @@ def main() -> int:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 task.rename(dest)
                 rows.append({"id": iid, "family": fam, "tier": summ.get("tier"), "seed": summ.get("seed"),
-                             "proof": str(po.parent.name if po.name == "proof-out" else po), "sha256": tree_digest(dest)})
+                             "proof": str(po.parent.name if po.name == "proof-out" else po), "commit": commit,
+                             "sha256": tree_digest(dest)})
     if not rows:
         sys.exit("no task passed: " + "; ".join(bad))
     (a.out / "tasks.json").write_text(json.dumps({"image": a.image, "tasks": rows, "dropped": bad}, indent=1) + "\n")
