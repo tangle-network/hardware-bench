@@ -10,7 +10,7 @@ set -euo pipefail
 LOG="$1"
 REPO_PROOFS="${2:-$(cd "$(dirname "$0")/.." && pwd)/proofs}"
 GATE=$(grep -o 'gate_id=[A-Za-z0-9-]*' "$LOG" | grep -v 'gate_id=-' | head -1 | cut -d= -f2)
-[ -n "$GATE" ] || { echo "no gate id in $LOG" >&2; exit 2; }
+[ -n "$GATE" ] || GATE="run-$(basename "$LOG" .log)-$(date -u +%Y%m%dT%H%M%SZ)"  # a native or Sandbox run carries no gate id
 DEST="/mnt/traces/hardware-bench/proofs/$GATE"
 mkdir -p "$DEST"
 cp "$LOG" "$DEST/gate.log"
