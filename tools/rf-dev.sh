@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 ROOT="$PWD"; OUT="$ROOT/proof-out"; rm -rf "$OUT"; mkdir -p "$OUT"
 date -u; nproc; free -g | head -2
 t0=$(date +%s)
-docker build -q -t hwbench-toolchain:proof images/toolchain > "$OUT/image-build.log" 2>&1 || { tail -60 "$OUT/image-build.log"; exit 4; }
+docker build --progress=plain -t hwbench-toolchain:proof images/toolchain > "$OUT/image-build.log" 2>&1 || { tail -60 "$OUT/image-build.log"; exit 4; }
 echo "image ready in $(( $(date +%s) - t0 ))s"
 docker run --rm hwbench-toolchain:proof bash -c 'dpkg -l openems python3-openems python3-csxcad | tail -3'
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$ROOT":/w -w /w hwbench-toolchain:proof \
