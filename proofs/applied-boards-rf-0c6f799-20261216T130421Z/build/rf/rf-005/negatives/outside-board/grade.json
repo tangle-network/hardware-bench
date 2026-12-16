@@ -1,0 +1,13 @@
+{
+  "family": "rf",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: rects[11] [31.5, 12.45, 35.55, 13.65] leaves the board [0, 34.95] x [0, 15.75] mm",
+  "checks": [],
+  "measured": {},
+  "instance": "rf-005",
+  "grade_seconds": 0.0
+}

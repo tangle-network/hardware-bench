@@ -1,0 +1,51 @@
+Wed Dec 16 13:04:21 UTC 2026
+12
+toolchain python3=/usr/bin/python3
+toolchain ngspice=/usr/bin/ngspice
+toolchain gmsh=/usr/bin/gmsh
+toolchain ElmerGrid=/usr/bin/ElmerGrid
+toolchain ElmerSolver=/usr/bin/ElmerSolver
+manifest 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b packages 494 (image install.sh)
+smoke exit 0
+disk at start:  4.0G  4.0G under /tmp/hwb-proof-246;   40G under /home/agent/hwb
+[proof 13:04:23] generate rf seeds 1-12
+[proof 14:34:48] generated rf; disk  4.0G   1%
+exported 12 rf tasks to /home/agent/hwb/proof-out/tasks/rf
+[proof 14:34:48] replay
+rf-001.reference exit=0 reward=1 wall=22s
+rf-001.neg.claims-through-line exit=0 reward=0 wall=22s
+rf-002.reference exit=0 reward=1 wall=65s
+rf-002.neg.claims-through-line exit=0 reward=0 wall=71s
+rf-003.reference exit=0 reward=1 wall=158s
+rf-003.neg.claims-through-line exit=0 reward=0 wall=151s
+rf-004.reference exit=0 reward=1 wall=16s
+rf-004.neg.claims-through-line exit=0 reward=0 wall=15s
+rf-005.reference exit=0 reward=1 wall=43s
+rf-005.neg.claims-through-line exit=0 reward=0 wall=47s
+rf-006.reference exit=0 reward=1 wall=8s
+rf-006.neg.claims-through-line exit=0 reward=0 wall=8s
+rf-007.reference exit=0 reward=1 wall=17s
+rf-007.neg.claims-through-line exit=0 reward=0 wall=17s
+rf-008.reference exit=0 reward=1 wall=29s
+rf-008.neg.claims-through-line exit=0 reward=0 wall=29s
+rf-009.reference exit=0 reward=1 wall=157s
+rf-009.neg.claims-through-line exit=0 reward=0 wall=165s
+rf-010.reference exit=0 reward=1 wall=184s
+rf-010.neg.claims-through-line exit=0 reward=0 wall=169s
+rf-011.reference exit=0 reward=1 wall=19s
+rf-011.neg.claims-through-line exit=0 reward=0 wall=20s
+rf-012.reference exit=0 reward=1 wall=145s
+rf-012.neg.claims-through-line exit=0 reward=0 wall=160s
+determinism rf-001 generator=0.071103 replay=0.071103 same=True
+determinism rf-002 generator=0.062353 replay=0.062353 same=True
+determinism rf-003 generator=0.049057 replay=0.049057 same=True
+determinism rf-004 generator=0.032835 replay=0.032835 same=True
+determinism rf-005 generator=0.138013 replay=0.138013 same=True
+determinism rf-006 generator=0.055293 replay=0.055293 same=True
+determinism rf-007 generator=0.09715 replay=0.09715 same=True
+determinism rf-008 generator=0.028039 replay=0.028039 same=True
+determinism rf-009 generator=0.016321 replay=0.016321 same=True
+determinism rf-010 generator=0.086532 replay=0.086532 same=True
+determinism rf-011 generator=0.098006 replay=0.098006 same=True
+determinism rf-012 generator=0.11086 replay=0.11086 same=True
+Wed Dec 16 15:03:45 UTC 2026

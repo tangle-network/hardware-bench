@@ -1,0 +1,116 @@
+{
+  "id": "rf-011",
+  "seed": 11,
+  "tier": "medium",
+  "attempt": 1,
+  "kind": "bandpass",
+  "substrate": "ceramic-PTFE er10.2 1.27mm",
+  "order": 3,
+  "design_freq_hz": 6270000000.0,
+  "fbw": 0.12,
+  "board_mm": [
+    22.5,
+    11.4
+  ],
+  "passband_hz": [
+    5730000000.0,
+    6150000000.0
+  ],
+  "rl_min_db": 10.0,
+  "il_max_db": 2.6,
+  "stopbands": [
+    {
+      "name": "lower",
+      "f1_hz": 3140000000.0,
+      "f2_hz": 4600000000.0,
+      "rej_min_db": 27.5
+    },
+    {
+      "name": "upper",
+      "f1_hz": 7320000000.0,
+      "f2_hz": 10030000000.0,
+      "rej_min_db": 27.5
+    }
+  ],
+  "derive": {
+    "matched_band_hz": [
+      5669647500.0,
+      6212786250.0
+    ],
+    "rl_meas_db": 11.853609548838834,
+    "il_meas_db": 2.156161830656606,
+    "rej_target_db": 30.0
+  },
+  "reference_pass": true,
+  "reference_worst_margin": 0.098006,
+  "reference_grade_s": 33.9,
+  "reference_sim": {
+    "cells": 311311,
+    "mesh": [
+      311,
+      91,
+      11
+    ],
+    "wall_s": 33.4,
+    "sim_time_ns": null,
+    "threads": 4,
+    "rects_simulated": 9,
+    "timesteps": 22500,
+    "mcells_per_s": 211.4,
+    "solver_tail": [
+      "layout ok: 10 rectangles, 1896 metal cells",
+      "simulated in 33.4 s, 311311 cells; max |S21| -1.23 dB at 6.092 GHz; |S11| there -36.94 dB",
+      "wrote /tmp/hwb-proof-246/gen-rf-11/s11a1/ref-fixed-sim/sim/sparams.json and /tmp/hwb-proof-246/gen-rf-11/s11a1/ref-fixed-sim/sim/sparams.csv"
+    ]
+  },
+  "negatives": [
+    {
+      "name": "claims-through-line",
+      "rejected": true,
+      "failed_checks": [
+        "passband_return_loss_worst",
+        "stopband_rejection_lower",
+        "stopband_rejection_upper"
+      ],
+      "error": null,
+      "worst_margin": -0.984624,
+      "candidates_tried": 1
+    },
+    {
+      "name": "near-miss-detuned",
+      "rejected": true,
+      "failed_checks": [
+        "passband_return_loss_worst",
+        "passband_insertion_loss_worst"
+      ],
+      "error": null,
+      "worst_margin": -0.255398,
+      "candidates_tried": 4
+    },
+    {
+      "name": "drc-sliver",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: metal narrower than min_width 0.3 mm near (4.65, 3.60) mm (6 cells)",
+      "worst_margin": -1.0,
+      "candidates_tried": 1
+    },
+    {
+      "name": "outside-board",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: rects[9] [19.95, 9.0, 23.1, 10.2] leaves the board [0, 22.5] x [0, 11.4] mm",
+      "worst_margin": -1.0,
+      "candidates_tried": 1
+    },
+    {
+      "name": "drc-gap",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: gap narrower than min_gap 0.3 mm near (4.20, 2.55) mm (6 cells)",
+      "worst_margin": -1.0,
+      "candidates_tried": 1
+    }
+  ],
+  "build_s": 286.7
+}
