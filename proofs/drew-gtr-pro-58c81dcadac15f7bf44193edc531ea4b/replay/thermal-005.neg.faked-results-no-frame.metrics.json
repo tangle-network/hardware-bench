@@ -1,0 +1,96 @@
+{
+  "family": "thermal",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -5.08089,
+  "checkerSandboxId": "gate-replay",
+  "error": null,
+  "checks": [
+    {
+      "name": "case_rise_FPGA_U1",
+      "value": 136.0225,
+      "limit": 25.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -4.4409,
+      "pass": false
+    },
+    {
+      "name": "case_rise_LDO_U2",
+      "value": 128.00698,
+      "limit": 55.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -1.3274,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DCDC_U3",
+      "value": 68.67423,
+      "limit": 50.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.373485,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DDR_U4",
+      "value": 121.61780999999999,
+      "limit": 20.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -5.08089,
+      "pass": false
+    },
+    {
+      "name": "frame_mass",
+      "value": 0.0,
+      "limit": 68.6,
+      "kind": "max",
+      "unit": "g",
+      "margin": 1.0,
+      "pass": true
+    },
+    {
+      "name": "frame_area_in_keepouts",
+      "value": 0,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 1.0,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "component_case_temp_c": {
+      "FPGA_U1": 206.0225,
+      "LDO_U2": 198.00698,
+      "DCDC_U3": 138.67423,
+      "DDR_U4": 191.61781
+    },
+    "component_mean_temp_c": {
+      "FPGA_U1": 193.37615333649288,
+      "LDO_U2": 196.32986439393937,
+      "DCDC_U3": 127.36032644444445,
+      "DDR_U4": 186.2045404065041
+    },
+    "card_t_max_c": 206.0225,
+    "wall_temp_c": 70.0,
+    "frame_area_mm2": 0,
+    "frame_mass_g": 0.0,
+    "polygons": 0,
+    "mesh": {
+      "nodes": 19070,
+      "triangles": 37618,
+      "surfaces": 6,
+      "clamp_length_mm": [
+        149.0
+      ],
+      "mesh_s": 0.76
+    },
+    "elmer_s": 0.89
+  },
+  "instance": "thermal-005",
+  "grade_seconds": 1.7
+}

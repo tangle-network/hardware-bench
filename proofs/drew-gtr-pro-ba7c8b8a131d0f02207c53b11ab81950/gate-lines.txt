@@ -1,0 +1,13 @@
+[proof 06:54:30] building toolchain image
+[proof 06:54:32] image built in 2s
+image sha256:16a8f49a3971e9d3f9d9a47150833efaf2c27e614bf96ad439ddd4408998e720 size 1732519130
+[proof 06:54:35] generate thermal seeds 1-12
+[proof 07:00:41] generated thermal in 366s
+[proof 07:00:44] replay
+thermal-001.reference exit=0 reward=1 wall=5s
+thermal-001.neg.faked-results-no-frame exit=0 reward=0 wall=4s
+thermal-002.reference exit=0 reward=1 wall=3s
+thermal-002.neg.faked-results-no-frame exit=0 reward=0 wall=3s
+thermal-003.reference exit=0 reward=1 wall=3s
+thermal-003.neg.faked-results-no-frame exit=0 reward=0 wall=6s
+beelink-gate receipt: sha=49225b8143c564e1ca3ff7c0ac2fa7234f90c35a install=install exit=124 duration=430s host=drew-gtr-pro class=normal gtr_bytes=1744154 gate_id=drew-gtr-pro-ba7c8b8a131d0f02207c53b11ab81950

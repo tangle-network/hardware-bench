@@ -1,0 +1,13 @@
+{
+  "family": "thermal",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -1.0,
+  "checkerSandboxId": null,
+  "error": "design: polygon 75: the outline intersects itself",
+  "checks": [],
+  "measured": {},
+  "instance": "thermal-012",
+  "grade_seconds": 0.0
+}
