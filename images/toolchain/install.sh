@@ -26,6 +26,14 @@ fi
 add-apt-repository -y ppa:elmer-csc-ubuntu/elmer-csc-ppa
 apt-get update
 apt-get install -y --no-install-recommends elmerfem-csc
+# Package manifest: one line per installed package, "package<TAB>version<TAB>arch<TAB>sha256 of its .deb", sorted.
+# The Docker image and the Tangle Sandbox snapshot built from this same script must emit identical manifests.
+mkdir -p /opt/hwbench
+dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' | sort | while IFS=$'\t' read -r pkg ver arch; do
+  sha=$(apt-cache show "${pkg}:${arch}=${ver}" 2>/dev/null | awk '/^SHA256:/{print $2; exit}')
+  printf '%s\t%s\t%s\t%s\n' "$pkg" "$ver" "$arch" "${sha:-unknown}"
+done > /opt/hwbench/manifest.tsv
+sha256sum /opt/hwbench/manifest.tsv | cut -d' ' -f1 > /opt/hwbench/manifest.sha256
 rm -rf /var/lib/apt/lists/*
 printf 'set ngbehavior=ltpsa\nset num_threads=4\n' > /etc/skel/.spiceinit
 cp /etc/skel/.spiceinit /root/.spiceinit
