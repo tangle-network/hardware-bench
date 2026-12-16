@@ -1,0 +1,2 @@
+image ready in 345s
+beelink-gate receipt: sha=508fcc4728095ed0d6fd62e69f603d084ffdff02 install=install exit=124 duration=379s host=drew-gtr-pro class=normal gtr_bytes=637308 gate_id=drew-gtr-pro-d3019130708b82b8c5c94f2c6ec1d998
