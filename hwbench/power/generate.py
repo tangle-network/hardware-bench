@@ -221,6 +221,12 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
             (nd / "WHY.txt").write_text(why + "\n")
             failed = [c["name"] for c in r["checks"] if not c["pass"]]
             neg_summary.append({"name": name, "rejected": not r["pass"], "failed_checks": failed, "error": r["error"]})
+        if not all(x["rejected"] for x in neg_summary):
+            # a negative control the grader accepts means a limit does not bind: discard this attempt
+            print(f"seed {seed} attempt {attempt}: negative controls passed: "
+                  f"{[x['name'] for x in neg_summary if not x['rejected']]}")
+            shutil.rmtree(inst_dir)
+            continue
         summary = {"id": final["id"], "seed": seed, "tier": tier, "attempt": attempt,
                    "vin": [final["vin_min"], final["vin_nom"], final["vin_max"]], "vout": final["vout"], "iout": final["iout"],
                    "reference_pass": res1["pass"], "reference_worst_margin": res1["worst_margin"],

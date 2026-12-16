@@ -68,7 +68,7 @@ def reference_layouts(spec: dict, d: dict):
 
 def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
     t0 = time.time()
-    for attempt in range(6):
+    for attempt in range(12):
         spec = pgen.sample_spec(seed * 100 + attempt + 50, tier)
         rng = random.Random(f"chain-{seed}-{attempt}")
         iid = f"chain-{seed:03d}"
@@ -155,13 +155,19 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
             (nd / "WHY.txt").write_text(why + "\n")
             negs.append({"name": name, "rejected": not r["pass"], "failed_checks": [c["name"] for c in r["checks"] if not c["pass"]],
                          "error": r["error"]})
+        if not all(x["rejected"] for x in negs):
+            # a negative control the grader accepts means a limit does not bind: discard this attempt
+            print(f"seed {seed} attempt {attempt}: negative controls passed: "
+                  f"{[x['name'] for x in negs if not x['rejected']]}")
+            shutil.rmtree(inst_dir)
+            continue
         summary = {"id": iid, "seed": seed, "tier": tier, "attempt": attempt, "reference_pass": True,
                    "reference_worst_margin": res1["worst_margin"], "reference_grade_s": res1["grade_seconds"],
                    "negatives": negs, "build_s": round(time.time() - t0, 1)}
         (inst_dir / "summary.json").write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary))
         return summary
-    print(json.dumps({"seed": seed, "tier": tier, "error": "no reference found in 6 attempts"}))
+    print(json.dumps({"seed": seed, "tier": tier, "error": "no reference found in 12 attempts"}))
     return {"seed": seed, "error": "no reference"}
 
 
