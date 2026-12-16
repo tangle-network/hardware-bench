@@ -160,6 +160,8 @@ End
     if proc.returncode != 0 or not vtus:
         raise SolverError("ElmerSolver did not produce a result")
     pts, temp = _read_vtu(vtus[-1])
+    for v in vtus:
+        v.unlink(missing_ok=True)  # ascii field files are large and read once
     out = {"board_max": float(temp.max() - 273.15), "parts": {}, "k_xy": k_xy}
     top = np.abs(pts[:, 2] - T_BOARD_MM) < 1e-6
     for n, (cx, cy, s) in pads.items():
