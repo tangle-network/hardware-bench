@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ..common import DesignError, SolverError, verdict
-from . import model, sim
+from . import catalog, model, sim
 
 FAMILY = "dcdc"
 
@@ -77,7 +77,7 @@ def evaluate(spec: dict, d: dict, work: Path) -> tuple[list[dict], dict]:
     tj_ls = spec["ta"] + p_ls * d["ls"]["rth_ja"]
     i_pk = max(t["il_peak"] for t in tr.values())
     b_pk = model.b_peak(ind, i_pk)
-    bsat = spec["bsat_derate"] * __import__("hwbench.power.catalog", fromlist=["MATERIALS"]).MATERIALS[ind["material"]]["bsat_100c_t"]
+    bsat = spec["bsat_derate"] * catalog.MATERIALS[ind["material"]]["bsat_100c_t"]
 
     def worst(key, fn=max):
         return fn(t[key] for t in tr.values())
