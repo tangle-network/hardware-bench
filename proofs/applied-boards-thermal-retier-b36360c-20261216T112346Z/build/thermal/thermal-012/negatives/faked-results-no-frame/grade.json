@@ -1,0 +1,107 @@
+{
+  "family": "thermal",
+  "pass": false,
+  "reward": 0,
+  "score": -1.0,
+  "worst_margin": -3.106605,
+  "checkerSandboxId": null,
+  "error": null,
+  "checks": [
+    {
+      "name": "case_rise_SoC_U1",
+      "value": 52.81227,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.760409,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DCDC_U2",
+      "value": 51.762649999999994,
+      "limit": 50.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.035253,
+      "pass": false
+    },
+    {
+      "name": "case_rise_CPLD_U3",
+      "value": 40.07476,
+      "limit": 30.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.335825,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DDR_U4",
+      "value": 61.59907000000001,
+      "limit": 15.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -3.106605,
+      "pass": false
+    },
+    {
+      "name": "case_rise_DCDC_U5",
+      "value": 70.44719,
+      "limit": 50.0,
+      "kind": "max",
+      "unit": "K above wall",
+      "margin": -0.408944,
+      "pass": false
+    },
+    {
+      "name": "frame_mass",
+      "value": 0.0,
+      "limit": 32.4,
+      "kind": "max",
+      "unit": "g",
+      "margin": 1.0,
+      "pass": true
+    },
+    {
+      "name": "frame_area_in_keepouts",
+      "value": 0,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 1.0,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "component_case_temp_c": {
+      "SoC_U1": 122.81227,
+      "DCDC_U2": 121.76265,
+      "CPLD_U3": 110.07476,
+      "DDR_U4": 131.59907,
+      "DCDC_U5": 140.44719
+    },
+    "component_mean_temp_c": {
+      "SoC_U1": 117.21769281720431,
+      "DCDC_U2": 118.37467808333332,
+      "CPLD_U3": 106.09371929577466,
+      "DDR_U4": 127.79977241860466,
+      "DCDC_U5": 138.51961934497817
+    },
+    "card_t_max_c": 140.44719,
+    "wall_temp_c": 70.0,
+    "frame_area_mm2": 0,
+    "frame_mass_g": 0.0,
+    "polygons": 0,
+    "mesh": {
+      "nodes": 18059,
+      "triangles": 35616,
+      "surfaces": 10,
+      "clamp_length_mm": [
+        129.0
+      ],
+      "mesh_s": 1.18
+    },
+    "elmer_s": 1.74
+  },
+  "instance": "thermal-012",
+  "grade_seconds": 2.9
+}

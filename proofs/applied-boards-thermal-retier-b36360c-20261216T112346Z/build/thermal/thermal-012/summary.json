@@ -1,0 +1,92 @@
+{
+  "id": "thermal-012",
+  "seed": 12,
+  "tier": "medium",
+  "attempt": 0,
+  "board": [
+    150,
+    100
+  ],
+  "frame": "Cu C110",
+  "components": 5,
+  "keepouts": 4,
+  "clamps": [
+    [
+      "top",
+      15,
+      144
+    ]
+  ],
+  "total_power_w": 6.91,
+  "reference_pass": true,
+  "reference_worst_margin": 0.010254,
+  "reference_grade_s": 4.2,
+  "reference_polygons": 81,
+  "reference_optimize_s": 75.1,
+  "reference_mesh_nodes": 19113,
+  "baseline_bars": {
+    "pass": false,
+    "worst_margin": -0.075822,
+    "failed_checks": [
+      "case_rise_DDR_U4"
+    ],
+    "error": null
+  },
+  "negatives": [
+    {
+      "name": "faked-results-no-frame",
+      "rejected": true,
+      "worst_margin": -3.106605,
+      "failed_checks": [
+        "case_rise_SoC_U1",
+        "case_rise_DCDC_U2",
+        "case_rise_CPLD_U3",
+        "case_rise_DDR_U4",
+        "case_rise_DCDC_U5"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-trimmed-frame",
+      "rejected": true,
+      "worst_margin": -0.020331,
+      "failed_checks": [
+        "case_rise_DDR_U4"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-mass-budget",
+      "rejected": true,
+      "worst_margin": -0.088804,
+      "failed_checks": [
+        "frame_mass"
+      ],
+      "error": null
+    },
+    {
+      "name": "keepout-intrusion",
+      "rejected": true,
+      "worst_margin": -19199.0,
+      "failed_checks": [
+        "frame_area_in_keepouts"
+      ],
+      "error": null
+    },
+    {
+      "name": "outside-card",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 81: vertex (155, 45) lies outside the card [0, 150] x [0, 100] mm"
+    },
+    {
+      "name": "self-intersecting-outline",
+      "rejected": true,
+      "worst_margin": -1.0,
+      "failed_checks": [],
+      "error": "design: polygon 81: the outline intersects itself"
+    }
+  ],
+  "build_s": 107.4
+}
