@@ -11,5 +11,4 @@ for u in https://pypi.org/simple/ http://archive.ubuntu.com/ubuntu/ https://snap
 done
 cat /etc/resolv.conf
 echo "== container with host proxy env and network=host"
-timeout 120 docker run --rm --network host ubuntu:24.04 bash -c 'apt-get update 2>&1 | tail -2' 2>&1 | tail -3
 timeout 120 docker run --rm -e http_proxy -e https_proxy -e HTTP_PROXY -e HTTPS_PROXY ubuntu:24.04 bash -c 'apt-get update 2>&1 | tail -2' 2>&1 | tail -3
