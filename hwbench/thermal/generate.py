@@ -229,7 +229,7 @@ def build(seed: int, tier: str, out_root: Path, work_root: Path) -> dict:
                    "baseline_bars": {"pass": rb["pass"], "worst_margin": rb["worst_margin"],
                                      "failed_checks": [c["name"] for c in rb["checks"] if not c["pass"]], "error": rb["error"]},
                    "negatives": neg_summary, "build_s": round(time.time() - t0, 1)}
-        (inst_dir / "summary.json").write_text(json.dumps(summary, indent=2))
+        (inst_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
         print(json.dumps(summary))
         return summary
     print(json.dumps({"seed": seed, "tier": tier, "error": "no reference found in 8 attempts"}))

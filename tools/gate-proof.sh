@@ -94,6 +94,9 @@ for task in "$OUT"/harbor/*/*/; do
     nd="${nd%/}"
     r=$(replay "$task" "$nd" "$id.neg.$(basename "$nd")"); echo "$r"; [[ "$r" == *"reward=0"* ]] || rc=1
   done
+  # drop the task image: on a vfs-backed docker each image is a full copy of the toolchain, and the gate's
+  # storage lease stops the run when a dozen of them pile up (gate drew-gtr-pro-ba7c8b8a131d0f02207c53b11ab81950)
+  docker rmi -f "hwb-task-$(echo "$id" | tr 'A-Z' 'a-z')" > /dev/null 2>&1
 done
 
 echo "=====HWB-EXPORT-BEGIN proof-out"
