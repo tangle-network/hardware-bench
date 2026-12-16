@@ -18,7 +18,7 @@ log() { echo "[proof $(date -u +%H:%M:%S)] $*"; }
 if [ -n "${HWBENCH_IMAGE:-}" ]; then
   IMG="$HWBENCH_IMAGE"; docker pull -q "$IMG" || exit 75
 else
-  IMG="hwbench-toolchain:proof-$$"  # per run: concurrent gates on one host must not race for one tag
+  IMG="hwbench-toolchain:proof-$$"  # per run: concurrent gates on one docker host must not share a tag
   log "building toolchain image"
   t0=$(date +%s)
   docker build --progress=plain -t "$IMG" images/toolchain > "$OUT/image-build.log" 2>&1 || { tail -80 "$OUT/image-build.log"; exit 4; }
@@ -68,7 +68,7 @@ done
 # Harbor-style replay: fresh container from the task's environment, the agent's files, then tests/ copied in.
 replay() {  # <task dir> <design source dir or "solution"> <label>
   local task="$1" src="$2" label="$3" tag cid reward
-  tag="hwb-task-$(basename "$task" | tr 'A-Z' 'a-z')"
+  tag="hwb-task-$$-$(basename "$task" | tr 'A-Z' 'a-z')"
   docker build -q -t "$tag" "$task/environment" > /dev/null || { echo "$label BUILD-FAIL"; return 1; }
   cid=$(docker create "$tag" sleep 3600); docker start "$cid" > /dev/null
   if [ "$src" = solution ]; then
@@ -96,6 +96,9 @@ for task in "$OUT"/harbor/*/*/; do
   done
 done
 
+# per-run images go with the run
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E "^hwb-task-$$-" | xargs -r docker rmi -f > /dev/null
+[ -z "${HWBENCH_IMAGE:-}" ] && docker rmi -f "$IMG" > /dev/null
 # determinism: the fresh-container replay re-simulates each reference; its worst margin must equal the generator's
 python3 - "$OUT" <<'EOF' | tee "$OUT/determinism.txt"
 import json, sys
