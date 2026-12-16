@@ -41,7 +41,7 @@ def timeline(spec: dict) -> dict:
     t_ss = spec["controller"]["t_ss"]
     t1 = t_ss + 0.5e-3
     t2 = t1 + 0.6e-3
-    return {"t_ss": t_ss, "t1": t1, "t2": t2, "tend": t2 + 0.3e-3, "win": 0.2e-3}
+    return {"t_ss": t_ss, "t1": t1, "t2": t2, "tend": t2 + 0.4e-3, "win": 0.2e-3, "settle_win": 0.35e-3}
 
 
 def transient(spec: dict, d: dict, vin: float, work: Path, tag: str) -> dict:
@@ -68,21 +68,24 @@ def transient(spec: dict, d: dict, vin: float, work: Path, tag: str) -> dict:
     # cycle-averaged output for settling (moving average over one switching period)
     dt = time[1] - time[0]
     k = max(1, int(round(per / dt)))
-    vavg = np.convolve(vout, np.ones(k) / k, mode="same")
+    # trailing one-period average: vavg[i] = mean(vout over (time[i] - T, time[i]]); valid from index k-1
+    vavg = np.full_like(vout, np.nan)
+    vavg[k - 1:] = np.convolve(vout, np.ones(k) / k, mode="valid")
 
     def settle(t0, t_end):
         sel = mask(t0, t_end)
         final = float(np.mean(vout[mask(t_end - 0.05e-3, t_end)]))
         band = spec["settle_band"] * vnom
-        bad = np.where(sel & (np.abs(vavg - final) > band))[0]
+        bad = np.where(sel & ~(np.abs(vavg - final) <= band))[0]
         return (float(time[bad[-1]]) - t0) if bad.size else 0.0
 
     p_in = avg("v(ein)", wf_a, wf_b)
     p_out = avg("v(eout)", wf_a, wf_b)
     il_rms = math.sqrt(max(avg("v(ql2)", wf_a, wf_b), 0.0))
     il_dc = avg("v(qil)", wf_a, wf_b)
-    up_sel = mask(t["t1"], t["t1"] + 0.3e-3)
-    dn_sel = mask(t["t2"], t["t2"] + 0.3e-3)
+    sw_ = t["settle_win"]
+    up_sel = mask(t["t1"], t["t1"] + sw_)
+    dn_sel = mask(t["t2"], t["t2"] + sw_)
     ss_sel = mask(0, t["t1"])
     return {
         "vin": vin,
@@ -91,8 +94,8 @@ def transient(spec: dict, d: dict, vin: float, work: Path, tag: str) -> dict:
         "ripple_pp": float(np.ptp(vout[full])),
         "undershoot": float(np.mean(vout[mask(wh_a, wh_b)]) - np.min(vout[up_sel])),
         "overshoot": float(np.max(vout[dn_sel]) - np.mean(vout[full])),
-        "settle_up": settle(t["t1"], t["t1"] + 0.3e-3),
-        "settle_down": settle(t["t2"], t["t2"] + 0.3e-3),
+        "settle_up": settle(t["t1"], t["t1"] + sw_),
+        "settle_down": settle(t["t2"], t["t2"] + sw_),
         "startup_overshoot": float(np.max(vout[ss_sel]) - vnom),
         "il_peak": float(np.max(np.abs(il))),
         "il_max_full": float(np.max(il[full])),

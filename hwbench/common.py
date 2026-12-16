@@ -86,7 +86,10 @@ def verdict(out_dir: Path, family: str, checks: list[dict], measured: dict, erro
         "family": family,
         "pass": passed,
         "reward": 1 if passed else 0,
+        # continuous secondary score: the worst normalized margin to spec, clipped to [-1, 1]
+        "score": max(-1.0, min(1.0, worst)),
         "worst_margin": worst,
+        "checkerSandboxId": os.environ.get("CHECKER_SANDBOX_ID"),
         "error": error,
         "checks": checks,
         "measured": measured,

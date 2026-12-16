@@ -121,8 +121,6 @@ def negatives(spec, dj, comp, work):
     out = []
     ind = model.inductor(dj, spec["parts"])
     # N1 saturating inductor: same inductance with fewer turns and a smaller gap -> B over the limit
-    core = spec["parts"]["cores"][dj["inductor"]["core"]]
-    mat = catalog.MATERIALS[core["material"]]
     n1 = copy.deepcopy(dj)
     for turns in range(max(1, ind["turns"] // 3), ind["turns"]):
         trial = copy.deepcopy(dj)

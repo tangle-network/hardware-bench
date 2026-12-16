@@ -21,29 +21,54 @@ def _compnet(elems) -> str:
     return "\n".join(lines)
 
 
-def _controller(ctl: dict, soft_start: bool) -> str:
+def controller_lib(spec: dict) -> str:
+    """The fixed controller IC model, published to the agent verbatim as kit/controller.lib.
+    hwb_ea:    error amplifier with soft-started reference (transient use)
+    hwb_ea_dc: same amplifier with a DC reference (small-signal use)
+    hwb_pwm:   sawtooth PWM comparator, fixed dead time, ideal 5 V gate drivers (ghs is referenced to sw)"""
+    ctl = spec["controller"]
     gm = ctl["ea_gm"]
     r = ctl["ea_a0"] / gm
     c = gm / (2 * math.pi * ctl["ea_gbw"])
     vhi = ctl["ramp_valley"] + ctl["dmax"] * ctl["ramp_pp"]
     vlo = ctl["comp_min"]
-    vref = f"PWL(0 0 {ctl['t_ss']:.6g} {ctl['vref']:.6g})" if soft_start else f"DC {ctl['vref']:.6g}"
-    return f"""* --- fixed controller: transconductance error amplifier with clamped output
-Vref vref 0 {vref}
-Gea 0 ea vref fb {gm:.6g}
+    ea_body = f"""Gea 0 ea vref fb {gm:.6g}
 Rea ea 0 {r:.6g}
 Cea ea 0 {c:.6g}
 Dclh ea clh DCLAMP
 Vclh clh 0 {vhi + 0.05:.6g}
 Dcll cll ea DCLAMP
 Vcll cll 0 {vlo - 0.05:.6g}
+Bcomp comp 0 V = min(max(v(ea), {vlo:.6g}), {vhi:.6g})"""
+    tau = ctl["t_dead"] / math.log(2)
+    vv, vpp = ctl["ramp_valley"], ctl["ramp_pp"]
+    return f"""* hwbench controller IC model (voltage mode). Parameters for this task:
+*   Vref={ctl['vref']:g} V (soft start 0 -> Vref linearly over {ctl['t_ss'] * 1e3:g} ms from t=0)
+*   error amp: transconductance {gm:g} S into {r:.4g} ohm || {c:.4g} F (A0={ctl['ea_a0']:g}, GBW={ctl['ea_gbw']:g} Hz),
+*              voltage output COMP clamped to [{vlo:g}, {vhi:g}] V
+*   PWM: sawtooth valley {vv:g} V, amplitude {vpp:g} V at FSW (parameter), max duty {ctl['dmax']:g},
+*        dead time {ctl['t_dead'] * 1e9:g} ns on both edges, ideal 5 V gate drive
 .model DCLAMP D(Is=1e-14 N=0.2)
-Bcomp comp 0 V = min(max(v(ea), {vlo:.6g}), {vhi:.6g})
+.subckt hwb_ea fb comp
+Vref vref 0 PWL(0 0 {ctl['t_ss']:.6g} {ctl['vref']:.6g})
+{ea_body}
+.ends hwb_ea
+.subckt hwb_ea_dc fb comp
+Vref vref 0 DC {ctl['vref']:.6g}
+{ea_body}
+.ends hwb_ea_dc
+.subckt hwb_pwm comp sw ghs gls params: FSW=500k
+Vramp ramp 0 PULSE({vv:.6g} {vv + vpp:.6g} 0 {{1/FSW - 5e-9}} 5e-9 0 {{1/FSW}})
+Bpwm pwm 0 V = u(v(comp) - v(ramp))
+Rdl pwm pwmd 1k
+Cdl pwmd 0 {tau / 1e3:.6g}
+Bhs ghs sw V = 5 * u(v(pwm) - 0.5) * u(v(pwmd) - 0.5)
+Bls gls 0 V = 5 * u(0.5 - v(pwm)) * u(0.5 - v(pwmd))
+.ends hwb_pwm
 """
 
 
 def switching(spec: dict, d: dict, vin: float, t: dict, out_file: str) -> str:
-    ctl = spec["controller"]
     fsw = d["fsw"]
     per = 1.0 / fsw
     ind, cout, cin = d["ind"], d["cout"], d["cin"]
@@ -52,9 +77,6 @@ def switching(spec: dict, d: dict, vin: float, t: dict, out_file: str) -> str:
     vout, iout = spec["vout"], spec["iout"]
     r_half = vout / (0.5 * iout)
     tr = 0.5 * iout / spec["step_slew_a_per_s"]
-    tdead = ctl["t_dead"]
-    rc_tau = tdead / math.log(2)
-    vv, vpp = ctl["ramp_valley"], ctl["ramp_pp"]
     tstep = per / 100
     maxstep = per / 200
     return f"""* hwbench dcdc switching transient vin={vin:g}
@@ -91,14 +113,9 @@ Cco co2 0 {cout['C']:.6g} IC=0
 Vmld out ld0 0
 Rhalf ld0 0 {r_half:.6g}
 Iload ld0 0 PWL(0 0 {t['t1']:.6g} 0 {t['t1'] + tr:.6g} {0.5 * iout:.6g} {t['t2']:.6g} {0.5 * iout:.6g} {t['t2'] + tr:.6g} 0)
-{_controller(ctl, soft_start=True)}
-* sawtooth PWM, fixed dead time, ideal gate drive
-Vramp ramp 0 PULSE({vv:.6g} {vv + vpp:.6g} 0 {per - 5e-9:.6g} 5e-9 0 {per:.6g})
-Bpwm pwm 0 V = u(v(comp) - v(ramp))
-Rdl pwm pwmd 1k
-Cdl pwmd 0 {rc_tau / 1e3:.6g}
-Bhs ghs sw V = 5 * u(v(pwm) - 0.5) * u(v(pwmd) - 0.5)
-Bls gls 0 V = 5 * u(0.5 - v(pwm)) * u(0.5 - v(pwmd))
+{controller_lib(spec)}
+Xea fb comp hwb_ea
+Xpwm comp sw ghs gls hwb_pwm FSW={fsw:.6g}
 * feedback / compensation network (agent)
 Xcomp out fb comp compnet
 {_compnet(d['comp'])}
@@ -154,7 +171,8 @@ Lco out co1 {cout['ESL']:.6g}
 Rco co1 co2 {cout['ESR']:.6g}
 Cco co2 0 {cout['C']:.6g}
 Rload out 0 {rl:.6g}
-{_controller(ctl, soft_start=False)}
+{controller_lib(spec)}
+Xea fb comp hwb_ea_dc
 Vinj vsense out DC 0 AC 1
 Xcomp vsense fb comp compnet
 {_compnet(d['comp'])}
