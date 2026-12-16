@@ -1,0 +1,1 @@
+same inductance with fewer turns and a smaller gap; electrical behaviour unchanged but peak flux exceeds the material limit

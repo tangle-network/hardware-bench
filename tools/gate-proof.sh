@@ -27,6 +27,9 @@ fi
 docker image inspect ubuntu:24.04 --format "base {{index .RepoDigests 0}}" 2>/dev/null | tee "$OUT/base.txt"
 docker image inspect "$IMG" --format 'image {{.Id}} size {{.Size}}' | tee "$OUT/image.txt"
 docker run --rm "$IMG" cat /opt/hwbench/toolchain-versions.txt > "$OUT/toolchain-versions.txt" 2>&1
+docker run --rm "$IMG" cat /opt/hwbench/manifest.tsv > "$OUT/manifest.tsv"
+docker run --rm "$IMG" cat /opt/hwbench/manifest.sha256 > "$OUT/manifest.sha256"
+echo "manifest $(cat "$OUT/manifest.sha256") packages $(wc -l < "$OUT/manifest.tsv") unknown-sha $(grep -c "	unknown$" "$OUT/manifest.tsv" || true)"
 grep -E 'ngspice|gmsh|ELMER|Version|python ok|SMOKE' "$OUT/toolchain-versions.txt" | head -20
 
 UIDGID="$(id -u):$(id -g)"

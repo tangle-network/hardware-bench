@@ -18,11 +18,11 @@ grep -q "=====HWB-EXPORT-BEGIN" "$LOG" && python3 -I "$(dirname "$0")/unpack-exp
 (cd "$DEST" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
 R="$REPO_PROOFS/$GATE"
 mkdir -p "$R"
-grep -E 'beelink-gate receipt:|^\[proof|reward=|^image |^base ' "$LOG" | grep -v '^H4sI' > "$R/gate-lines.txt" || true
+grep -E 'beelink-gate receipt:|^\[proof|reward=|^image |^base |^manifest ' "$LOG" | grep -v '^H4sI' > "$R/gate-lines.txt" || true
 cp "$DEST/SHA256SUMS" "$R/SHA256SUMS"
 if [ -d "$DEST/proof-out" ]; then
   P="$DEST/proof-out"
-  for f in image.txt base.txt toolchain-versions.txt; do [ -f "$P/$f" ] && cp "$P/$f" "$R/"; done
+  for f in image.txt base.txt toolchain-versions.txt manifest.tsv manifest.sha256; do [ -f "$P/$f" ] && cp "$P/$f" "$R/"; done
   (cd "$P" && find build -name summary.json -o -path '*/reference/grade.json' -o -path '*/negatives/*/grade.json' -o -name WHY.txt \
      | xargs -r tar -cf - | tar -xf - -C "$R")
   [ -d "$P/replay" ] && cp -r "$P/replay" "$R/"

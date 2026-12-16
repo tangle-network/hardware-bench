@@ -1,0 +1,1 @@
+output capacitance trimmed to the largest bank that misses a limit; ships a results.json claiming every spec is met

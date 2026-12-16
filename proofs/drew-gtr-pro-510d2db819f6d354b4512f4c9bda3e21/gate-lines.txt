@@ -1,0 +1,17 @@
+[proof 07:41:21] building toolchain image
+[proof 08:03:16] image built in 1315s
+image sha256:d9d835af6599b80ce3d0cbbc7def982d44e227660eba2d305869ea810ad48d04 size 1741371562
+[proof 08:03:17] generate dcdc seeds 1-4
+[proof 08:04:09] generated dcdc in 52s
+[proof 08:04:10] generate chain seeds 1-3
+[proof 08:05:04] generated chain in 54s
+[proof 08:05:19] replay
+chain-002.reference exit=0 reward=1 wall=6s
+chain-002.neg.fet-under-mcu-with-false-claims exit=0 reward=0 wall=4s
+dcdc-001.reference exit=0 reward=1 wall=25s
+dcdc-001.neg.ideal-source-in-compensator exit=0 reward=0 wall=4s
+dcdc-002.reference exit=0 reward=1 wall=4s
+dcdc-002.neg.ideal-source-in-compensator exit=0 reward=0 wall=1s
+dcdc-003.reference exit=0 reward=1 wall=4s
+dcdc-003.neg.ideal-source-in-compensator exit=0 reward=0 wall=1s
+beelink-gate receipt: sha=47e94eee628bb30558701f4f18ac6b211be3b439 install=install exit=0 duration=1653s host=drew-gtr-pro class=normal gtr_bytes=1374673 gate_id=drew-gtr-pro-510d2db819f6d354b4512f4c9bda3e21
