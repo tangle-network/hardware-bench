@@ -7,6 +7,7 @@ ngspice --version | head -2
 gmsh --version 2>&1 | head -1
 ElmerSolver 2>&1 | head -5 || true
 ccx -v 2>&1 | grep -i version | head -1 || true
+cat /opt/openems-version.txt
 python3 -c 'import openEMS, CSXCAD, gmsh, numpy, scipy, h5py; print("python ok numpy", numpy.__version__, "scipy", scipy.__version__)'
 true
 
