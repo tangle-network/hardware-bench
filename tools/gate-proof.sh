@@ -96,6 +96,20 @@ for task in "$OUT"/harbor/*/*/; do
   done
 done
 
+# determinism: the fresh-container replay re-simulates each reference; its worst margin must equal the generator's
+python3 - "$OUT" <<'EOF' | tee "$OUT/determinism.txt"
+import json, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+for s in sorted(out.glob("build/*/*/summary.json")):
+    d = json.loads(s.read_text())
+    m = out / "replay" / f"{d['id']}.reference.metrics.json"
+    if m.is_file():
+        r = json.loads(m.read_text())
+        print(f"determinism {d['id']} generator={d['reference_worst_margin']} replay={r['worst_margin']} "
+              f"same={d['reference_worst_margin'] == r['worst_margin']}")
+EOF
+
 echo "=====HWB-EXPORT-BEGIN proof-out"
 tar -czf - --exclude='*/sim/*' -C "$ROOT" proof-out | base64 -w 0; echo
 echo "=====HWB-EXPORT-END"
