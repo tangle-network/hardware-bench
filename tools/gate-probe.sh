@@ -1,17 +1,15 @@
 #!/usr/bin/env bash
-# One-off probe of what a sandbox gate offers: container DNS, nix and nixpkgs solver availability.
+# One-off probe of what a sandbox gate offers: network path, proxy, OS, package managers.
 set -uo pipefail
 date -u; nproc; free -g | head -2; df -h . | tail -1
-echo "== docker --dns"
-timeout 120 docker run --rm --dns 1.1.1.1 ubuntu:24.04 bash -c 'getent hosts archive.ubuntu.com || cat /etc/resolv.conf' 2>&1 | tail -3
-echo "== docker default resolv"
-timeout 60 docker run --rm ubuntu:24.04 cat /etc/resolv.conf 2>&1 | tail -3
-echo "== nix"
-nix --version; cat /etc/nix/nix.conf 2>/dev/null | head; echo NIX_PATH=${NIX_PATH:-}
-for p in ngspice openems csxcad gmsh elmerfem calculix-ccx; do
-  printf '%s: ' "$p"; timeout 300 nix --extra-experimental-features 'nix-command flakes' eval --raw "nixpkgs#${p}.version" 2>&1 | tail -1; echo
+cat /etc/os-release | head -3
+echo "== env names"; bash -c 'compgen -e' | grep -iE 'proxy|nix|docker' 
+echo "== /nix/profile/bin"; ls /nix/profile/bin | head -80
+echo "== host egress"
+for u in https://pypi.org/simple/ http://archive.ubuntu.com/ubuntu/ https://snapshot.ubuntu.com/ https://ppa.launchpadcontent.net/ https://conda.anaconda.org/conda-forge/ https://cache.nixos.org/ https://github.com/; do
+  printf '%s -> ' "$u"; timeout 20 curl -sS -o /dev/null -w '%{http_code}\n' "$u" 2>&1 | tail -1
 done
-timeout 300 nix --extra-experimental-features 'nix-command flakes' eval --raw 'nixpkgs#python3Packages.python-openems.version' 2>&1 | tail -1; echo
-timeout 300 nix --extra-experimental-features 'nix-command flakes' flake metadata nixpkgs 2>&1 | grep -E 'Locked URL|Revision' | head -3
-echo "== nix shell ngspice"
-time timeout 600 nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#ngspice -c ngspice --version 2>&1 | tail -3
+cat /etc/resolv.conf
+echo "== container with host proxy env and network=host"
+timeout 120 docker run --rm --network host ubuntu:24.04 bash -c 'apt-get update 2>&1 | tail -2' 2>&1 | tail -3
+timeout 120 docker run --rm -e http_proxy -e https_proxy -e HTTP_PROXY -e HTTPS_PROXY ubuntu:24.04 bash -c 'apt-get update 2>&1 | tail -2' 2>&1 | tail -3
