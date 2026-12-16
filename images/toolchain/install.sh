@@ -23,9 +23,12 @@ apt-get install -y --no-install-recommends "${SNAP[@]}" \
   build-essential \
   python3 python3-pip python3-venv python3-numpy python3-scipy python3-h5py python3-matplotlib \
   ngspice \
-  openems python3-openems python3-csxcad \
   gmsh python3-gmsh \
   calculix-ccx
+# openEMS has no installation candidate in the noble snapshot (gate drew-gtr-pro-64613d367674a2c41ad4648d03665386);
+# install it when the archive offers it, so the families that do not need it still build. smoke.sh reports it.
+apt-get install -y --no-install-recommends "${SNAP[@]}" openems python3-openems python3-csxcad \
+  || echo "WARNING: openEMS packages unavailable from the snapshot; RF family needs another source"
 # Elmer FEM from the CSC Elmer PPA (not in the Ubuntu archive).
 if [ -n "${HWBENCH_EXTRA_CA:-}" ]; then
   cp "${HWBENCH_EXTRA_CA}" /usr/local/share/ca-certificates/hwbench-egress.crt && update-ca-certificates >/dev/null
