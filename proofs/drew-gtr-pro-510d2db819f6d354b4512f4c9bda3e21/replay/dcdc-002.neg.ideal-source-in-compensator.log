@@ -1,0 +1,2 @@
+[hwbench] family=dcdc pass=False worst_margin=-1.0 error=design: compensator allows only R and C elements: 'V1 comp 0 0.9320'
+

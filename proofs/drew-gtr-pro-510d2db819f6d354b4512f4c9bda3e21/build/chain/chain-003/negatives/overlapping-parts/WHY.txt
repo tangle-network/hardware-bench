@@ -1,0 +1,1 @@
+inductor placed on top of the low-side FET
