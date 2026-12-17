@@ -1,0 +1,7 @@
+Running brake for the wave-1 board's Docker boxes (lead 0fbe4522, 17 Dec).
+hwb-cap: while <state>/hold/<pool> exists, waiters wait instead of acquiring; running holders are untouched.
+tools/board-brake.sh: every 60 s, if any running board-* box sits on a host above 70% CPU (or its host or the capacity
+  table is unreadable), it sets hold/board; it clears the hold when every board box is on a host at or under 70%.
+  Running cells are never cancelled: a cancelled cell loses a paid agent attempt and lands as an infra error.
+hold-proof.txt: local, no boxes. A waiter in a 1-slot pool stayed queued 25 s under the hold and ran 5 s after it was
+  cleared (rc 0).

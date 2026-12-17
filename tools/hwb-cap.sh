@@ -25,6 +25,10 @@
 # under an fc pool must pass `--runtime firecracker`, `--cpu N` with N <= FC_MAX_CPU and `--memory M` with
 # M <= FC_MAX_MEM, or it is refused, so an fc slot can never launch a Docker box or a larger one. Firecracker jobs go
 # through tools/hwb-fc-run.sh, which adds the per-box brake (70% host CPU).
+#
+# Hold: while <state>/hold/<pool> exists, waiters in that pool wait instead of acquiring; running holders are untouched.
+# tools/board-brake.sh sets the board hold while one of our board boxes sits on a host above 70% CPU (lead 0fbe4522,
+# 17 Dec: the Docker board runs under the running brake), so no new board box starts on a hot host.
 set -euo pipefail
 
 CEILING=3
@@ -93,6 +97,7 @@ case "$cmd" in
     (( boxes <= cap )) || refuse "--boxes $boxes is more than pool '$pool' has ($cap)"
     mkdir -p "$STATE/slots/$pool"
     while :; do
+      if [ -e "$STATE/hold/$pool" ]; then sleep 15; continue; fi
       # take free slots until we hold $boxes; with fewer, release them all and wait, so two multi-box waiters can't
       # each hold part of the pool and starve each other
       held=() fds=()
