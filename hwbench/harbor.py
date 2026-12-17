@@ -69,7 +69,8 @@ cp -r "$(dirname "$0")/design/." /app/design/
 
 def export(task_dir: Path, *, family: str, module: str, instance: dict, instruction: str,
            app_files: dict[str, str], reference_dir: Path, image: str,
-           agent_timeout: int, verifier_timeout: int, cpus: int = 12, memory_mb: int = 32768) -> Path:
+           agent_timeout: int, verifier_timeout: int, cpus: int = 12, memory_mb: int = 32768,
+           extra_packages: tuple[str, ...] = ()) -> Path:
     task_dir = Path(task_dir)
     if task_dir.exists():
         shutil.rmtree(task_dir)
@@ -96,6 +97,9 @@ def export(task_dir: Path, *, family: str, module: str, instance: dict, instruct
     for f in ("__init__.py", "common.py"):
         shutil.copy2(PKG / f, dst / f)
     shutil.copytree(PKG / fam, dst / fam, ignore=shutil.ignore_patterns("__pycache__", "generate.py", "reference.py", "harbor_export.py"))
+    for extra in extra_packages:
+        if extra != fam:
+            shutil.copytree(PKG / extra, dst / extra, ignore=shutil.ignore_patterns("__pycache__", "generate.py", "harbor_export.py"))
     sol = task_dir / "solution"
     shutil.copytree(reference_dir, sol / "design", ignore=shutil.ignore_patterns("grade.json"))
     (sol / "solve.sh").write_text(SOLVE_SH)

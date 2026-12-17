@@ -6,6 +6,8 @@
 # these runs to its parent lane with v2-tools/hwb-handoff.sh.
 #   tools/hwb-runs.sh prepare <out>                        the frozen instances and the 100 agent designs re-graded on the image
 #   tools/hwb-runs.sh search <out> <evaluations> <id>...   one NSGA-II search per frozen DC-DC instance (12 CPUs, 32 GB)
+#   tools/hwb-runs.sh rfv2-proof <out> [seeds]             generate + Harbor-replay the v2 RF family (default 101-104)
+#   tools/hwb-runs.sh rfv2-search <out> <built> <gens> <id>...  resumable best-known GA search per v2 RF instance
 #   tools/hwb-runs.sh list                                 this owner's hwb-* boxes and jobs
 # Each job writes <out>/logs/<job>.log (the job's output, then the CLI's own lines) and <out>/receipts/<job>.json; jobs
 # start detached and queue for the search pool's slots (hwb-cap); the Sandbox job API caps a job at 6 h. The image is passed only as the digest written here, checked against the pattern the lead
@@ -13,10 +15,12 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 IMAGE=ghcr.io/tangle-network/hardware-bench-toolchain@sha256:7efc5d72f635ddb1d7c994de27aab4caa8f9ca196a87ca8c28111d5a0626eeb3
+IMAGE_RF=ghcr.io/tangle-network/hardware-bench-toolchain@sha256:b99fec95fb251ad9218bec8c83d7b80b6bf19d0e9528066b5745dc7a7c594957
 log() { echo "[runs $(date -u +%H:%M:%S)] $*"; }
 check() {
-  [[ "$IMAGE" =~ ^[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]] || { log "refusing: the image is not repository@sha256:<64 hex>"; exit 2; }
-  grep -q "$(echo "$IMAGE" | cut -d@ -f2)" board/wave1b-20261216T114115Z/tasks.json || { log "refusing: wave1b was not frozen on this image"; exit 2; }
+  local img="${1:-$IMAGE}" board="${2:-board/wave1b-20261216T114115Z/tasks.json}"
+  [[ "$img" =~ ^[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]] || { log "refusing: the image is not repository@sha256:<64 hex>"; exit 2; }
+  grep -q "$(echo "$img" | cut -d@ -f2)" "$board" || { log "refusing: $board was not frozen on this image"; exit 2; }
   command -v tangle >/dev/null 2>&1 || { log "no tangle CLI here"; exit 2; }
   # every box passes the hardware cap (tools/hwb-cap.sh; lead 2c3ccc95 after the 17 Dec us1 incident)
   command -v hwb-cap >/dev/null 2>&1 || { log "refusing before any create: hwb-cap is not installed"; exit 78; }
@@ -32,7 +36,7 @@ job() {  # <name> <timeout> <command...>
   local name="$1" to="$2" out="$3"; shift 3
   mkdir -p "$out/logs" "$out/receipts"
   log "start hwb-$name: $*"
-  nohup hwb-cap run --pool search --label "hwb-$name" -- tangle sandbox run --archive "$TREE" --environment "$IMAGE" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
+  nohup hwb-cap run --pool search --label "hwb-$name" -- tangle sandbox run --archive "$TREE" --environment "${JOB_IMAGE:-$IMAGE}" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
     --capacity "${HWB_CAPACITY:-standard}" \
     --no-cache --name "hwb-$name" --receipt "$out/receipts/$name.json" -- "$@" > "$out/logs/$name.log" 2>&1 &
   echo "hwb-$name launcher pid $! log $out/logs/$name.log"
@@ -47,6 +51,18 @@ case "${1:-}" in
     for id in "$@"; do
       grep -q "\"id\": \"$id\"" research/wave1-dcdc-instances/frozen-tasks.json || { log "no frozen instance $id"; exit 2; }
       job "$id" 6h "$OUT" bash -c "$IN_BOX bash tools/prototype-search.sh $id --pop 100 --evaluations $EVALS --workers 12 --max-hours 5.5"
+    done
+    ;;
+  rfv2-proof)
+    check "$IMAGE_RF" board/wave1c-rf-20261216T150845Z/tasks.json
+    mkdir -p "$2"; OUT=$(cd "$2" && pwd); SEEDS="${3:-101-104}"
+    JOB_IMAGE="$IMAGE_RF" job rfv2-proof 6h "$OUT" bash -c "$IN_BOX bash tools/rfv2-proof.sh $SEEDS"
+    ;;
+  rfv2-search)
+    check "$IMAGE_RF" board/wave1c-rf-20261216T150845Z/tasks.json
+    mkdir -p "$2"; OUT=$(cd "$2" && pwd); BUILT="$3"; GENS="$4"; shift 4
+    for id in "$@"; do
+      JOB_IMAGE="$IMAGE_RF" job "rfv2-search-$id" 6h "$OUT" bash -c "$IN_BOX bash tools/rfv2-search.sh $id $BUILT --generations $GENS --workers 6"
     done
     ;;
   list)
