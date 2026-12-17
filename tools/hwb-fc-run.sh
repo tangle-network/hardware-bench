@@ -25,7 +25,7 @@ if [[ ${HWB_WATCH_PCT:-} =~ ^[0-9]+$ ]] && (( HWB_WATCH_PCT < WATCH_PCT )); then
 MAX_BAD=2
 MAX_TRANSIENT=8
 WATCH_S=60
-name="" archive="" runtime="" cpu="" mem="" timeout="" env=""
+name="" archive="" runtime="" cpu="" mem="" timeout="" env="" profile=braid-prod
 while [ $# -gt 0 ]; do
   case "$1" in
     --name) name=$2; shift 2 ;;
@@ -35,6 +35,7 @@ while [ $# -gt 0 ]; do
     --memory) mem=$2; shift 2 ;;
     --timeout) timeout=$2; shift 2 ;;
     --env) env=$2; shift 2 ;;
+    --profile) profile=$2; shift 2 ;;  # the credential decides the cell (us1 or eu1); only lead-approved names pass
     --) shift; break ;;
     *) echo "hwb-fc-run: unknown option $1" >&2; exit 64 ;;
   esac
@@ -43,7 +44,9 @@ done
 [[ $name =~ ^hwb- ]] || { echo "hwb-fc-run: --name must start with hwb-" >&2; exit 64; }
 [[ $env =~ ^ghcr\.io/tangle-network/hardware-bench-toolchain@sha256:[0-9a-f]{64}$ ]] || { echo "hwb-fc-run: --env must be a pinned toolchain digest" >&2; exit 64; }
 [ -f "$archive" ] && [ $# -gt 0 ] || { echo "hwb-fc-run: --archive file and a command are required" >&2; exit 64; }
-T=(env TANGLE_PROFILE=braid-prod tangle)
+APPROVED_PROFILES=$(cat /home/drew/.local/state/hwb-cap/approved-profiles 2>/dev/null || echo braid-prod)
+grep -qxF "$profile" <<< "$APPROVED_PROFILES" || { echo "hwb-fc-run: profile '$profile' is not in ~/.local/state/hwb-cap/approved-profiles" >&2; exit 64; }
+T=(env TANGLE_PROFILE="$profile" tangle)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -58,7 +61,7 @@ while :; do
   "${T[@]}" sandbox run --archive "$archive" --environment "$env" --runtime firecracker --cpu "$cpu" --memory "$mem" \
     --timeout "$timeout" --name "$name" -e OMP_NUM_THREADS="$cpu" -- "$@" > >(tee "$log") 2>&1 &
   client=$!
-  job="" box="" host="" pct="" verdict=""
+  job="" box="" host="" url="" pct="" verdict=""
   for _ in $(seq 1 120); do  # up to 20 min for the box to exist (image builds can take that long on a new host)
     kill -0 "$client" 2>/dev/null || break
     [ -n "$job" ] || job=$(grep -oE "job_[a-z0-9]{24}" "$log" | head -1)
@@ -66,7 +69,11 @@ while :; do
       box=$("${T[@]}" sandbox job "$job" --json 2>/dev/null | python3 -I -c 'import json,sys; d=json.load(sys.stdin); d=d.get("job",d); print(d.get("sandboxId") or "")' 2>/dev/null)
       if [ -n "$box" ]; then
         url=$("${T[@]}" sandbox get "$box" --json 2>/dev/null | python3 -I -c 'import json,sys; d=json.load(sys.stdin); d=d.get("sandbox",d); print((d.get("connection") or {}).get("hostUrl") or "")' 2>/dev/null)
-        if [[ $url =~ ^https://([0-9]+)\.h\.(us1|eu1)\.tangle\.sh ]]; then host="${BASH_REMATCH[2]}-ovh-${BASH_REMATCH[1]}"; break; fi
+        # us1 hosts are us1-ovh-NN; eu1 hosts are production-host-agent-NN in the capacity table (the router places our
+        # creates in either cell). Any other URL leaves host empty, which counts as a bad placement (fail closed).
+        if [[ $url =~ ^https://([0-9]+)\.h\.us1\.tangle\.sh ]]; then host="us1-ovh-${BASH_REMATCH[1]}"; break
+        elif [[ $url =~ ^https://([0-9]+)\.h\.eu1\.tangle\.sh ]]; then host="production-host-agent-${BASH_REMATCH[1]}"; break
+        elif [ -n "$url" ]; then break; fi
       fi
     fi
     sleep 10
@@ -86,7 +93,7 @@ while :; do
   elif awk -v p="$pct" -v b="$BRAKE_PCT" 'BEGIN { exit !(p > b) }'; then verdict=bad-hot-host
   else verdict=ok
   fi
-  echo "HWB-PLACE $(date -u +%FT%TZ) attempt=$attempt job=${job:-none} box=${box:-none} host=${host:-unknown} cpu=${pct:--} verdict=$verdict" >&2
+  echo "HWB-PLACE $(date -u +%FT%TZ) attempt=$attempt job=${job:-none} box=${box:-none} host=${host:-unknown} url=${url:-none} cpu=${pct:--} verdict=$verdict" >&2
   if [ "$verdict" = ok ]; then
     unknown=0
     while kill -0 "$client" 2>/dev/null; do

@@ -1,0 +1,5 @@
+hold set 07:32:47
+after 25 s with hold: waiter alive=yes
+hold cleared 07:33:12
+acquired-and-ran 07:33:17
+waiter rc=0
