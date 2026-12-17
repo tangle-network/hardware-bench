@@ -6,6 +6,7 @@
 # these runs to its parent lane with v2-tools/hwb-handoff.sh.
 #   tools/hwb-runs.sh prepare <out>                        the frozen instances and the 100 agent designs re-graded on the image
 #   tools/hwb-runs.sh search <out> <evaluations> <id>...   one NSGA-II search per frozen DC-DC instance (12 CPUs, 32 GB)
+#   tools/hwb-runs.sh powerv2-proof <out> [seeds]          generate + Harbor-replay the v2 power family (default seeds 1-4)
 #   tools/hwb-runs.sh list                                 this owner's hwb-* boxes and jobs
 # Each job writes <out>/logs/<job>.log (the job's output, then the CLI's own lines) and <out>/receipts/<job>.json; jobs
 # start detached and queue for the search pool's slots (hwb-cap); the Sandbox job API caps a job at 6 h. The image is passed only as the digest written here, checked against the pattern the lead
@@ -48,6 +49,10 @@ case "${1:-}" in
       grep -q "\"id\": \"$id\"" research/wave1-dcdc-instances/frozen-tasks.json || { log "no frozen instance $id"; exit 2; }
       job "$id" 6h "$OUT" bash -c "$IN_BOX bash tools/prototype-search.sh $id --pop 100 --evaluations $EVALS --workers 12 --max-hours 5.5"
     done
+    ;;
+  powerv2-proof)
+    check; mkdir -p "$2"; OUT=$(cd "$2" && pwd); SEEDS="${3:-1-4}"
+    job powerv2-proof 6h "$OUT" bash -c "$IN_BOX bash tools/powerv2-proof.sh $SEEDS"
     ;;
   list)
     check; tangle sandbox list --json 2>&1 | python3 -c '
