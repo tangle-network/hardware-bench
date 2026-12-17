@@ -1,0 +1,13 @@
+hwb-cap: boxproof slots 0 1 (2 of 2) acquired at 2026-12-17T03:57:32Z for graph-A
+hwb-cap: boxproof slots 0 1 released at 2026-12-17T03:57:38Z rc=0
+hwb-cap: boxproof slots 0 (1 of 2) acquired at 2026-12-17T03:57:43Z for single-1
+hwb-cap: boxproof slots 1 (1 of 2) acquired at 2026-12-17T03:57:43Z for single-2
+hwb-cap: boxproof slots 1 released at 2026-12-17T03:57:46Z rc=0
+hwb-cap: boxproof slots 0 released at 2026-12-17T03:57:46Z rc=0
+hwb-cap: boxproof slots 0 (1 of 2) acquired at 2026-12-17T03:57:46Z for single-4
+hwb-cap: boxproof slots 1 (1 of 2) acquired at 2026-12-17T03:57:46Z for single-3
+hwb-cap: boxproof slots 0 released at 2026-12-17T03:57:52Z rc=0
+hwb-cap: boxproof slots 1 released at 2026-12-17T03:57:52Z rc=0
+hwb-cap: boxproof slots 0 1 (2 of 2) acquired at 2026-12-17T03:57:57Z for graph-B
+hwb-cap: boxproof slots 0 1 released at 2026-12-17T03:58:00Z rc=0
+hwb-cap: refused: --boxes 3 is more than pool 'boxproof' has (2)

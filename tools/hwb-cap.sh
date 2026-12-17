@@ -2,10 +2,13 @@
 # hwb-cap: the one gate every hardware-bench launcher passes before it creates a Tangle Sandbox box.
 #
 # Why: on 17 Dec 13 x 12-CPU toolchain boxes plus the board's loops saturated us1's three Docker hosts and rolled back
-# a release. Until the toolchain image runs on Firecracker, hardware boxes are capped at 3 live at once, total, across
-# the board, v2 searches and proofs on this host (every hardware launcher runs on drew-gtr-pro).
+# a release. Until the toolchain image runs on Firecracker, hardware boxes are capped, total, across the board, v2
+# searches and proofs on this host (every hardware launcher runs on drew-gtr-pro). A slot is one Sandbox box, not one
+# cell: a board cell on the agent-runtime graph setup holds 2 boxes (board-graph beside board-agent), so its launcher
+# asks for --boxes 2 (lead 2e060ec9, 17 Dec).
 #
-# usage: hwb-cap run --pool P [--label L] -- <command...>   run <command> holding one slot of pool P (waits for one)
+# usage: hwb-cap run --pool P [--boxes N] [--label L] -- <command...>
+#                                                    run <command> holding N slots of pool P (default 1), all or none
 #        hwb-cap live                                      list the slots held now
 #
 # The cap is a required setting in $CONFIG:
@@ -51,10 +54,11 @@ case "$cmd" in
     done
     ;;
   run)
-    label="" pool=""
+    label="" pool="" boxes=1
     while :; do
       case "${1:-}" in
         --pool) pool=${2:-}; shift 2 ;;
+        --boxes) boxes=${2:-}; shift 2 ;;
         --label) label=${2:-}; shift 2 ;;
         *) break ;;
       esac
@@ -62,24 +66,32 @@ case "$cmd" in
     [[ "$pool" =~ ^[a-z][a-z0-9-]*$ ]] || refuse "--pool <name> is required"
     [ "${1:-}" = "--" ] && shift
     [ $# -gt 0 ] || refuse "no command given"
+    [[ "$boxes" =~ ^[1-9][0-9]*$ ]] || refuse "--boxes must be a positive integer"
     cap=$(read_cap "$pool")
+    (( boxes <= cap )) || refuse "--boxes $boxes is more than pool '$pool' has ($cap)"
     mkdir -p "$STATE/slots/$pool"
     while :; do
-      for ((n = 0; n < cap; n++)); do
+      # take free slots until we hold $boxes; with fewer, release them all and wait, so two multi-box waiters can't
+      # each hold part of the pool and starve each other
+      held=() fds=()
+      for ((n = 0; n < cap && ${#held[@]} < boxes; n++)); do
         slot="$STATE/slots/$pool/$n"
         exec {fd}>>"$slot"
-        if flock -n "$fd"; then
-          printf '%s pid=%s since=%s label=%s\n' "$(hostname)" "$$" "$(date -u +%FT%TZ)" "${label:-$1}" > "$slot"
-          echo "hwb-cap: $pool slot $n of $cap acquired at $(date -u +%FT%TZ) for ${label:-$1}" >&2
-          set +e; "$@"; rc=$?; set -e
-          : > "$slot"
-          echo "hwb-cap: $pool slot $n released at $(date -u +%FT%TZ) rc=$rc" >&2
-          exit "$rc"
-        fi
-        exec {fd}>&-
+        if flock -n "$fd"; then held+=("$n"); fds+=("$fd"); else exec {fd}>&-; fi
       done
+      if (( ${#held[@]} == boxes )); then
+        for n in "${held[@]}"; do
+          printf '%s pid=%s since=%s label=%s boxes=%s\n' "$(hostname)" "$$" "$(date -u +%FT%TZ)" "${label:-$1}" "$boxes" > "$STATE/slots/$pool/$n"
+        done
+        echo "hwb-cap: $pool slots ${held[*]} ($boxes of $cap) acquired at $(date -u +%FT%TZ) for ${label:-$1}" >&2
+        set +e; "$@"; rc=$?; set -e
+        for n in "${held[@]}"; do : > "$STATE/slots/$pool/$n"; done
+        echo "hwb-cap: $pool slots ${held[*]} released at $(date -u +%FT%TZ) rc=$rc" >&2
+        exit "$rc"
+      fi
+      for fd in "${fds[@]}"; do exec {fd}>&-; done
       sleep 5
     done
     ;;
-  *) refuse "usage: hwb-cap run --pool P [--label L] -- <command...> | hwb-cap live" ;;
+  *) refuse "usage: hwb-cap run --pool P [--boxes N] [--label L] -- <command...> | hwb-cap live" ;;
 esac
