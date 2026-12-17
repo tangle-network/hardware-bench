@@ -1,0 +1,98 @@
+{
+ "board": "board/wave1b-20261216T114115Z",
+ "image": "ghcr.io/tangle-network/hardware-bench-toolchain@sha256:7efc5d72f635ddb1d7c994de27aab4caa8f9ca196a87ca8c28111d5a0626eeb3",
+ "how": "instance.json is each frozen task's tests/instance.json (byte-identical to its environment/app/spec.json), and reference/design.json, compensator.cir are its solution/design. The tasks were regenerated from their seeds with hwbench.power.generate and exported with harbor_export, then each task tree was checked against the board's digest with the frozen commit's tests/hwbench/common.py (9d11032); 13 of 13 match. The board's own frozen task directories were not changed or read.",
+ "tasks": [
+  {
+   "id": "dcdc-001",
+   "tier": "medium",
+   "seed": 1,
+   "frozen_task_sha256": "7c08f29a5328eee72e98e56f209abab2c134ae46c89babbec5c5685f65284edb",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-002",
+   "tier": "medium",
+   "seed": 2,
+   "frozen_task_sha256": "5d517811ec1b6dd1657702356bbc26471ef9c10f0476501c1fa873b7eb0858bc",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-003",
+   "tier": "hard",
+   "seed": 3,
+   "frozen_task_sha256": "441575afe56371e73002ffdad8566255fb28b370a4fcbf6a2246281fb5a1c839",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-005",
+   "tier": "easy",
+   "seed": 5,
+   "frozen_task_sha256": "d7a15c800a84ca49871d4e5cb155bb3218397ec2d0baf59a984d5e486cbbb1b3",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-006",
+   "tier": "medium",
+   "seed": 6,
+   "frozen_task_sha256": "2b1c92fc3aafa8403a1814cbd5804e615f6bdcce425fe2b9031ed56f1e69e9fa",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-007",
+   "tier": "medium",
+   "seed": 7,
+   "frozen_task_sha256": "b4f2c9c89e2f7ebcdc7874c75b1bbdc139a139534f958af6d4f1780adde7a165",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-008",
+   "tier": "hard",
+   "seed": 8,
+   "frozen_task_sha256": "7a1e8756918843038f8c6453a0d67aec0c811e55b3cfdd9896a9a86ddd0847a1",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-009",
+   "tier": "hard",
+   "seed": 9,
+   "frozen_task_sha256": "cf9828723de54b94bf2da16efcfeacb7a6e7f18a318e028ae0e399c55650cd40",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-010",
+   "tier": "easy",
+   "seed": 10,
+   "frozen_task_sha256": "48d270e61e4e2b1ef92bab0285b1cbc0d76bd98d8d866d0ebbbf2ea4ab098caa",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-011",
+   "tier": "medium",
+   "seed": 11,
+   "frozen_task_sha256": "ee385720bcefd3670c2e11ac3e1bfd8eb7a110dce27836be0ea3bb3c543436f1",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-012",
+   "tier": "medium",
+   "seed": 12,
+   "frozen_task_sha256": "12eea93468e45773cc406ac313001edf3b16ee3797db3cee5bca16ce2b31559a",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-013",
+   "tier": "hard",
+   "seed": 13,
+   "frozen_task_sha256": "9c685241f3913da240592e7104f785a0f276ac8c83454c1d19c0c9ec44f88f81",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  },
+  {
+   "id": "dcdc-014",
+   "tier": "hard",
+   "seed": 14,
+   "frozen_task_sha256": "434ec997a05893950fe432aa32750a46f2849f2be08a1f0ab517056d36e78c95",
+   "reference_grade": "proofs/applied-boards-dcdc-chain-9d11032-20261216T092041Z (the pinned image's grade of the reference)"
+  }
+ ]
+}

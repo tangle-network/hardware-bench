@@ -1,0 +1,378 @@
+{
+  "family": "dcdc",
+  "pass": true,
+  "reward": 1,
+  "score": 0.016494,
+  "worst_margin": 0.016494,
+  "checkerSandboxId": null,
+  "error": null,
+  "checks": [
+    {
+      "name": "regulation_full_load",
+      "value": 0.00011865975634924493,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "fraction",
+      "margin": 0.988134,
+      "pass": true
+    },
+    {
+      "name": "regulation_half_load",
+      "value": 0.00017711300952393138,
+      "limit": 0.01,
+      "kind": "max",
+      "unit": "fraction",
+      "margin": 0.982289,
+      "pass": true
+    },
+    {
+      "name": "output_ripple_pp",
+      "value": 0.006489839999999969,
+      "limit": 0.0082,
+      "kind": "max",
+      "unit": "V",
+      "margin": 0.208556,
+      "pass": true
+    },
+    {
+      "name": "load_step_undershoot",
+      "value": 0.028602476582856973,
+      "limit": 0.037,
+      "kind": "max",
+      "unit": "V",
+      "margin": 0.22696,
+      "pass": true
+    },
+    {
+      "name": "load_release_overshoot",
+      "value": 0.029345197561428504,
+      "limit": 0.037,
+      "kind": "max",
+      "unit": "V",
+      "margin": 0.206887,
+      "pass": true
+    },
+    {
+      "name": "settling_time",
+      "value": 2.268418999999992e-05,
+      "limit": 3.5e-05,
+      "kind": "max",
+      "unit": "s",
+      "margin": 0.35188,
+      "pass": true
+    },
+    {
+      "name": "startup_overshoot",
+      "value": 0.008653620000000029,
+      "limit": 0.054,
+      "kind": "max",
+      "unit": "V",
+      "margin": 0.839748,
+      "pass": true
+    },
+    {
+      "name": "efficiency_full_load_vin_nom",
+      "value": 0.9372074161572023,
+      "limit": 0.922,
+      "kind": "min",
+      "unit": "fraction",
+      "margin": 0.016494,
+      "pass": true
+    },
+    {
+      "name": "phase_margin_worst",
+      "value": 56.210284990544864,
+      "limit": 45.0,
+      "kind": "min",
+      "unit": "deg",
+      "margin": 0.249117,
+      "pass": true
+    },
+    {
+      "name": "gain_margin_worst",
+      "value": 99.0,
+      "limit": 8.0,
+      "kind": "min",
+      "unit": "dB",
+      "margin": 11.375,
+      "pass": true
+    },
+    {
+      "name": "crossover_below_fsw_fraction",
+      "value": 0.14955543482163053,
+      "limit": 0.2,
+      "kind": "max",
+      "unit": "fc/fsw",
+      "margin": 0.252223,
+      "pass": true
+    },
+    {
+      "name": "core_flux_peak",
+      "value": 0.1795868961908761,
+      "limit": 0.288,
+      "kind": "max",
+      "unit": "T",
+      "margin": 0.376434,
+      "pass": true
+    },
+    {
+      "name": "winding_fill",
+      "value": 0.19792073994444587,
+      "limit": 0.4,
+      "kind": "max",
+      "unit": "fraction",
+      "margin": 0.505198,
+      "pass": true
+    },
+    {
+      "name": "inductor_temp_rise",
+      "value": 3.0856677747005334,
+      "limit": 40.0,
+      "kind": "max",
+      "unit": "C",
+      "margin": 0.922858,
+      "pass": true
+    },
+    {
+      "name": "tj_high_side",
+      "value": 67.06526454328443,
+      "limit": 110.0,
+      "kind": "max",
+      "unit": "C",
+      "margin": 0.390316,
+      "pass": true
+    },
+    {
+      "name": "tj_low_side",
+      "value": 68.994370459608,
+      "limit": 110.0,
+      "kind": "max",
+      "unit": "C",
+      "margin": 0.372778,
+      "pass": true
+    },
+    {
+      "name": "output_cap_ripple_current_use",
+      "value": 0.04090607799452508,
+      "limit": 1.0,
+      "kind": "max",
+      "unit": "fraction",
+      "margin": 0.959094,
+      "pass": true
+    },
+    {
+      "name": "input_cap_ripple_current_use",
+      "value": 0.10993171849970662,
+      "limit": 1.0,
+      "kind": "max",
+      "unit": "fraction",
+      "margin": 0.890068,
+      "pass": true
+    },
+    {
+      "name": "output_cap_voltage_rating_ratio",
+      "value": 3.5,
+      "limit": 1.25,
+      "kind": "min",
+      "unit": "x",
+      "margin": 1.8,
+      "pass": true
+    },
+    {
+      "name": "input_cap_voltage_rating_ratio",
+      "value": 2.6666666666666665,
+      "limit": 1.25,
+      "kind": "min",
+      "unit": "x",
+      "margin": 1.133333,
+      "pass": true
+    },
+    {
+      "name": "fet_vds_rating_ratio",
+      "value": 6.666666666666667,
+      "limit": 1.25,
+      "kind": "min",
+      "unit": "x",
+      "margin": 4.333333,
+      "pass": true
+    },
+    {
+      "name": "board_footprint",
+      "value": 414.29999999999995,
+      "limit": 520.0,
+      "kind": "max",
+      "unit": "mm^2",
+      "margin": 0.203269,
+      "pass": true
+    },
+    {
+      "name": "inductor_height",
+      "value": 12.4,
+      "limit": 15.4,
+      "kind": "max",
+      "unit": "mm",
+      "margin": 0.194805,
+      "pass": true
+    }
+  ],
+  "measured": {
+    "inductor": {
+      "core": "RM6-H",
+      "material": "MnZn-H",
+      "turns": 2,
+      "strands": 4,
+      "gap_mm": 0.097,
+      "wire": "AWG22",
+      "L": 1.7133634780100831e-06,
+      "Rdc": 0.0010591500205760559,
+      "fill": 0.19792073994444587
+    },
+    "losses_vin_nom_full": {
+      "p_out": 12.598127725586284,
+      "p_in_sim": 13.261137847392376,
+      "core": 0.008590424290134678,
+      "ac_copper": 0.00017222826559400663,
+      "hs_overlap": 0.07604757531033815,
+      "coss": 0.0052499999999999995,
+      "qrr": 0.034999999999999996,
+      "gate": 0.056,
+      "p_in_total": 13.442198075258444
+    },
+    "i_peak": 8.39090033,
+    "b_peak": 0.1795868961908761,
+    "tj": {
+      "hs": 67.06526454328443,
+      "ls": 68.994370459608
+    },
+    "dissipation_w": {
+      "hs": 0.2681169898507651,
+      "ls": 0.3109860102135113,
+      "inductor": 0.0609935068793995
+    },
+    "transient": {
+      "min": {
+        "vin": 4.0,
+        "vout_full": 1.7997864124385714,
+        "vout_half": 1.799681196582857,
+        "ripple_pp": 0.0049229900000000715,
+        "undershoot": 0.028602476582856973,
+        "overshoot": 0.029345197561428504,
+        "settle_up": 2.2141934999999995e-05,
+        "settle_down": 2.268418999999992e-05,
+        "startup_overshoot": 0.0021463399999999133,
+        "il_peak": 8.20568181,
+        "il_max_full": 7.81492277,
+        "il_min_full": 6.17784918,
+        "il_rms": 7.01525973454705,
+        "il_dc": 6.999355874308719,
+        "il_ripple_rms": 0.47210855524675055,
+        "p_in_sim": 13.341662539902002,
+        "p_out": 12.597715039184461,
+        "p_hs_sim": 0.18735767286139302,
+        "p_ls_sim": 0.2846890675848801,
+        "icout_rms": 0.4699133534658187,
+        "icin_rms": 3.5727808512404655,
+        "vsw_max": 3.99973828,
+        "vsw_min": -0.673613277,
+        "vin_ripple_pp": 0.05341256999999988,
+        "samples": 66500
+      },
+      "nom": {
+        "vin": 5.0,
+        "vout_full": 1.79982345591,
+        "vout_half": 1.799864867887143,
+        "ripple_pp": 0.0058085100000000445,
+        "undershoot": 0.02630192788714303,
+        "overshoot": 0.025902174090000063,
+        "settle_up": 1.679908300000006e-05,
+        "settle_down": 1.6141340000000058e-05,
+        "startup_overshoot": 0.004255230000000054,
+        "il_peak": 8.32453083,
+        "il_max_full": 7.96260781,
+        "il_min_full": 6.03091495,
+        "il_rms": 7.022388062944138,
+        "il_dc": 7.000086702327612,
+        "il_ripple_rms": 0.5592139719968271,
+        "p_in_sim": 13.261137847392376,
+        "p_out": 12.598127725586284,
+        "p_hs_sim": 0.15181941454042697,
+        "p_ls_sim": 0.3109860102135113,
+        "icout_rms": 0.5566137472234924,
+        "icin_rms": 3.519319522127458,
+        "vsw_max": 4.99967367,
+        "vsw_min": -0.67441633,
+        "vin_ripple_pp": 0.05022540000000042,
+        "samples": 66501
+      },
+      "max": {
+        "vin": 6.0,
+        "vout_full": 1.79981840671,
+        "vout_half": 1.79995626392,
+        "ripple_pp": 0.006489839999999969,
+        "undershoot": 0.025516583920000002,
+        "overshoot": 0.022885883289999853,
+        "settle_up": 1.262765900000005e-05,
+        "settle_down": 1.0655629999999907e-05,
+        "startup_overshoot": 0.008653620000000029,
+        "il_peak": 8.39090033,
+        "il_max_full": 8.07166235,
+        "il_min_full": 5.93348162,
+        "il_rms": 7.026866721416171,
+        "il_dc": 6.999773946149802,
+        "il_ripple_rms": 0.6164581278144295,
+        "p_in_sim": 13.214993749387473,
+        "p_out": 12.598005319810994,
+        "p_hs_sim": 0.12625864666188308,
+        "p_ls_sim": 0.33506638879769063,
+        "icout_rms": 0.6135911699178762,
+        "icin_rms": 3.361722124658681,
+        "vsw_max": 5.999607,
+        "vsw_min": -0.675129012,
+        "vin_ripple_pp": 0.04678514000000078,
+        "samples": 66500
+      }
+    },
+    "loop": [
+      {
+        "vin": 4.0,
+        "iload": 7.0,
+        "dc_gain_db": 62.180666473060086,
+        "fc": 35450.6478545092,
+        "pm": 66.65708282484762,
+        "gm": 99.0,
+        "stable_structure": true
+      },
+      {
+        "vin": 4.0,
+        "iload": 0.7000000000000001,
+        "dc_gain_db": 62.45437003726957,
+        "fc": 35763.32581820501,
+        "pm": 56.21031603983873,
+        "gm": 99.0,
+        "stable_structure": true
+      },
+      {
+        "vin": 6.0,
+        "iload": 7.0,
+        "dc_gain_db": 65.70249165103849,
+        "fc": 51917.78940442898,
+        "pm": 64.43327529227811,
+        "gm": 99.0,
+        "stable_structure": true
+      },
+      {
+        "vin": 6.0,
+        "iload": 0.7000000000000001,
+        "dc_gain_db": 65.97619522166329,
+        "fc": 52344.40218757068,
+        "pm": 56.210284990544864,
+        "gm": 99.0,
+        "stable_structure": true
+      }
+    ],
+    "cout_eff_F": 0.0005,
+    "cin_eff_F": 0.00010075000000000001
+  },
+  "instance": "dcdc-002",
+  "grade_seconds": 6.0
+}

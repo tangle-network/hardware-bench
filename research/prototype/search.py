@@ -85,7 +85,7 @@ class Decoder:
 
     def _l_for(self, n: int, core: dict, gap_mm: float) -> float:
         parts = {"cores": {"x": dict(core)}, "wires": {"AWG40": catalog.WIRES["AWG40"]}}
-        return model.inductor({"inductor": {"core": "x", "turns": n, "gap_mm": gap_mm, "strands": 1}}, parts)["L"]
+        return model.inductor({"inductor": {"core": "x", "turns": n, "gap_mm": gap_mm, "wire": "AWG40", "strands": 1}}, parts)["L"]
 
     def _n_min(self, core: dict, l_t: float, fsw: float) -> int:
         s = self.spec
@@ -449,6 +449,13 @@ def main():
     say(f"reference: pass={ref_full['pass']} obj={ref_obj} Q_ref={q_ref:.6g} grade_s={ref_full['grade_seconds']} "
         + (f"generator_grade_identical={not same(gen_ref, ref_full['result'])}" if gen_ref else "no generator grade to compare")
         + f" error={ref_full['error']}")
+    # the initial population: the reference as the genome codes it, then random genes with the capacitor counts
+    # skewed small (a uniform count of every part makes banks of thousands of microfarads, which fail on footprint)
+    rng = np.random.default_rng(a.seed + 1)
+    init = rng.random((a.pop, dec.space.n))
+    nc = len(dec.cout) + len(dec.cin)
+    init[:, 8:8 + nc] **= 2.5
+    init[0] = dec.encode(ref_design)
     search = nsga2.NSGA2(dec.space, run_batch, seed=a.seed)
     marked = [0]
     budget = a.pop * (gens + 1)
@@ -472,7 +479,7 @@ def main():
 
     stopped = None
     try:
-        search.run(a.pop, gens, initial=[dec.encode(ref_design)], on_generation=on_generation)
+        search.run(a.pop, gens, initial=init, on_generation=on_generation)
     except TimeoutError as exc:
         stopped = str(exc)
         say(stopped)

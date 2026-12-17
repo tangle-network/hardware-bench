@@ -1,0 +1,24 @@
+{
+  "fsw_hz": 1000000.0,
+  "inductor": {
+    "core": "ER11.5-H",
+    "turns": 2,
+    "gap_mm": 0.067,
+    "wire": "AWG24",
+    "strands": 4
+  },
+  "high_side": "NM30-A",
+  "low_side": "NM30-A",
+  "output_caps": [
+    {
+      "part": "MLCC-47u-6V3-1206",
+      "count": 2
+    }
+  ],
+  "input_caps": [
+    {
+      "part": "MLCC-10u-16V-0805",
+      "count": 3
+    }
+  ]
+}
