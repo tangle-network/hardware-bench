@@ -9,7 +9,7 @@
 #   tools/hwb-runs.sh list                                 this owner's hwb-* boxes and jobs
 # Each job writes <out>/logs/<job>.log (the job's output, then the CLI's own lines) and <out>/receipts/<job>.json; jobs
 # start detached, all at once. The image is passed only as the digest written here, checked against the pattern the lead
-# named, never from an environment variable.
+# named, never from an environment variable; HWB_CAPACITY (standard) and HWB_CPU (12) may be set.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 IMAGE=ghcr.io/tangle-network/hardware-bench-toolchain@sha256:7efc5d72f635ddb1d7c994de27aab4caa8f9ca196a87ca8c28111d5a0626eeb3
@@ -30,7 +30,8 @@ job() {  # <name> <timeout> <command...>
   local name="$1" to="$2" out="$3"; shift 3
   mkdir -p "$out/logs" "$out/receipts"
   log "start hwb-$name: $*"
-  nohup tangle sandbox run --archive "$TREE" --environment "$IMAGE" --cpu 12 --memory 32768 --timeout "$to" --capacity standard \
+  nohup tangle sandbox run --archive "$TREE" --environment "$IMAGE" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
+    --capacity "${HWB_CAPACITY:-standard}" \
     --no-cache --name "hwb-$name" --receipt "$out/receipts/$name.json" -- "$@" > "$out/logs/$name.log" 2>&1 &
   echo "hwb-$name launcher pid $! log $out/logs/$name.log"
 }
