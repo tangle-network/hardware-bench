@@ -16,6 +16,13 @@ openEMS on the b99fec95 image is the only grader.
   the generator's geometry distributions widened by the draw seed (not the generator's reference designs), plus a
   third class chosen after the freeze from classes the play's training data never contained (candidates: open-stub
   bandstop, hairpin bandpass, free-form pixel layouts). The class choice is recorded with the freeze.
+- Skip rule (lead ffe6d8ff, committed 2026-12-17 before the freeze): candidate seeds are derived from the draw seed and
+  taken in order (index 0, 1, 2, ...). A seed whose generator yields no layout passing the layout rules within its
+  attempt budget (5 attempts, the generator's existing budget) is skipped, and the draw continues in order until it
+  holds 500 instances of the two wave-1 classes plus the unseen class's count (fixed with the class choice at the
+  freeze). Nothing else removes a seed: a simulation failure is reported as a failure, not skipped. The skip count
+  and every skipped seed index are reported with the grade. (Smoke precedent: seed 104 found no usable layout in 5
+  attempts.)
 - Every geometry passes the layout rules; each is simulated once on the b99fec95 image with the graded settings.
 - Before anything is revealed, this repository commits proofs/arena-heldout/<freeze>/manifest.json: per geometry, the
   sha256 of spec.json, layout.json and sparams.json, plus the manifest's own sha256 in the commit message.
