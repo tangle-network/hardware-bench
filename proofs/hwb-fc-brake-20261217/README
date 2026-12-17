@@ -1,0 +1,5 @@
+Per-box brake of tools/hwb-fc-run.sh (lead 7c12f755, 17 Dec), on us1 Firecracker, 2-vCPU boxes under hwb-cap --pool fc.
+fc-brake-check.log: normal threshold 70%. Box on us1-ovh-02 at 6.1% CPU -> ok; the job ran to completion (SLEPT), rc 0.
+fc-brake-proof.log: HWB_BRAKE_PCT=0 forces every placement bad. Attempt 1 (us1-ovh-02, 14.2%) and attempt 2
+  (us1-ovh-02, 11.9%) were cancelled; the launcher stopped after 2 bad placements in a row, exit 75, slot released.
+  `tangle sandbox job` read both jobs as cancelled afterwards, so nothing kept running.

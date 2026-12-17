@@ -1,0 +1,11 @@
+hwb-cap: fc slots 0 (1 of 4) acquired at 2026-12-17T06:46:07Z for fc-brake-proof
+tangle: job job_pswlg2jx5ckakbynuonow3wx (spare_only)
+tangle: source 0.4 s
+tangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+HWB-PLACE 2026-12-17T06:46:35Z attempt=1 job=job_pswlg2jx5ckakbynuonow3wx box=sandbox-us1-800fck2kc9qt host=us1-ovh-02 cpu=14.2 verdict=bad-hot-host
+tangle: job job_2xjpyszdflji6h7q55asglxl (spare_only)
+tangle: source 0.4 s
+tangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+HWB-PLACE 2026-12-17T06:47:39Z attempt=2 job=job_2xjpyszdflji6h7q55asglxl box=sandbox-us1-1gunav3r47ml host=us1-ovh-02 cpu=11.9 verdict=bad-hot-host
+HWB-PLACE 2026-12-17T06:47:44Z stop: 2 bad placements in a row
+hwb-cap: fc slots 0 released at 2026-12-17T06:47:44Z rc=75
