@@ -29,6 +29,10 @@ jobs:
           tags: ghcr.io/tangle-network/hardware-bench-toolchain:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          # One plain image manifest, no attestation index: Tangle's Firecracker image builder refuses the index form
+          # (FIRECRACKER_IMAGE_BUILD_FAILED on 7efc5d72, which fits the size caps). Content is unchanged.
+          provenance: false
+          sbom: false
       - run: |
           echo "image ghcr.io/tangle-network/hardware-bench-toolchain@${{ steps.push.outputs.digest }}" | tee -a "$GITHUB_STEP_SUMMARY"
           docker run --rm ghcr.io/tangle-network/hardware-bench-toolchain@${{ steps.push.outputs.digest }} cat /opt/hwbench/toolchain-versions.txt | tee -a "$GITHUB_STEP_SUMMARY"
