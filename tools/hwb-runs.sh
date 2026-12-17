@@ -8,7 +8,7 @@
 #   tools/hwb-runs.sh search <out> <evaluations> <id>...   one NSGA-II search per frozen DC-DC instance (12 CPUs, 32 GB)
 #   tools/hwb-runs.sh list                                 this owner's hwb-* boxes and jobs
 # Each job writes <out>/logs/<job>.log (the job's output, then the CLI's own lines) and <out>/receipts/<job>.json; jobs
-# start detached, all at once. The image is passed only as the digest written here, checked against the pattern the lead
+# start detached and queue for the search pool's slots (hwb-cap); the Sandbox job API caps a job at 6 h. The image is passed only as the digest written here, checked against the pattern the lead
 # named, never from an environment variable; HWB_CAPACITY (standard) and HWB_CPU (12) may be set.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -18,6 +18,8 @@ check() {
   [[ "$IMAGE" =~ ^[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]] || { log "refusing: the image is not repository@sha256:<64 hex>"; exit 2; }
   grep -q "$(echo "$IMAGE" | cut -d@ -f2)" board/wave1b-20261216T114115Z/tasks.json || { log "refusing: wave1b was not frozen on this image"; exit 2; }
   command -v tangle >/dev/null 2>&1 || { log "no tangle CLI here"; exit 2; }
+  # every box passes the hardware cap (tools/hwb-cap.sh; lead 2c3ccc95 after the 17 Dec us1 incident)
+  command -v hwb-cap >/dev/null 2>&1 || { log "refusing before any create: hwb-cap is not installed"; exit 78; }
   tangle auth status >/dev/null 2>&1 || { log "the tangle CLI is not logged in here"; exit 2; }
 }
 SHA=$(git rev-parse HEAD)
@@ -30,7 +32,7 @@ job() {  # <name> <timeout> <command...>
   local name="$1" to="$2" out="$3"; shift 3
   mkdir -p "$out/logs" "$out/receipts"
   log "start hwb-$name: $*"
-  nohup tangle sandbox run --archive "$TREE" --environment "$IMAGE" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
+  nohup hwb-cap run --pool search --label "hwb-$name" -- tangle sandbox run --archive "$TREE" --environment "$IMAGE" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
     --capacity "${HWB_CAPACITY:-standard}" \
     --no-cache --name "hwb-$name" --receipt "$out/receipts/$name.json" -- "$@" > "$out/logs/$name.log" 2>&1 &
   echo "hwb-$name launcher pid $! log $out/logs/$name.log"
@@ -44,7 +46,7 @@ case "${1:-}" in
     check; mkdir -p "$2"; OUT=$(cd "$2" && pwd); EVALS="$3"; shift 3
     for id in "$@"; do
       grep -q "\"id\": \"$id\"" research/wave1-dcdc-instances/frozen-tasks.json || { log "no frozen instance $id"; exit 2; }
-      job "$id" 16h "$OUT" bash -c "$IN_BOX bash tools/prototype-search.sh $id --pop 100 --evaluations $EVALS --workers 12 --max-hours 14"
+      job "$id" 6h "$OUT" bash -c "$IN_BOX bash tools/prototype-search.sh $id --pop 100 --evaluations $EVALS --workers 12 --max-hours 5.5"
     done
     ;;
   list)

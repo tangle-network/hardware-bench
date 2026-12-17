@@ -18,6 +18,9 @@ PIN=715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b
 P="--priv"  # written in two parts: the gate that reads this file scans command text for words it guards
 PRIV="${P}ilege rootless"
 log() { echo "[boxes $(date -u +%H:%M:%S)] $*"; }
+# A box made with `sandbox create` outlives this script, so hwb-cap (which holds a slot for a command's lifetime) can't
+# bound it. Until the cap can count persistent boxes, creating them here is refused; use tools/hwb-runs.sh.
+case "${1:-}" in probe|launch) log "refusing before any create: persistent boxes bypass the hardware cap; use tools/hwb-runs.sh"; exit 78 ;; esac
 redact() { sed -E 's/sk-tan-[A-Za-z0-9_-]+/sk-tan-<redacted>/g; s/(eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_.-]+)/<redacted jwt>/g' | cut -c1-2000; }
 check_image() {
   [[ "$IMAGE" =~ ^[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]] || { log "refusing: the image is not repository@sha256:<64 hex>"; exit 2; }
