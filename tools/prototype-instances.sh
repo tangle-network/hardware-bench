@@ -10,6 +10,15 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 IMAGE=ghcr.io/tangle-network/hardware-bench-toolchain@sha256:7efc5d72f635ddb1d7c994de27aab4caa8f9ca196a87ca8c28111d5a0626eeb3
 log() { echo "[instances $(date -u +%H:%M:%S)] $*"; }
+# the image's solvers: a Sandbox box puts /nix/profile first, which has another ngspice
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
+if [ -f /opt/hwbench/manifest.sha256 ]; then
+  [ "$(cat /opt/hwbench/manifest.sha256)" = 715ce9c174d1ce3296f272d22d57af3c0afe6e0f2d446aac3cb360438cf2a34b ] || { log "refusing: this image's package manifest is not the pinned image's"; exit 2; }
+  case "$(command -v ngspice)" in /usr/bin/*|/usr/local/bin/*) ;; *) log "refusing: ngspice is not the image's ($(command -v ngspice))"; exit 2 ;; esac
+else
+  [ "${HWBENCH_DEV:-}" = 1 ] || { log "refusing: not the pinned image; HWBENCH_DEV=1 runs on the box's own tools for development only"; exit 2; }
+  log "NOT the pinned toolchain: development only"
+fi
 W="$1"; JOBS="${2:-2}"
 rm -rf "$W"; mkdir -p "$W/build" "$W/tasks" "$W/instances" "$W/regrade"
 log "ngspice $(command -v ngspice) $(ngspice -v 2>&1 | grep -m1 -o 'ngspice-[0-9]*') python3 $(python3 -c 'import sys; print(sys.version.split()[0])') HOME=$HOME threads=$HWBENCH_THREADS OMP=${OMP_NUM_THREADS:-unset} manifest=$(cat /opt/hwbench/manifest.sha256 2>/dev/null || echo none)"
