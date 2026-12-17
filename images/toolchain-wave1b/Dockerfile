@@ -3,6 +3,10 @@
 # ubuntu:24.04 as published 2026-12-16T04:04Z; the apt snapshot below must not predate it, or apt would need downgrades.
 FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb
 
+# Firecracker's image builder adds the sandbox user at uid/gid 1000 and refuses an image where another account already
+# holds them (IMAGE_ACCOUNT_CONFLICT); Ubuntu 24.04 ships 'ubuntu' at 1000:1000. Docker never minded. (image-builds, 17 Dec)
+RUN userdel --remove ubuntu
+
 ARG APT_SNAPSHOT=20261216T050000Z
 
 ENV DEBIAN_FRONTEND=noninteractive \
