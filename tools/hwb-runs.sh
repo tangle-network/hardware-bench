@@ -10,7 +10,9 @@
 #   tools/hwb-runs.sh list                                 this owner's hwb-* boxes and jobs
 # Each job writes <out>/logs/<job>.log (the job's output, then the CLI's own lines) and <out>/receipts/<job>.json; jobs
 # start detached and queue for the search pool's slots (hwb-cap); the Sandbox job API caps a job at 6 h. The image is passed only as the digest written here, checked against the pattern the lead
-# named, never from an environment variable; HWB_CAPACITY (standard) and HWB_CPU (12) may be set.
+# named, never from an environment variable; HWB_CAPACITY (standard) and HWB_CPU (12) may be set. Boxes run on
+# Firecracker by default (HWB_RUNTIME=firecracker); Docker requires an explicit HWB_RUNTIME=docker.
+RUNTIME="${HWB_RUNTIME:-firecracker}"
 set -uo pipefail
 cd "$(dirname "$0")/.."
 IMAGE=ghcr.io/tangle-network/hardware-bench-toolchain@sha256:7efc5d72f635ddb1d7c994de27aab4caa8f9ca196a87ca8c28111d5a0626eeb3
@@ -18,6 +20,7 @@ log() { echo "[runs $(date -u +%H:%M:%S)] $*"; }
 check() {
   [[ "$IMAGE" =~ ^[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]] || { log "refusing: the image is not repository@sha256:<64 hex>"; exit 2; }
   grep -q "$(echo "$IMAGE" | cut -d@ -f2)" board/wave1b-20261216T114115Z/tasks.json || { log "refusing: wave1b was not frozen on this image"; exit 2; }
+  case "$RUNTIME" in firecracker|docker) ;; *) log "refusing: HWB_RUNTIME must be firecracker or docker (got '$RUNTIME')"; exit 2 ;; esac
   command -v tangle >/dev/null 2>&1 || { log "no tangle CLI here"; exit 2; }
   # every box passes the hardware cap (tools/hwb-cap.sh; lead 2c3ccc95 after the 17 Dec us1 incident)
   command -v hwb-cap >/dev/null 2>&1 || { log "refusing before any create: hwb-cap is not installed"; exit 78; }
@@ -33,7 +36,7 @@ job() {  # <name> <timeout> <command...>
   local name="$1" to="$2" out="$3"; shift 3
   mkdir -p "$out/logs" "$out/receipts"
   log "start hwb-$name: $*"
-  nohup hwb-cap run --pool search --label "hwb-$name" -- tangle sandbox run --archive "$TREE" --environment "$IMAGE" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
+  nohup hwb-cap run --pool search --label "hwb-$name" -- tangle sandbox run --runtime "$RUNTIME" --archive "$TREE" --environment "$IMAGE" --cpu "${HWB_CPU:-12}" --memory 32768 --timeout "$to" \
     --capacity "${HWB_CAPACITY:-standard}" \
     --no-cache --name "hwb-$name" --receipt "$out/receipts/$name.json" -- "$@" > "$out/logs/$name.log" 2>&1 &
   echo "hwb-$name launcher pid $! log $out/logs/$name.log"
