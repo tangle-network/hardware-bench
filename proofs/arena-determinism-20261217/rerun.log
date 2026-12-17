@@ -1,0 +1,27 @@
+hwb-cap: board slots 0 (1 of 2) acquired at 2026-12-17T09:32:55Z for arena-determinism-seed100
+tangle: using the stored login 'braid-prod' (no TANGLE_API_KEY or --api-key given)
+[2mtangle: job job_zrss2rhcuv5nhxn2bwnl7apf (spare_only)[22m
+[2m[22m[2mtangle: source 0.5 s[22m
+[2m[22mtangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+/opt/hwbench/manifest.tsv
+adduser	3.137ubuntu1	all	542aff2395eb912a56833e11a78076342779689d8fede7adcf08d1d6b0d0cd8b
+apt	2.8.4ubuntu0.1	amd64	ad2ea7f107f250ba88b0bfdba31812a341e3247589647aa2b03b9dc4e8abf8ed
+csx ok
+SIM rc=0 wall=32
+layout ok: 10 rectangles, 3720 metal cells
+simulated in 31.2 s, 474903 cells; max |S21| -1.91 dB at 6.089 GHz; |S11| there -22.54 dB
+wrote /tmp/out/sparams.json and /tmp/out/sparams.csv
+openems
+sparams.csv
+sparams.json
+SHA 5cbf779b53b9e20ad83021d378367a3e4445a294b944caa7eb4870f5fddf5d8f  /tmp/out/sparams.json
+B64-BEGIN
+B64-END
+[2mtangle: command 32.0 s[22m
+[2m[22m[2mjob job_zrss2rhcuv5nhxn2bwnl7apf: succeeded, exit 0 in 38.1 s[22m
+[2m  archive 512ef8244d3d @ 0901d9a234bca45f76f34f9b7fb3b51e587a4d23[22m
+[2m  sandbox sandbox-us1-ig1nejsk4jte (spare_only, cell us1, docker), deleted[22m
+[2m  stages: queue 2.6 s, create 0.0 s, source 0.5 s, command 32.0 s, teardown 2.3 s[22m
+[2m  cost: $0.0008 (35 s at $0.08470902842012358/h)[22m
+hwb-cap: board slots 0 released at 2026-12-17T09:33:35Z rc=0
+exit=0
