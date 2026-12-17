@@ -1,0 +1,7 @@
+Running brake of tools/hwb-fc-run.sh (lead 297815db, 17 Dec): one Firecracker box at a time, host CPU re-read every 60 s.
+ovh02-0710.txt: why. At 07:09-07:10Z four 12-vCPU search boxes landed on us1-ovh-02. The first pair was cancelled at
+  73.8%; the second passed placement at 47.8%, and within a minute ovh-02 read 99.9% CPU (14.1% a minute after they
+  were stopped). A check at placement can't see a box's own coming load. Also here: dcdc-010's reference re-graded on
+  df72a280 identically to its 7efc5d72 run, so searches resume across the two images.
+fc-watch-proof.log: HWB_WATCH_PCT=0 (lowers only the running check). Placement passed (ovh-02, 3.9%); the first watch
+  read 13.2% > 0 and cancelled the box: exit 76, the platform reads the job cancelled, the hwb-cap slot released.
