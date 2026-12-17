@@ -1,0 +1,21 @@
+# hardware-bench toolchain: every solver the graders and the agents use, CPU-only, free.
+# Pinned by base image tag, an Ubuntu archive snapshot date, and the Elmer PPA package version.
+# ubuntu:24.04 as published 2026-12-16T04:04Z; the apt snapshot below must not predate it, or apt would need downgrades.
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb
+
+ARG APT_SNAPSHOT=20261216T050000Z
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    HWBENCH_TOOLCHAIN=1 \
+    OMP_NUM_THREADS=4
+
+# Solvers: ngspice (power), openEMS (RF), gmsh + Elmer (thermal), CalculiX (thermal cross-check).
+# Pinned by the Ubuntu archive snapshot date in install.sh.
+COPY install.sh /opt/hwbench/install.sh
+RUN APT_SNAPSHOT="${APT_SNAPSHOT}" /opt/hwbench/install.sh
+
+COPY smoke.sh /opt/hwbench/smoke.sh
+RUN /opt/hwbench/smoke.sh > /opt/hwbench/toolchain-versions.txt 2>&1 || (cat /opt/hwbench/toolchain-versions.txt; exit 1)
+
+WORKDIR /app
