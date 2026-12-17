@@ -162,18 +162,34 @@ class NSGA2:
             return a if self.rank[a] < self.rank[b] else b
         return a if self.cd[a] > self.cd[b] else b
 
-    def run(self, pop: int, generations: int, initial=None, on_generation=None):
+    def state(self) -> dict:
+        """Everything the next generation depends on, so a stopped run resumes where it left off."""
+        return {"pop": self.pop, "recs": self.recs, "rank": self.rank, "cd": self.cd, "n_eval": self.n_eval,
+                "generation": self.generation, "rng": self.rng.bit_generator.state}
+
+    def restore(self, st: dict):
+        self.pop, self.recs, self.rank, self.cd = st["pop"], st["recs"], st["rank"], st["cd"]
+        self.n_eval, self.generation = st["n_eval"], st["generation"]
+        self.rng.bit_generator.state = st["rng"]
+
+    def run(self, pop: int, generations: int, initial=None, on_generation=None, resume: dict | None = None):
         n = self.space.n
-        codes = self.rng.random((pop, n))
-        if initial is not None and len(initial):
-            k = min(len(initial), pop)
-            codes[:k] = np.asarray(initial[:k])
-        recs = self.evaluate(codes)
-        self.n_eval += len(recs)
-        self.pop, self.recs, self.rank, self.cd = self._environmental(codes, recs, pop)
-        if on_generation:
-            on_generation(0, self)
-        for g in range(1, generations + 1):
+        if resume is not None:
+            # a checkpoint written after generation g: the population, its ranks and the RNG continue from there
+            self.restore(resume)
+            start = self.generation + 1
+        else:
+            codes = self.rng.random((pop, n))
+            if initial is not None and len(initial):
+                k = min(len(initial), pop)
+                codes[:k] = np.asarray(initial[:k])
+            recs = self.evaluate(codes)
+            self.n_eval += len(recs)
+            self.pop, self.recs, self.rank, self.cd = self._environmental(codes, recs, pop)
+            if on_generation:
+                on_generation(0, self)
+            start = 1
+        for g in range(start, generations + 1):
             off = []
             idx = np.arange(len(self.pop))
             while len(off) < pop:

@@ -35,6 +35,7 @@ import json
 import math
 import multiprocessing
 import os
+import pickle
 import shutil
 import sys
 import tempfile
@@ -399,6 +400,7 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--max-hours", type=float, default=0.0, help="stop after this wall time, at a generation boundary")
     ap.add_argument("--omp", type=int, default=0, help="OMP_NUM_THREADS for ngspice (0: the image's)")
+    ap.add_argument("--resume", default="", help="an earlier run's log (stdout): continue from its last HWB-CKPT generation")
     a = ap.parse_args()
     spec = json.loads(Path(a.instance).read_text())
     out = Path(a.out)
@@ -464,6 +466,32 @@ def main():
     marked = [0]
     budget = a.pop * (gens + 1)
 
+    # Resume. The box's own files die with the box, so a run's durable record is its stdout: one HWB-CHUNK line of
+    # new records and one HWB-CKPT line of search state per generation. A resumed run rebuilds the archive from the
+    # earlier log's chunks up to its last checkpoint, re-emits them (each log stands alone), and continues the search
+    # from that generation, so a stop loses at most the generation in flight.
+    resume_state = None
+    if a.resume:
+        ckpt, chunks = None, []
+        for line in open(a.resume, errors="replace"):
+            if line.startswith("HWB-CKPT "):
+                _, g, blob = line.split(" ", 2)
+                ckpt = (int(g), blob.strip())
+            elif line.startswith("HWB-CHUNK "):
+                _, g, n_after, blob = line.split(" ", 3)
+                chunks.append((int(g), line.rstrip("\n"), blob.strip()))
+        if ckpt is None:
+            sys.exit(f"--resume {a.resume}: no HWB-CKPT line")
+        resume_state = pickle.loads(gzip.decompress(base64.b64decode(ckpt[1])))
+        for g, raw, blob in chunks:
+            if g > ckpt[0]:
+                continue
+            text = gzip.decompress(base64.b64decode(blob)).decode()
+            take([json.loads(t) for t in text.splitlines() if t.strip()])
+            print(raw, flush=True)
+        marked[0] = len(archive["recs"])
+        say(f"resumed from {a.resume}: generation {ckpt[0]}, {archive['n']} records, {resume_state['n_eval']} evaluated")
+
     def on_generation(g, s):
         new = archive["recs"][marked[0]:]
         marked[0] = len(archive["recs"])
@@ -486,12 +514,14 @@ def main():
         chunk = base64.b64encode(gzip.compress("\n".join(json.dumps(r, default=float) for r in new).encode(), 6)).decode()
         print(f"HWB-GEN {json.dumps(summ)}", flush=True)
         print(f"HWB-CHUNK {g} {marked[0]} {chunk}", flush=True)
+        ckpt = base64.b64encode(gzip.compress(pickle.dumps(s.state(), protocol=4), 6)).decode()
+        print(f"HWB-CKPT {g} {ckpt}", flush=True)
         if a.max_hours and time.time() - t_start > a.max_hours * 3600:
             raise TimeoutError(f"--max-hours {a.max_hours} reached after generation {g}")
 
     stopped = None
     try:
-        search.run(a.pop, gens, initial=init, on_generation=on_generation)
+        search.run(a.pop, gens, initial=init, on_generation=on_generation, resume=resume_state)
     except TimeoutError as exc:
         stopped = str(exc)
         say(stopped)
