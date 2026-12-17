@@ -15,7 +15,7 @@ IMG=$1 base=$2 out=$3 resume=$4; shift 4
 command -v hwb-cap >/dev/null || { echo "hwb-cap missing: refusing before any create" >&2; exit 78; }
 cd /home/drew/lanes/hardware-bench
 mkdir -p "$out"
-trips_total=0
+trips_total=${HWB_START_TRIPS:-0}  # 2 starts at 6 vCPU (17 Dec 07:19Z: one 12-vCPU box alone took us1-ovh-02 to 99.9%)
 for t in "$@"; do
   trips=0 n=0
   while :; do
@@ -49,6 +49,7 @@ for t in "$@"; do
       sleep 600; continue
     fi
     [ "$rc" -eq 75 ] && { echo "stop: placement refused twice for $t" | tee -a "$out/driver.log"; exit 75; }
-    break  # done (rc 0), or a search error the gap table will show; move to the next instance
+    [ "$rc" -eq 0 ] || { echo "stop: $t ended rc=$rc (create or search error)" | tee -a "$out/driver.log"; exit "$rc"; }
+    break  # done; move to the next instance
   done
 done

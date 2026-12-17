@@ -1,0 +1,10 @@
+nproc=12 online=0-11 ngspice=ngspice-42
+HWB-PLACE 2026-12-17T07:17:50Z attempt=1 job=job_jnb6pgzck6fdeqjwv4ofmkck box=sandbox-us1-p26rg96ovfh5 host=us1-ovh-02 cpu=10.4 verdict=ok
+HWB-WATCH 2026-12-17T07:19:10Z job=job_jnb6pgzck6fdeqjwv4ofmkck host=us1-ovh-02 cpu=99.9
+HWB-BRAKE 2026-12-17T07:19:10Z job=job_jnb6pgzck6fdeqjwv4ofmkck box=sandbox-us1-p26rg96ovfh5 host=us1-ovh-02 cpu=99.9 limit=70: cancelling
+✗ POST /v1/jobs/job_aw6uwbzvzovu2qbxsq5bqh3c/source/complete: Provision failed — (container) — A host could not prepare a Firecracker image from the requested image; `buildError` names the host's error code and, for IMAGE_BUILD_FAILED, the stage it stopp
+HWB-PLACE 2026-12-17T07:21:21Z attempt=1 job=none box=none host=unknown cpu=- verdict=ended-before-check rc=1
+nproc=6 online=0-5 ngspice=ngspice-42
+HWB-PLACE 2026-12-17T07:22:39Z attempt=1 job=job_sbxvwol34nqymyyhdtl4qie7 box=sandbox-us1-nu1e6qq0eg6j host=us1-ovh-02 cpu=36.0 verdict=ok
+HWB-WATCH 2026-12-17T07:23:59Z job=job_sbxvwol34nqymyyhdtl4qie7 host=us1-ovh-02 cpu=81.0
+HWB-BRAKE 2026-12-17T07:23:59Z job=job_sbxvwol34nqymyyhdtl4qie7 box=sandbox-us1-nu1e6qq0eg6j host=us1-ovh-02 cpu=81.0 limit=70: cancelling
