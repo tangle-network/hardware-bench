@@ -28,6 +28,6 @@ openEMS on the b99fec95 image is the only grader.
   scores are committed.
 
 ## Compute
-Wave-1 RF references took about 3.4 minutes per simulation on 12 CPUs (box proof, 16 Dec), so 500+ sims are about
-30 box-hours. That runs on Firecracker boxes once the probes pass (docs: hwb-cap), never on the Docker cap the board
+Graded-mesh openEMS over the 72 RF proof runs: median 68 s, p90 364 s at 4 threads (the operator's measurement,
+17 Dec), so 500+ sims are about 10 box-hours at the median and up to about 50 if the draw skews to large meshes. That runs on Firecracker boxes once the probes pass (docs: hwb-cap), never on the Docker cap the board
 holds.
