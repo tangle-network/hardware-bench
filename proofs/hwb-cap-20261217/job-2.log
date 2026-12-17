@@ -1,0 +1,14 @@
+hwb-cap: slot 1 of 3 acquired at 2026-12-17T03:07:35Z for capproof-2
+tangle: using the stored login 'braid-prod' (no TANGLE_API_KEY or --api-key given)
+[2mtangle: job job_ldl6oyqsrzuwznil3ark5khg (spare_only)[22m
+[2m[22m[2mtangle: source 0.7 s[22m
+[2m[22mtangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+INBOX start 1797476862.317274686
+INBOX end 1797476907.396072363
+[2mtangle: command 45.1 s[22m
+[2m[22m[2mjob job_ldl6oyqsrzuwznil3ark5khg: succeeded, exit 0 in 54.8 s[22m
+[2m  archive 562064d4c4a1 @ -[22m
+[2m  sandbox sandbox-us1-1j3cftvdf4e5 (spare_only, cell us1, firecracker), deleted[22m
+[2m  stages: queue 3.7 s, create 0.0 s, source 0.7 s, command 45.1 s, teardown 4.3 s[22m
+[2m  cost: $0.0006 (51 s at $0.04/h)[22m
+hwb-cap: slot 1 released at 2026-12-17T03:08:32Z rc=0
