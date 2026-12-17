@@ -1,0 +1,13 @@
+hwb-cap: fc slots 0 (1 of 4) acquired at 2026-12-17T06:44:11Z for fc-brake-check
+tangle: job job_okb77gsksga4sajh4im7eok4 (spare_only)
+tangle: source 0.4 s
+tangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+HWB-PLACE 2026-12-17T06:44:39Z attempt=1 job=job_okb77gsksga4sajh4im7eok4 box=sandbox-us1-q5gof2984nib host=us1-ovh-02 cpu=6.1 verdict=ok
+SLEPT
+tangle: command 90.0 s
+job job_okb77gsksga4sajh4im7eok4: succeeded, exit 0 in 98.2 s
+  archive 9d0b2088660e @ 310a58b30a90581e7145b45a64b5f776eb362c18
+  sandbox sandbox-us1-q5gof2984nib (spare_only, cell us1, firecracker), deleted
+  stages: queue 5.2 s, create 0.0 s, source 0.4 s, command 90.0 s, teardown 1.8 s
+  cost: $0.0011 (93 s at $0.042978802824360104/h)
+hwb-cap: fc slots 0 released at 2026-12-17T06:45:52Z rc=0
