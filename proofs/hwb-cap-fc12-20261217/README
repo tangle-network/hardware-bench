@@ -1,0 +1,6 @@
+Firecracker cap raised to 4 boxes of up to 12 vCPU / 32 GB (lead 7c12f755, 17 Dec).
+result.txt: tools/hwb-cap-fc-proof.sh, local placeholder jobs, no boxes. Refused (78): missing setting, --runtime docker,
+  no runtime, --cpu 16, --memory 65536, no --memory, total 5. Six jobs at cap 4 peaked at 4. PASS.
+probe-12vcpu-df72a280.log: the precondition. Toolchain image df72a280 (main 28b63b6, PR #23 subuid range for agent) on
+  Firecracker in us1 through `tangle sandbox run` (default privilege): 12 CPUs online, image solvers on PATH, 0.924 of
+  12 CPUs delivered over a 20 s 12-process spin (gate: 0.90). Job job_64hfujkkwdmj5ze3xy3mw2cs, box sandbox-us1-mqllgdpl2phb.
