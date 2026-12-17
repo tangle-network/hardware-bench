@@ -360,7 +360,7 @@ def evaluate_one(x) -> dict:
 
 def plain(rec: dict) -> dict:
     """A record as the search sees it."""
-    return {"cv": rec["cv"], "obj": tuple(rec["obj"]) if rec["obj"] else None,
+    return {"cv": rec["cv"], "obj": tuple(rec["obj"]) if rec["obj"] else None, "stage": rec["stage"],
             "static_obj": tuple(rec["static_obj"]) if rec["static_obj"] else (1e9, 1e9, 0.0)}
 
 
@@ -461,6 +461,8 @@ def main():
     budget = a.pop * (gens + 1)
 
     def on_generation(g, s):
+        new = archive["recs"][marked[0]:]
+        marked[0] = len(archive["recs"])
         feas = [r for r in archive["recs"] if r["obj"]]
         pts = [(-r["obj"][0], r["obj"][1], r["obj"][2]) for r in feas]
         summ = {"g": g, "n_records": archive["n"], "n_feasible": len(feas), "pop_feasible": sum(1 for r in s.recs if r["cv"] <= 0),
@@ -468,9 +470,12 @@ def main():
                 "hv_front": round(quality.hypervolume_3d(pts, ref_point), 6) if pts else 0.0,
                 "best_q": round(max((r["q"] for r in feas), default=0.0), 6), "q_ref": round(q_ref, 6),
                 "core_s": round(archive["core_s"], 1), "wall_s": round(time.time() - t_start, 1)}
+        fails = {}
+        for r in new:
+            for f in r["fail"][:1]:
+                fails[f.split(":")[0]] = fails.get(f.split(":")[0], 0) + 1
+        summ["first_fail"] = dict(sorted(fails.items(), key=lambda kv: -kv[1])[:6])
         say("GEN " + json.dumps(summ))
-        new = archive["recs"][marked[0]:]
-        marked[0] = len(archive["recs"])
         chunk = base64.b64encode(gzip.compress("\n".join(json.dumps(r, default=float) for r in new).encode(), 6)).decode()
         print(f"HWB-GEN {json.dumps(summ)}", flush=True)
         print(f"HWB-CHUNK {g} {marked[0]} {chunk}", flush=True)
