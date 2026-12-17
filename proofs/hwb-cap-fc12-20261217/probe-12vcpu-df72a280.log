@@ -1,0 +1,46 @@
+tangle: job job_64hfujkkwdmj5ze3xy3mw2cs (spare_only)
+tangle: source 0.4 s
+tangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+cpu.max= online=0-11 nproc_all=12
+ngspice=/usr/bin/ngspice python3=/usr/bin/python3 gmsh=/usr/bin/gmsh elmer=/usr/bin/ElmerSolver openems=/usr/local/bin/openEMS
+DELIVERED cpu_s=222.8 wall_s=20.1 fraction_of_12=0.924
+tangle: command 20.2 s
+{
+  "status": "succeeded",
+  "exitCode": 0,
+  "receipt": {
+    "jobId": "job_64hfujkkwdmj5ze3xy3mw2cs",
+    "status": "succeeded",
+    "exitCode": 0,
+    "sandboxId": "sandbox-us1-mqllgdpl2phb",
+    "cell": "us1",
+    "capacityClass": "spare_only",
+    "runtime": "firecracker",
+    "image": "ghcr.io/tangle-network/hardware-bench-toolchain@sha256:df72a2801641f52cfcc0a8f9776a8f2a1fbeaa042d1fdad7522684a357db6d68",
+    "host": "us1-ovh-02",
+    "source": {
+      "kind": "archive",
+      "archiveSha256": "9d0b2088660ec4e526a8fa7d03a06557f389f43d7f63bdacd30d1798aca02cac",
+      "sha": "34dce02d448cde18b1d7d4db7af64cbe26fff61c"
+    },
+    "cache": null,
+    "stagesMs": {
+      "queue": 6911,
+      "create": 26,
+      "source": 393,
+      "command": 20196,
+      "teardown": 2403,
+      "total": 30682
+    },
+    "cost": {
+      "usd": 0.001975,
+      "ratePerHourUsd": 0.2995752963812887,
+      "seconds": 24
+    },
+    "boxDeleted": true,
+    "createdAt": "2026-12-17T07:06:38.661Z",
+    "startedAt": "2026-12-17T07:06:48.742Z",
+    "endedAt": "2026-12-17T07:07:11.603Z"
+  }
+}
+rc=0 tries=2

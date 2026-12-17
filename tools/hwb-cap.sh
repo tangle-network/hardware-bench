@@ -20,16 +20,19 @@
 # crash included, because the kernel drops the lock with the process.
 #
 # Firecracker pools (a name starting "fc") are a separate cap with its own setting, $FC_CONFIG, in the same format, and
-# its own ceiling FC_CEILING (lead 64a7e055, 17 Dec: up to 4 Firecracker boxes of 2 vCPU, counted apart from the Docker
-# cap). A command run under an fc pool must pass `--runtime firecracker` and `--cpu N` with N <= FC_MAX_CPU, or it is
-# refused, so an fc slot can never launch a Docker box or a larger one.
+# its own ceiling FC_CEILING, counted apart from the Docker cap. Lead 7c12f755 (17 Dec): 4 boxes of up to 12 vCPU / 32 GB,
+# 48 vCPU in all, once a 12-vCPU box booted through `sandbox run` and delivered at least 90% of its CPUs. A command run
+# under an fc pool must pass `--runtime firecracker`, `--cpu N` with N <= FC_MAX_CPU and `--memory M` with
+# M <= FC_MAX_MEM, or it is refused, so an fc slot can never launch a Docker box or a larger one. Firecracker jobs go
+# through tools/hwb-fc-run.sh, which adds the per-box brake (70% host CPU).
 set -euo pipefail
 
 CEILING=3
 STATE=/home/drew/.local/state/hwb-cap
 CONFIG="${HWB_CAP_CONFIG:-$STATE/max-concurrent}"   # the path may move (the refusal proof uses it); CEILING may not
 FC_CEILING=4
-FC_MAX_CPU=2
+FC_MAX_CPU=12
+FC_MAX_MEM=32768
 FC_CONFIG="${HWB_CAP_FC_CONFIG:-$STATE/max-concurrent-firecracker}"
 
 refuse() { echo "hwb-cap: refused: $*" >&2; exit 78; }
@@ -77,13 +80,14 @@ case "$cmd" in
     [ $# -gt 0 ] || refuse "no command given"
     [[ "$boxes" =~ ^[1-9][0-9]*$ ]] || refuse "--boxes must be a positive integer"
     if [[ "$pool" == fc* ]]; then  # the command itself must ask for a small Firecracker box
-      rt="" cpu=""
+      rt="" cpu="" mem=""
       for ((i = 1; i < $#; i++)); do
         j=$((i + 1))
-        case "${!i}" in --runtime) rt=${!j} ;; --cpu) cpu=${!j} ;; esac
+        case "${!i}" in --runtime) rt=${!j} ;; --cpu) cpu=${!j} ;; --memory) mem=${!j} ;; esac
       done
       [ "$rt" = firecracker ] || refuse "pool '$pool' runs only commands that pass --runtime firecracker"
       [[ "$cpu" =~ ^[0-9]+$ ]] && (( cpu >= 1 && cpu <= FC_MAX_CPU )) || refuse "pool '$pool' runs only commands with --cpu 1..$FC_MAX_CPU"
+      [[ "$mem" =~ ^[0-9]+$ ]] && (( mem >= 1 && mem <= FC_MAX_MEM )) || refuse "pool '$pool' runs only commands with --memory 1..$FC_MAX_MEM"
     fi
     cap=$(read_cap "$pool")
     (( boxes <= cap )) || refuse "--boxes $boxes is more than pool '$pool' has ($cap)"

@@ -1,0 +1,10 @@
+missing setting: rc=78
+docker runtime: rc=78
+no runtime: rc=78
+cpu 16: rc=78
+memory 65536: rc=78
+no memory: rc=78
+total 5 past FC_CEILING 4: rc=78
+6 jobs at cap 4: peak held slots by hwb-cap live = 4
+jobs run 6, peak concurrent by start/end times = 4
+PASS
