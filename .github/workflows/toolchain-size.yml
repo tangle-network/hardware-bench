@@ -1,0 +1,36 @@
+# Reports a toolchain image's size against Tangle Firecracker's limits (4 GiB compressed, 8 GiB expanded) and where
+# the bytes are, so the image can be slimmed with evidence. Read-only: pulls by digest, pushes nothing.
+name: toolchain-size
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: image by digest (ghcr.io/tangle-network/hardware-bench-toolchain@sha256:...)
+        required: true
+permissions:
+  contents: read
+  packages: read
+jobs:
+  size:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - env:
+          IMAGE: ${{ inputs.image }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE" =~ ^ghcr\.io/tangle-network/hardware-bench-toolchain@sha256:[0-9a-f]{64}$ ]] || { echo "not a pinned toolchain digest"; exit 1; }
+          docker pull -q "$IMAGE"
+          comp=$(docker manifest inspect -v "$IMAGE" | jq '[.. | objects | select(.mediaType? and (.mediaType|test("layer"))) | .size] | add')
+          exp=$(docker image inspect -f '{{.Size}}' "$IMAGE")
+          printf 'compressed_bytes %s (%.2f GiB, limit 4)\nexpanded_bytes %s (%.2f GiB, limit 8)\n' "$comp" "$(echo "$comp/1073741824" | bc -l)" "$exp" "$(echo "$exp/1073741824" | bc -l)" | tee -a "$GITHUB_STEP_SUMMARY"
+          docker history --no-trunc --format '{{.Size}}\t{{.CreatedBy}}' "$IMAGE" | cut -c1-160
+          docker run --rm --entrypoint bash "$IMAGE" -c '
+            echo "== largest packages (KiB)"; dpkg-query -Wf "\${Installed-Size}\t\${Package}\n" | sort -rn | head -60
+            echo "== directories"; du -xsh /usr/lib/x86_64-linux-gnu /usr/lib/python3* /usr/local /usr/share /usr/include /usr/lib/gcc /usr/libexec /opt /var 2>/dev/null
+            echo "== /usr/share"; du -xsh /usr/share/* 2>/dev/null | sort -rh | head -20
+            echo "== /usr/local"; du -xsh /usr/local/* 2>/dev/null | sort -rh | head'
