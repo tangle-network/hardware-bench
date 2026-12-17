@@ -1,0 +1,27 @@
+{
+  "suite": "hardware-bench",
+  "family": "dcdc",
+  "instance": "dcdc-006",
+  "solved": false,
+  "disposition": "graded",
+  "reward": 0.0,
+  "score": -1.0,
+  "testExit": "0",
+  "checkerSandboxId": "sandbox-us1-e36221ecfe86",
+  "graderWallMs": 18451,
+  "report": {
+    "./verifier/metrics.json": {
+      "family": "dcdc",
+      "pass": false,
+      "reward": 0,
+      "score": -1.0,
+      "worst_margin": -1.0,
+      "checkerSandboxId": "sandbox-us1-e36221ecfe86",
+      "error": "design: output_caps.count must be an integer in [1, 40], got 120",
+      "checks": [],
+      "measured": {},
+      "instance": "dcdc-006",
+      "grade_seconds": 0.0
+    }
+  }
+}

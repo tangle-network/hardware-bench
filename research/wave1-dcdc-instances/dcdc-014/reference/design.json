@@ -1,0 +1,24 @@
+{
+  "fsw_hz": 250000.0,
+  "inductor": {
+    "core": "RM5-H",
+    "turns": 4,
+    "gap_mm": 0.116,
+    "wire": "AWG28",
+    "strands": 9
+  },
+  "high_side": "NM20-B",
+  "low_side": "NM20-B",
+  "output_caps": [
+    {
+      "part": "POLY-330u-6V3",
+      "count": 2
+    }
+  ],
+  "input_caps": [
+    {
+      "part": "MLCC-10u-16V-0805",
+      "count": 10
+    }
+  ]
+}

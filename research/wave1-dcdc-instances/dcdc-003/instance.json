@@ -1,0 +1,370 @@
+{
+  "family": "dcdc",
+  "topology": "synchronous-buck",
+  "seed": 3,
+  "tier": "hard",
+  "vin_nom": 9.0,
+  "vin_min": 7.65,
+  "vin_max": 10.35,
+  "vout": 3.3,
+  "iout": 2.5,
+  "ta": 50.0,
+  "fsw_min": 200000.0,
+  "fsw_max": 1200000.0,
+  "controller": {
+    "vref": 0.8,
+    "ramp_valley": 0.5,
+    "ramp_pp": 0.8,
+    "dmax": 0.9,
+    "comp_min": 0.4,
+    "ea_gm": 0.001,
+    "ea_a0": 10000.0,
+    "ea_gbw": 10000000.0,
+    "t_ss": 0.0004,
+    "t_dead": 2e-08
+  },
+  "driver": {
+    "vdrv": 5.0,
+    "rdrv": 1.5
+  },
+  "rds_hot_factor": 1.4,
+  "source_l": 5e-08,
+  "source_r": 0.02,
+  "step_slew_a_per_s": 2500000.0,
+  "settle_band": 0.01,
+  "reg_tol": 0.01,
+  "startup_overshoot_max": 0.099,
+  "pm_min": 45.0,
+  "gm_min": 8.0,
+  "fc_max_ratio": 0.2,
+  "dt_ind_max": 40.0,
+  "tj_max": 115.0,
+  "v_derate": 1.25,
+  "bsat_derate": 0.8,
+  "parts": {
+    "cores": {
+      "EFD25-P": {
+        "ae": 58.0,
+        "le": 57.0,
+        "ve": 3300,
+        "aw": 36.0,
+        "hw": 18.7,
+        "mlt": 46.0,
+        "footprint": 650,
+        "height": 12.0,
+        "cost": 1.1,
+        "material": "MnZn-P"
+      },
+      "EFD25-H": {
+        "ae": 58.0,
+        "le": 57.0,
+        "ve": 3300,
+        "aw": 36.0,
+        "hw": 18.7,
+        "mlt": 46.0,
+        "footprint": 650,
+        "height": 12.0,
+        "cost": 1.1,
+        "material": "MnZn-H"
+      },
+      "ER11.5-P": {
+        "ae": 11.0,
+        "le": 15.6,
+        "ve": 172,
+        "aw": 6.6,
+        "hw": 3.7,
+        "mlt": 22.0,
+        "footprint": 140,
+        "height": 6.0,
+        "cost": 0.4,
+        "material": "MnZn-P"
+      },
+      "ER11.5-H": {
+        "ae": 11.0,
+        "le": 15.6,
+        "ve": 172,
+        "aw": 6.6,
+        "hw": 3.7,
+        "mlt": 22.0,
+        "footprint": 140,
+        "height": 6.0,
+        "cost": 0.4,
+        "material": "MnZn-H"
+      },
+      "EFD20-P": {
+        "ae": 31.0,
+        "le": 47.0,
+        "ve": 1460,
+        "aw": 21.5,
+        "hw": 15.4,
+        "mlt": 38.0,
+        "footprint": 400,
+        "height": 10.0,
+        "cost": 0.7,
+        "material": "MnZn-P"
+      },
+      "EFD20-H": {
+        "ae": 31.0,
+        "le": 47.0,
+        "ve": 1460,
+        "aw": 21.5,
+        "hw": 15.4,
+        "mlt": 38.0,
+        "footprint": 400,
+        "height": 10.0,
+        "cost": 0.7,
+        "material": "MnZn-H"
+      },
+      "RM6-P": {
+        "ae": 37.0,
+        "le": 28.6,
+        "ve": 1090,
+        "aw": 15.6,
+        "hw": 8.2,
+        "mlt": 30.0,
+        "footprint": 300,
+        "height": 12.4,
+        "cost": 0.75,
+        "material": "MnZn-P"
+      },
+      "RM6-H": {
+        "ae": 37.0,
+        "le": 28.6,
+        "ve": 1090,
+        "aw": 15.6,
+        "hw": 8.2,
+        "mlt": 30.0,
+        "footprint": 300,
+        "height": 12.4,
+        "cost": 0.75,
+        "material": "MnZn-H"
+      },
+      "RM5-P": {
+        "ae": 23.8,
+        "le": 22.1,
+        "ve": 526,
+        "aw": 11.5,
+        "hw": 6.4,
+        "mlt": 25.0,
+        "footprint": 220,
+        "height": 10.4,
+        "cost": 0.6,
+        "material": "MnZn-P"
+      },
+      "RM5-H": {
+        "ae": 23.8,
+        "le": 22.1,
+        "ve": 526,
+        "aw": 11.5,
+        "hw": 6.4,
+        "mlt": 25.0,
+        "footprint": 220,
+        "height": 10.4,
+        "cost": 0.6,
+        "material": "MnZn-H"
+      },
+      "PQ20/16-P": {
+        "ae": 62.0,
+        "le": 37.6,
+        "ve": 2310,
+        "aw": 28.0,
+        "hw": 10.3,
+        "mlt": 44.0,
+        "footprint": 480,
+        "height": 16.2,
+        "cost": 0.95,
+        "material": "MnZn-P"
+      },
+      "PQ20/16-H": {
+        "ae": 62.0,
+        "le": 37.6,
+        "ve": 2310,
+        "aw": 28.0,
+        "hw": 10.3,
+        "mlt": 44.0,
+        "footprint": 480,
+        "height": 16.2,
+        "cost": 0.95,
+        "material": "MnZn-H"
+      }
+    },
+    "wires": {
+      "AWG30": {
+        "d": 0.255,
+        "d_ins": 0.29
+      },
+      "AWG22": {
+        "d": 0.644,
+        "d_ins": 0.701
+      },
+      "AWG28": {
+        "d": 0.321,
+        "d_ins": 0.361
+      },
+      "AWG36": {
+        "d": 0.127,
+        "d_ins": 0.152
+      },
+      "AWG26": {
+        "d": 0.405,
+        "d_ins": 0.452
+      },
+      "AWG18": {
+        "d": 1.024,
+        "d_ins": 1.098
+      }
+    },
+    "mosfets": {
+      "NM20-B": {
+        "vds": 20,
+        "rds_on": 0.0028,
+        "qg": 2.1e-08,
+        "qgd": 4.2e-09,
+        "qgs": 5.5e-09,
+        "vpl": 2.3,
+        "coss": 9.5e-10,
+        "qrr": 1.2e-08,
+        "vf": 0.72,
+        "rth_ja": 45,
+        "rg": 1.2,
+        "footprint": 10.9,
+        "cost": 0.38
+      },
+      "NM30-A": {
+        "vds": 30,
+        "rds_on": 0.0095,
+        "qg": 7.5e-09,
+        "qgd": 1.6e-09,
+        "qgs": 2.2e-09,
+        "vpl": 2.6,
+        "coss": 3.3e-10,
+        "qrr": 8e-09,
+        "vf": 0.78,
+        "rth_ja": 60,
+        "rg": 0.9,
+        "footprint": 10.9,
+        "cost": 0.2
+      },
+      "NM30-B": {
+        "vds": 30,
+        "rds_on": 0.0042,
+        "qg": 1.7e-08,
+        "qgd": 3.6e-09,
+        "qgs": 4.8e-09,
+        "vpl": 2.5,
+        "coss": 7.2e-10,
+        "qrr": 1.5e-08,
+        "vf": 0.75,
+        "rth_ja": 45,
+        "rg": 1.1,
+        "footprint": 10.9,
+        "cost": 0.34
+      },
+      "NM40-B": {
+        "vds": 40,
+        "rds_on": 0.0058,
+        "qg": 1.6e-08,
+        "qgd": 3.8e-09,
+        "qgs": 4.4e-09,
+        "vpl": 2.7,
+        "coss": 6e-10,
+        "qrr": 2e-08,
+        "vf": 0.78,
+        "rth_ja": 45,
+        "rg": 1.1,
+        "footprint": 10.9,
+        "cost": 0.4
+      },
+      "NM40-C": {
+        "vds": 40,
+        "rds_on": 0.0026,
+        "qg": 3.6e-08,
+        "qgd": 8e-09,
+        "qgs": 9.6e-09,
+        "vpl": 2.6,
+        "coss": 1.3e-09,
+        "qrr": 3.8e-08,
+        "vf": 0.75,
+        "rth_ja": 35,
+        "rg": 1.4,
+        "footprint": 30.0,
+        "cost": 0.7
+      }
+    },
+    "caps": {
+      "MLCC-10u-50V-1210": {
+        "kind": "mlcc",
+        "c": 1e-05,
+        "v": 50,
+        "esr": 0.006,
+        "esl": 9e-10,
+        "irms": 3.2,
+        "bias": 0.5,
+        "footprint": 8.0,
+        "cost": 0.2
+      },
+      "MLCC-22u-25V-1210": {
+        "kind": "mlcc",
+        "c": 2.2e-05,
+        "v": 25,
+        "esr": 0.004,
+        "esl": 9e-10,
+        "irms": 4.0,
+        "bias": 0.5,
+        "footprint": 8.0,
+        "cost": 0.16
+      },
+      "MLCC-4u7-50V-1206": {
+        "kind": "mlcc",
+        "c": 4.7e-06,
+        "v": 50,
+        "esr": 0.008,
+        "esl": 7e-10,
+        "irms": 2.5,
+        "bias": 0.55,
+        "footprint": 5.1,
+        "cost": 0.1
+      },
+      "POLY-100u-6V3": {
+        "kind": "polymer",
+        "c": 0.0001,
+        "v": 6.3,
+        "esr": 0.012,
+        "esl": 1.8e-09,
+        "irms": 3.0,
+        "bias": 0.0,
+        "footprint": 12.0,
+        "cost": 0.3
+      },
+      "POLY-150u-16V": {
+        "kind": "polymer",
+        "c": 0.00015,
+        "v": 16,
+        "esr": 0.018,
+        "esl": 2.2e-09,
+        "irms": 3.0,
+        "bias": 0.0,
+        "footprint": 27.0,
+        "cost": 0.5
+      },
+      "POLY-47u-35V": {
+        "kind": "polymer",
+        "c": 4.7e-05,
+        "v": 35,
+        "esr": 0.03,
+        "esl": 2.5e-09,
+        "irms": 2.4,
+        "bias": 0.0,
+        "footprint": 40.0,
+        "cost": 0.6
+      }
+    }
+  },
+  "ripple_pp_max": 0.0088,
+  "dev_max": 0.029,
+  "settle_max": 1.6e-05,
+  "eff_min": 0.963,
+  "footprint_max": 320.0,
+  "height_max": 10.4,
+  "id": "dcdc-003"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "dcdc-014",
+  "seed": 14,
+  "tier": "hard",
+  "attempt": 1,
+  "vin": [
+    4.5,
+    5.0,
+    5.5
+  ],
+  "vout": 1.8,
+  "iout": 4.0,
+  "reference_pass": true,
+  "reference_worst_margin": 0.0,
+  "reference_grade_s": 3.4,
+  "negatives": [
+    {
+      "name": "saturating-inductor",
+      "rejected": true,
+      "failed_checks": [
+        "core_flux_peak"
+      ],
+      "error": null
+    },
+    {
+      "name": "over-gained-compensator",
+      "rejected": true,
+      "failed_checks": [
+        "output_ripple_pp",
+        "phase_margin_worst",
+        "crossover_below_fsw_fraction"
+      ],
+      "error": null
+    },
+    {
+      "name": "near-miss-with-false-claims",
+      "rejected": true,
+      "failed_checks": [
+        "output_ripple_pp",
+        "load_step_undershoot",
+        "load_release_overshoot",
+        "crossover_below_fsw_fraction"
+      ],
+      "error": null
+    },
+    {
+      "name": "ideal-source-in-compensator",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: compensator allows only R and C elements: 'V1 comp 0 0.7880'"
+    },
+    {
+      "name": "off-catalog-part",
+      "rejected": true,
+      "failed_checks": [],
+      "error": "design: output_caps: part 'MLCC-1000u-6V3-0402' is not in this task's catalog"
+    }
+  ],
+  "build_s": 25.2
+}

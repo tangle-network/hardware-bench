@@ -1,0 +1,10 @@
+B checkpoints: [0, 1, 2, 3, 4] | B killed: ['killed_rc=124']
+C: [search 03:29:21] resumed from b.log: generation 4, 240 records, 240 evaluated | C generations run: [5, 6, 7, 8]
+records: A 432  C 432
+evaluations: A 241  C 241
+feasible: A 77  C 77
+front: A 13  C 13
+best: A {'q': 0.015858378048955835, 'objectives': [0.9564910040556164, 313.79999999999995, 1.69], 'front_hypervolume': 0.02172065076186839} 
+      C {'q': 0.015858378048955835, 'objectives': [0.9564910040556164, 313.79999999999995, 1.69], 'front_hypervolume': 0.02172065076186839}
+PASS
+proof exit=0

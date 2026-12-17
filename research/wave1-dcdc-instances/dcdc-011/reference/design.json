@@ -1,0 +1,24 @@
+{
+  "fsw_hz": 350000.0,
+  "inductor": {
+    "core": "EFD20-P",
+    "turns": 6,
+    "gap_mm": 0.235,
+    "wire": "AWG20",
+    "strands": 2
+  },
+  "high_side": "NM40-A",
+  "low_side": "NM20-B",
+  "output_caps": [
+    {
+      "part": "POLY-150u-16V",
+      "count": 1
+    }
+  ],
+  "input_caps": [
+    {
+      "part": "MLCC-22u-25V-1210",
+      "count": 3
+    }
+  ]
+}

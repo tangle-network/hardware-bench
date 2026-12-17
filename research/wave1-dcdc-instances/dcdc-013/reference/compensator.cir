@@ -1,0 +1,8 @@
+* Type III: R1||(R3+C3) from vout to fb; C2||(R2+C1) from fb to comp; Rb from fb to ground
+R1 vout fb 10000
+R3 vout n3 416.08
+C3 n3 fb 2.884e-09
+R2 fb n2 11897
+C1 n2 comp 3.8787e-09
+C2 fb comp 7.6445e-11
+Rb fb 0 8000

@@ -1,0 +1,24 @@
+{
+  "fsw_hz": 250000.0,
+  "inductor": {
+    "core": "PQ20/16-H",
+    "turns": 5,
+    "gap_mm": 0.181,
+    "wire": "AWG18",
+    "strands": 2
+  },
+  "high_side": "NM40-A",
+  "low_side": "NM40-B",
+  "output_caps": [
+    {
+      "part": "POLY-330u-6V3",
+      "count": 1
+    }
+  ],
+  "input_caps": [
+    {
+      "part": "MLCC-10u-50V-1210",
+      "count": 4
+    }
+  ]
+}
