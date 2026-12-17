@@ -12,14 +12,15 @@ export -f job; export out
 mkdir -p "$out/empty" && tar -czf "$out/empty.tgz" -C "$out/empty" .
 
 echo "== 1. cap setting removed"
-HWB_CAP_CONFIG="$out/no-such-setting" hwb-cap run --label refusal -- bash -c 'echo CREATE-REACHED; job refusal' > "$out/refusal.log" 2>&1
+HWB_CAP_CONFIG="$out/no-such-setting" hwb-cap run --pool proof --label refusal -- bash -c 'echo CREATE-REACHED; job refusal' > "$out/refusal.log" 2>&1
 echo "exit=$?" >> "$out/refusal.log"; cat "$out/refusal.log"
 grep -q CREATE-REACHED "$out/refusal.log" && { echo "FAIL: the command ran"; exit 1; }
 
-echo "== 2. four jobs at cap $(cat /home/drew/.local/state/hwb-cap/max-concurrent)"
+printf "3\nproof 3\n" > "$out/cap-3.conf"; export HWB_CAP_CONFIG="$out/cap-3.conf"
+echo "== 2. four jobs at cap 3 (pool proof)"
 ( while :; do echo "$(date +%s) $(hwb-cap live | wc -l)"; sleep 1; done ) > "$out/live-samples.txt" &
 sampler=$!
-for i in 1 2 3 4; do hwb-cap run --label "capproof-$i" -- bash -c "job $i" > "$out/job-$i.log" 2>&1 & sleep 0.2; done
+for i in 1 2 3 4; do hwb-cap run --pool proof --label "capproof-$i" -- bash -c "job $i" > "$out/job-$i.log" 2>&1 & sleep 0.2; done
 wait $(jobs -p | grep -v "^$sampler$")
 kill $sampler
 python3 -I - "$out" <<'PY'
