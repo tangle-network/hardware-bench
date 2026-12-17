@@ -106,14 +106,14 @@ class Decoder:
                 break
             lg = 0.5 * lg + 0.5 * lg_new
         if lg_new <= 2e-5:
-            return None, "turns-too-many"     # even ungapped, the core has more inductance than asked
+            return None, "turns-too-few"      # even ungapped, so few turns give less inductance than asked
         if lg * 1e3 > model.GAP_MAX_MM:
-            return None, "turns-too-few"      # no allowed gap gives L on so few turns
+            return None, "turns-too-many"     # L on so many turns would need a gap beyond the limit
         return round(lg * 1e3, 4), None
 
     def design(self, x) -> tuple[dict | None, str | None]:
         s = self.spec
-        fsw = math.exp(x[0])
+        fsw = float(max(s["fsw_min"], min(s["fsw_max"], round(math.exp(x[0])))))   # whole hertz
         core = s["parts"]["cores"][self.cores[int(x[1])]]
         wire = s["parts"]["wires"][self.wires[int(x[4])]]
         l_t = s["vout"] * (1 - s["vout"] / s["vin_max"]) / (math.exp(x[2]) * s["iout"] * fsw)
