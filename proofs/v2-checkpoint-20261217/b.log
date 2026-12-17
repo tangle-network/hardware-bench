@@ -1,0 +1,65 @@
+hwb-cap: search slot 0 of 1 acquired at 2026-12-17T03:27:03Z for ckpt-b
+tangle: using the stored login 'braid-prod' (no TANGLE_API_KEY or --api-key given)
+[2mtangle: job job_cmdeffov5gqziuym45scrlm5 (standard)[22m
+[2m[22m[2mtangle: source 0.5 s[22m
+[2m[22mtangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+[search 03:27:08] instance dcdc-001 tier medium seed 1 pop 48 generations 8 workers 12 genome 21 ngspice ngspice-42 OMP_NUM_THREADS=4 HOME=/home/agent ref_point (0.946, 495.0, 2.175)
+[hwbench] family=dcdc pass=True worst_margin=0.016344 error=None
+PASS regulation_full_load: 0.00014427906421466864 (max 0.01 fraction)
+PASS regulation_half_load: 0.00019491557086716253 (max 0.01 fraction)
+PASS output_ripple_pp: 0.02595642999999992 (max 0.0325 V)
+PASS load_step_undershoot: 0.04085670275272468 (max 0.052 V)
+PASS load_release_overshoot: 0.03887373091190849 (max 0.052 V)
+PASS settling_time: 0.0 (max 1.6e-05 s)
+PASS startup_overshoot: 0.015644760000000257 (max 0.099 V)
+PASS efficiency_full_load_vin_nom: 0.9614611722388752 (min 0.946 fraction)
+PASS phase_margin_worst: 59.15299956999144 (min 45.0 deg)
+PASS gain_margin_worst: 99.0 (min 8.0 dB)
+PASS crossover_below_fsw_fraction: 0.1482563123747698 (max 0.2 fc/fsw)
+PASS core_flux_peak: 0.18114540120514383 (max 0.288 T)
+PASS winding_fill: 0.30875635431333553 (max 0.4 fraction)
+PASS inductor_temp_rise: 5.233898276251605 (max 40.0 C)
+PASS tj_high_side: 65.21570023133172 (max 115.0 C)
+PASS tj_low_side: 65.8933436 (max 115.0 C)
+PASS output_cap_ripple_current_use: 0.12364630954438391 (max 1.0 fraction)
+PASS input_cap_ripple_current_use: 0.20989305583770243 (max 1.0 fraction)
+PASS output_cap_voltage_rating_ratio: 1.9090909090909092 (min 1.25 x)
+PASS input_cap_voltage_rating_ratio: 1.4814814814814814 (min 1.25 x)
+PASS fet_vds_rating_ratio: 1.8380879092011042 (min 1.25 x)
+PASS board_footprint: 393.79999999999995 (max 495.0 mm^2)
+PASS inductor_height: 10.0 (max 13.0 mm)
+[search 03:27:14] reference: pass=True obj=(0.9614611722388752, 393.79999999999995, 1.74) Q_ref=0.0117072 grade_s=6.05 no generator grade to compare error=None
+[search 03:27:30] GEN {"g": 0, "n_records": 48, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [37, 7, 4], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 100.7, "wall_s": 21.9, "first_fail": {"board_footprint": 20, "turns-too-many": 14, "phase_margin_worst": 7, "load_step_undershoot": 3, "fill": 2, "empty-bank": 1}}
+[search 03:27:30]   sample {"stage": 2, "fail": [], "margins": {}, "obj": [-0.9615624139520179, 393.79999999999995, 1.74], "q": 0.0117838854616103, "place": {"kz1": 0.5, "kz2": 0.5, "kp": 1.0}, "loop_analytic": {"pm": 67.6354, "gm": 99.0, "fc": 67217.4191}, "n_tran": 3, "n_loop": 4, "wall": 9.525, "cpu": 18.53}
+[search 03:27:30]   sample {"stage": 1, "fail": ["phase_margin_worst", "crossover_below_fsw_fraction"], "margins": {"phase_margin_worst": -0.072215, "crossover_below_fsw_fraction": -0.056323}, "obj": null, "q": null, "place": {"kz1": 0.5, "kz2": 0.5, "kp": 1.0}, "loop_analytic": {"pm": 42.6555, "gm": 10.7673, "fc": 103679.9753}, "n_tran": 0, "n_loop": 4, "wall": 0.27, "cpu": 0.04}
+[search 03:27:30]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.387677}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+HWB-GEN {"g": 0, "n_records": 48, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [37, 7, 4], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 100.7, "wall_s": 21.9, "first_fail": {"board_footprint": 20, "turns-too-many": 14, "phase_margin_worst": 7, "load_step_undershoot": 3, "fill": 2, "empty-bank": 1}}
+[search 03:27:38] GEN {"g": 1, "n_records": 96, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [38, 9, 1], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 168.5, "wall_s": 29.9, "first_fail": {"board_footprint": 22, "turns-too-many": 10, "phase_margin_worst": 5, "fill": 4, "load_step_undershoot": 3, "regulation_half_load": 1}}
+[search 03:27:38]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.20202}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:27:38]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.125051}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:27:38]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.767677}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+HWB-GEN {"g": 1, "n_records": 96, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [38, 9, 1], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 168.5, "wall_s": 29.9, "first_fail": {"board_footprint": 22, "turns-too-many": 10, "phase_margin_worst": 5, "fill": 4, "load_step_undershoot": 3, "regulation_half_load": 1}}
+[search 03:27:54] GEN {"g": 2, "n_records": 144, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [31, 15, 2], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 297.6, "wall_s": 46.0, "first_fail": {"board_footprint": 22, "phase_margin_worst": 9, "turns-too-many": 5, "empty-bank": 5, "load_step_undershoot": 4, "regulation_half_load": 1}}
+[search 03:27:54]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.078586}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:27:54]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.358384}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:27:54]   sample {"stage": 1, "fail": ["phase_margin_worst", "gain_margin_worst", "crossover_below_fsw_fraction"], "margins": {"phase_margin_worst": -0.206282, "gain_margin_worst": -0.111439, "crossover_below_fsw_fraction": -0.060303}, "obj": null, "q": null, "place": {"kz1": 0.5, "kz2": 0.5, "kp": 1.0}, "loop_analytic": {"pm": 36.6249, "gm": 7.0792, "fc": 49726.2774}, "n_tran": 0, "n_loop": 4, "wall": 0.265, "cpu": 0.04}
+HWB-GEN {"g": 2, "n_records": 144, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [31, 15, 2], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 297.6, "wall_s": 46.0, "first_fail": {"board_footprint": 22, "phase_margin_worst": 9, "turns-too-many": 5, "empty-bank": 5, "load_step_undershoot": 4, "regulation_half_load": 1}}
+[search 03:28:06] GEN {"g": 3, "n_records": 192, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [26, 17, 5], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 401.5, "wall_s": 58.1, "first_fail": {"board_footprint": 23, "phase_margin_worst": 13, "efficiency_full_load_vin_nom": 3, "fill": 2, "load_step_undershoot": 2, "crossover_below_fsw_fraction": 2}}
+[search 03:28:06]   sample {"stage": 1, "fail": ["phase_margin_worst", "gain_margin_worst"], "margins": {"phase_margin_worst": -0.199134, "gain_margin_worst": -0.535506}, "obj": null, "q": null, "place": {"kz1": 0.7, "kz2": 0.5, "kp": 1.0}, "loop_analytic": {"pm": 38.405, "gm": 3.3422, "fc": 150966.9704}, "n_tran": 0, "n_loop": 4, "wall": 0.156, "cpu": 0.02}
+[search 03:28:06]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.47798}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:28:06]   sample {"stage": 2, "fail": ["efficiency_full_load_vin_nom"], "margins": {"efficiency_full_load_vin_nom": -0.005782}, "obj": null, "q": null, "place": {"kz1": 0.5, "kz2": 0.5, "kp": 1.0}, "loop_analytic": {"pm": 67.7595, "gm": 99.0, "fc": 69031.8138}, "n_tran": 3, "n_loop": 4, "wall": 11.453, "cpu": 20.89}
+HWB-GEN {"g": 3, "n_records": 192, "n_feasible": 1, "pop_feasible": 1, "pop_stage": [26, 17, 5], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 401.5, "wall_s": 58.1, "first_fail": {"board_footprint": 23, "phase_margin_worst": 13, "efficiency_full_load_vin_nom": 3, "fill": 2, "load_step_undershoot": 2, "crossover_below_fsw_fraction": 2}}
+[search 03:28:45] GEN {"g": 4, "n_records": 240, "n_feasible": 2, "pop_feasible": 2, "pop_stage": [19, 20, 9], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 686.5, "wall_s": 97.1, "first_fail": {"board_footprint": 14, "load_step_undershoot": 9, "phase_margin_worst": 7, "empty-bank": 5, "efficiency_full_load_vin_nom": 4, "crossover_below_fsw_fraction": 3}}
+[search 03:28:45]   sample {"stage": 0, "fail": ["fill"], "margins": null, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:28:45]   sample {"stage": 0, "fail": ["board_footprint"], "margins": {"board_footprint": -0.009293}, "obj": null, "q": null, "place": null, "loop_analytic": null, "n_tran": 0, "n_loop": 0, "wall": 0.001, "cpu": 0.0}
+[search 03:28:45]   sample {"stage": 2, "fail": ["regulation_half_load", "settling_time", "efficiency_full_load_vin_nom", "inductor_temp_rise"], "margins": {"regulation_half_load": -0.608409, "settling_time": -4.15521, "efficiency_full_load_vin_nom": -0.031841, "inductor_temp_rise": -0.51163}, "obj": null, "q": null, "place": {"kz1": 0.5, "kz2": 0.5, "kp": 1.0}, "loop_analytic": {"pm": 59.8308, "gm": 11.5877, "fc": 53700.6012}, "n_tran": 3, "n_loop": 4, "wall": 19.96, "cpu": 13.01}
+HWB-GEN {"g": 4, "n_records": 240, "n_feasible": 2, "pop_feasible": 2, "pop_stage": [19, 20, 9], "hv_front": 0.011784, "best_q": 0.011784, "q_ref": 0.011707, "core_s": 686.5, "wall_s": 97.1, "first_fail": {"board_footprint": 14, "load_step_undershoot": 9, "phase_margin_worst": 7, "empty-bank": 5, "efficiency_full_load_vin_nom": 4, "crossover_below_fsw_fraction": 3}}
+killed_rc=124
+[2mtangle: command 120.0 s[22m
+[2m[22m[2mjob job_cmdeffov5gqziuym45scrlm5: succeeded, exit 0 in 123.9 s[22m
+[2m  archive 6cbe33870c42 @ c1bd6fe237561fb29f121772d4d11d0f67c672d1[22m
+[2m  sandbox sandbox-us1-lhu3pm-43ade788 (standard, cell us1, docker), deleted[22m
+[2m  stages: queue 0.3 s, create 0.0 s, source 0.5 s, command 120.0 s, teardown 2.1 s[22m
+[2m  cost: $0.0103 (124 s at $0.2995752963812887/h)[22m
+hwb-cap: search slot 0 released at 2026-12-17T03:29:10Z rc=0
+exit=0
