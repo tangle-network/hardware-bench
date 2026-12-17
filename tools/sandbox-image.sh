@@ -82,12 +82,12 @@ EOF
 # 1. the indexes, fetched by the box's apt into its own directories (its keyrings must be ones it can read)
 sed -E "s#^(Signed-By: *).*#\1$CTX/ubuntu-archive-keyring.gpg#" "$CTX/snap.sources" > "$CTX/box-snap.sources"
 sed -E "s#^(Signed-By: *).*#\1$CTX/ppa.asc#" "$CTX/ppa.sources" > "$CTX/box-ppa.sources"
-cat "$CTX/box-snap.sources" "$CTX/box-ppa.sources" > "$CTX/snap.list"
-sed -E "s#^(Signed-By: *).*#\1$CTX/ubuntu-archive-keyring.gpg#" "$CTX/ubuntu.sources" > "$CTX/live.list"
+cat "$CTX/box-snap.sources" "$CTX/box-ppa.sources" > "$CTX/snap.sources"
+sed -E "s#^(Signed-By: *).*#\1$CTX/ubuntu-archive-keyring.gpg#" "$CTX/ubuntu.sources" > "$CTX/live.sources"
 for v in snap live; do
   t1=$(date +%s)
   apt-get -o Dir::State="$CTX/state" -o Dir::State::status="$CTX/status" -o Dir::State::lists="$CTX/lists-$v" -o Dir::Cache="$CTX/apt-cache" \
-        -o Dir::Etc::SourceList="$CTX/$v.list" -o Dir::Etc::SourceParts=/nonexistent -o Dir::Etc::Parts=/nonexistent \
+        -o Dir::Etc::SourceList="$CTX/$v.sources" -o Dir::Etc::SourceParts=/nonexistent -o Dir::Etc::Parts=/nonexistent \
         -o Dir::Etc::Trusted="$CTX/nokey.gpg" -o Dir::Etc::TrustedParts=/nonexistent -o Debug::NoLocking=1 \
         -o APT::Sandbox::User="$(id -un)" -o Acquire::http::Proxy="$PP" -o Acquire::https::Proxy="$HP" -o Acquire::https::CaInfo="$CA" \
         -o Acquire::Retries=6 -o Acquire::GzipIndexes=false -o Acquire::Languages=none -o APT::Get::List-Cleanup=0 \
