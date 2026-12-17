@@ -269,12 +269,14 @@ def _init(spec, dec, ref_point, omp):
         os.environ["OMP_NUM_THREADS"] = str(omp)
 
 
-def evaluate_one(x) -> dict:
-    """One design through the stages: a record for the search."""
+def evaluate_one(code) -> dict:
+    """One design (a code on the unit hypercube) through the stages: a record for the search."""
     spec, dec, ref_point = CTX["spec"], CTX["dec"], CTX["ref_point"]
-    x = np.asarray(x, float)
+    code = np.asarray(code, float)
+    x = dec.space.decode(code)
     t0, c0 = time.time(), os.times()
-    rec = {"x": x.tolist(), "stage": 0, "cv": 0.0, "fail": [], "obj": None, "static_obj": None, "n_tran": 0, "n_loop": 0}
+    rec = {"x": code.tolist(), "v": x.tolist(), "stage": 0, "cv": 0.0, "fail": [], "obj": None, "static_obj": None,
+           "n_tran": 0, "n_loop": 0}
     work = Path(tempfile.mkdtemp(prefix="hwb-search-"))
     cache: dict = {}
     try:
@@ -454,7 +456,9 @@ def main():
     rng = np.random.default_rng(a.seed + 1)
     init = rng.random((a.pop, dec.space.n))
     nc = len(dec.cout) + len(dec.cin)
-    init[:, 8:8 + nc] **= 2.5
+    used = rng.random((a.pop, nc)) >= 0.55                      # most parts absent from a bank
+    count = 1 + np.floor(9 * rng.random((a.pop, nc)) ** 2)      # 1 to 10 when present
+    init[:, 8:8 + nc] = np.where(used, (count + 0.5) / (COUNT_MAX + 1), 0.0)
     init[0] = dec.encode(ref_design)
     search = nsga2.NSGA2(dec.space, run_batch, seed=a.seed)
     marked = [0]
@@ -476,6 +480,9 @@ def main():
                 fails[f.split(":")[0]] = fails.get(f.split(":")[0], 0) + 1
         summ["first_fail"] = dict(sorted(fails.items(), key=lambda kv: -kv[1])[:6])
         say("GEN " + json.dumps(summ))
+        if g < 2 or a.pop <= 60:
+            for r in new[:3]:
+                say("  sample " + json.dumps({k: r.get(k) for k in ("stage", "fail", "margins", "obj", "q", "place", "loop_analytic", "n_tran", "n_loop", "wall", "cpu")}, default=float)[:600])
         chunk = base64.b64encode(gzip.compress("\n".join(json.dumps(r, default=float) for r in new).encode(), 6)).decode()
         print(f"HWB-GEN {json.dumps(summ)}", flush=True)
         print(f"HWB-CHUNK {g} {marked[0]} {chunk}", flush=True)
