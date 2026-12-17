@@ -1,0 +1,7 @@
+[search 07:08:46] reference: pass=True obj=(0.9266403530303412, 179.5, 1.13) Q_ref=0.0329173 grade_s=6.59 no generator grade to compare error=None
+HWB-PLACE 2026-12-17T07:09:06Z attempt=1 job=job_7a52hs2mqnvevhd3fgvxawpf box=sandbox-us1-uro43bq9mot9 host=us1-ovh-02 cpu=73.8 verdict=bad-hot-host
+HWB-PLACE 2026-12-17T07:10:02Z attempt=2 job=job_jqzjyjgfv4x4sn6tzgymqsph box=none host=unknown cpu=- verdict=ended-before-check rc=75
+[search 07:10:24] reference: pass=True obj=(0.9445498281032585, 459.79999999999995, 2.84) Q_ref=0.0087757 grade_s=2.28 no generator grade to compare error=None
+HWB-PLACE 2026-12-17T07:10:44Z attempt=1 job=job_t5fmgyvw7brv6bxpxinmsjz6 box=sandbox-us1-ua9t2qfhabr1 host=us1-ovh-02 cpu=47.8 verdict=ok
+[search 07:10:19] reference: pass=True obj=(0.9540023342640604, 286.2, 2.04) Q_ref=0.00147648 grade_s=2.17 no generator grade to compare error=None
+HWB-PLACE 2026-12-17T07:10:44Z attempt=1 job=job_syrrbjjuippvzcrpdlj4by7w box=sandbox-us1-fa0h59tv45eg host=us1-ovh-02 cpu=47.8 verdict=ok

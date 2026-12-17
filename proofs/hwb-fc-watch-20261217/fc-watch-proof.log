@@ -1,0 +1,8 @@
+hwb-cap: fc-arena slots 0 (1 of 1) acquired at 2026-12-17T07:13:55Z for fc-watch-proof
+tangle: job job_uxfjnvk6w4qbdrwuszu5nnlv (spare_only)
+tangle: source 0.9 s
+tangle-job: no cache: none of pnpm-lock.yaml, package-lock.json, npm-shrinkwrap.json, yarn.lock, bun.lock, bun.lockb, uv.lock, poetry.lock, requirements.txt, Cargo.lock, go.sum is in the repository
+HWB-PLACE 2026-12-17T07:14:35Z attempt=1 job=job_uxfjnvk6w4qbdrwuszu5nnlv box=sandbox-us1-arae32g5am3r host=us1-ovh-02 cpu=3.9 verdict=ok
+HWB-WATCH 2026-12-17T07:16:02Z job=job_uxfjnvk6w4qbdrwuszu5nnlv host=us1-ovh-02 cpu=13.2
+HWB-BRAKE 2026-12-17T07:16:02Z job=job_uxfjnvk6w4qbdrwuszu5nnlv box=sandbox-us1-arae32g5am3r host=us1-ovh-02 cpu=13.2 limit=0: cancelling
+hwb-cap: fc-arena slots 0 released at 2026-12-17T07:16:07Z rc=76
