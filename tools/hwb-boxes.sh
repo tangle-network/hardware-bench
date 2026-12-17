@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # The boxes the v2 power work runs in. Run inside a Tangle Sandbox run (a boxed lane reaches one through beelink-gate
 # with BEELINK_GATE_SANDBOX=only: tools/sandbox-native.sh): there `tangle` is authenticated as the box's owner, and the
-# platform pulls the private toolchain image, which nothing else this lane can reach does. The CLI is installed into the
-# run's box (npm, pinned); the image is passed only as the digest written here, checked against the pattern the lead
-# named, never from an environment variable. Boxes are named hwb-<instance>, one per search.
+# platform pulls the private toolchain image, which nothing else this lane can reach does. The run's box carries the
+# CLI (0.23.550, or that version built from source); where it does not, the pinned one is installed with npm. The image
+# is passed only as the digest written here, checked against the pattern the lead named, never from an environment
+# variable. Boxes are named hwb-<instance>, one per search.
 #   tools/hwb-boxes.sh probe                 can this run create a box from the image? (creates hwb-probe, reads it, deletes it)
 #   tools/hwb-boxes.sh launch <out> <evaluations> <instance id>...   one box per instance, the search spawned in each, logs
 #                                            streamed to this run's stdout, results downloaded, boxes deleted and checked gone
@@ -29,7 +30,9 @@ cli() {
       || { log "cannot install the tangle CLI here:"; tail -5 /tmp/tcli/install.log | redact; exit 4; }
   fi
   export PATH="/tmp/tcli/node_modules/.bin:$PATH"
-  [ "$(tangle --version)" = "$CLI_VERSION" ] || { log "tangle CLI is $(tangle --version), not $CLI_VERSION"; exit 4; }
+  local v; v=$(tangle --version)
+  [[ "$v" == "$CLI_VERSION" || "$v" == "$CLI_VERSION"-* ]] || { log "tangle CLI is $v, not $CLI_VERSION"; exit 4; }
+  log "tangle CLI $(command -v tangle) $v"
 }
 create() {  # <name> <cpu> <memory mb> <lifetime> -> prints the box's id
   local name="$1" cpu="$2" mem="$3" life="$4" out
