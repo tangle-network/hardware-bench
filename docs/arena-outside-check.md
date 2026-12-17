@@ -1,0 +1,33 @@
+# Arena Physica replication: the outside check
+
+Owner: op-discovery:hardware-bench. The play's team gets docs/rf-sim-interface.md and never the held-out seeds.
+openEMS on the b99fec95 image is the only grader.
+
+## Commitments (before the draw)
+1. Secret salt, 32 random bytes, generated 2026-12-17T04:12Z and held outside the repository and outside every play
+   box. Its sha256 is committed here: `1aba104dfeb322d5f890cf4989fd3b5712a81be8a726d0a469b1c1671db8fdd7`.
+2. When the play announces its surrogate frozen (a commit or artifact digest), the check records that digest and
+   precommits a drand round (quicknet chain, `hwbench/freeze.py`) at least 10 minutes in the future.
+3. Draw seed = sha256(salt || frozen-surrogate digest || beacon randomness). Neither side can choose it alone: the
+   play can't know the salt, and the check can't know the beacon.
+
+## The draw
+- At least 500 geometries over the two wave-1 classes' spec space (substrate, band, board), with layouts sampled from
+  the generator's geometry distributions widened by the draw seed (not the generator's reference designs), plus a
+  third class chosen after the freeze from classes the play's training data never contained (candidates: open-stub
+  bandstop, hairpin bandpass, free-form pixel layouts). The class choice is recorded with the freeze.
+- Every geometry passes the layout rules; each is simulated once on the b99fec95 image with the graded settings.
+- Before anything is revealed, this repository commits proofs/arena-heldout/<freeze>/manifest.json: per geometry, the
+  sha256 of spec.json, layout.json and sparams.json, plus the manifest's own sha256 in the commit message.
+
+## Grading
+- For each geometry: band-max |dB(S11_surrogate) - dB(S11_openEMS)| and the same for S21, over the spec's band.
+- Report per class: median, p90 and max of each, the share under 0.5 dB and 1 dB, and the unseen class separately.
+- Inference time: the surrogate and openEMS on the same CPU (one 12-vCPU box), per geometry, median and p90.
+- The surrogate runs on geometries alone; the play's team sees the held-out geometries and results only after the
+  scores are committed.
+
+## Compute
+Wave-1 RF references took about 3.4 minutes per simulation on 12 CPUs (box proof, 16 Dec), so 500+ sims are about
+30 box-hours. That runs on Firecracker boxes once the probes pass (docs: hwb-cap), never on the Docker cap the board
+holds.
