@@ -26,6 +26,11 @@ openEMS on the b99fec95 image is the only grader.
 - Every geometry passes the layout rules; each is simulated once on the b99fec95 image with the graded settings.
 - Before anything is revealed, this repository commits proofs/arena-heldout/<freeze>/manifest.json: per geometry, the
   sha256 of spec.json, layout.json and sparams.json, plus the manifest's own sha256 in the commit message.
+  The sparams digest is over the S-parameter arrays only (f_hz, s11_re, s11_im, s21_re, s21_im as canonical JSON,
+  sorted keys, no whitespace), not the file: the file's `stats` block carries wall time and differs between identical
+  simulations. Determinism check, 17 Dec: smoke seed 100 re-simulated on b99fec95 matched the operator's reference on
+  all 801 points bit for bit (max abs diff 0.0) while the file hashes differed by `stats` alone
+  (proofs/arena-determinism-20261217).
 
 ## Grading
 - For each geometry: band-max |dB(S11_surrogate) - dB(S11_openEMS)| and the same for S21, over the spec's band.
